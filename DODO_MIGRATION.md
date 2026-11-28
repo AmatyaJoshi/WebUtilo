@@ -30,7 +30,7 @@ WebUtilo uses **Dodo Payments** exclusively as its Merchant of Record (MoR) paym
   - Enforces strict idempotency in `webhook_events` (`webhook_id PRIMARY KEY`) so duplicate deliveries never create duplicate entitlements or duplicate credits.
 - **Accountless Pro Experience**:
   - No mandatory sign-up; collects customer email only.
-  - Issues unique `WBLO-XXXX-XXXX-XXXX` recovery keys after webhook verification, stores SHA-256 hashes + AES-256-GCM encrypted copies, emails keys securely, supports cross-device restoration, and supports optional Google Account sync via Firebase Auth.
+  - Issues unique `WBLO-XXXX-XXXX-XXXX` recovery keys after webhook verification, stores SHA-256 hashes + AES-256-GCM encrypted copies, emails keys securely, and supports cross-device restoration with no account required.
 - **Advertising / Sponsor Workflow**:
   - Dedicated `/advertise` page + 8-frame Homepage wall + alongside-tool 2-frame rail.
   - Paid bookings transition strictly to `pending_approval` upon verified webhook and publish live ONLY after admin approval in `/admin`.

@@ -167,7 +167,6 @@ export async function processVerifiedDodoWebhook(
           const { entitlement, rawKey } = db.createEntitlement({
             provider: 'dodo',
             customerEmail: payment.customerEmail,
-            linkedFirebaseUid: sessionRec?.linkedFirebaseUid ?? metadata.firebase_uid ?? null,
             planId: itemId,
             entitlementType,
             creditsGranted: pricing?.creditsGranted ?? 0,
@@ -313,7 +312,6 @@ export async function processVerifiedDodoWebhook(
           const created = db.createEntitlement({
             provider: 'dodo',
             customerEmail: customerEmail || sessionRec?.customerEmail || 'unknown@webutilo.app',
-            linkedFirebaseUid: sessionRec?.linkedFirebaseUid ?? metadata.firebase_uid ?? null,
             planId: itemId,
             entitlementType: 'subscription',
             expiresAt: nextBilling,

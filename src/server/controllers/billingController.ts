@@ -45,7 +45,6 @@ const proCheckoutSchema = z.object({
   email: z.string().trim().email().max(254),
   customerName: z.string().trim().max(120).optional(),
   currency: currencySchema.default('USD'),
-  linkedFirebaseUid: z.string().trim().max(128).optional(),
 });
 
 const sponsorCheckoutSchema = z.object({
@@ -77,12 +76,6 @@ const validateKeySchema = z.object({
 
 const recoverEmailSchema = z.object({
   email: z.string().trim().email().max(254),
-});
-
-const syncAccountSchema = z.object({
-  firebaseUid: z.string().trim().min(4).max(128),
-  email: z.string().trim().email().max(254),
-  licenseKey: z.string().trim().max(64).optional(),
 });
 
 const consumeCreditSchema = z.object({
@@ -130,7 +123,6 @@ function formatPublicEntitlement(db: ReturnType<typeof getBillingDb>, ent: NonNu
     expiresAt: ent.expiresAt,
     licenseKeyPreview: ent.licenseKeyPreview,
     customerEmail: ent.customerEmail,
-    linkedFirebaseUid: ent.linkedFirebaseUid,
     deviceCount: ent.devices.length,
     createdAt: ent.createdAt,
   };
@@ -198,7 +190,6 @@ export const BillingController = {
       amountMinor,
       customerEmail: parsed.data.email,
       customerName: parsed.data.customerName || null,
-      linkedFirebaseUid: parsed.data.linkedFirebaseUid || null,
       metadata: {
         planName: item.name,
         entitlementKind: item.kind,
@@ -237,7 +228,6 @@ export const BillingController = {
           webutilo_item_id: item.id,
           webutilo_currency: currency,
           customer_email: parsed.data.email.toLowerCase(),
-          ...(parsed.data.linkedFirebaseUid ? { firebase_uid: parsed.data.linkedFirebaseUid } : {}),
         },
       });
 
@@ -644,43 +634,6 @@ export const BillingController = {
       sent: true,
       message:
         'If an active WebUtilo Pro purchase exists for that email address, your recovery key has been emailed to you.',
-    });
-  },
-
-  // ---- Optional Registered Account Sync (Links Accountless Key <-> Firebase Auth User) ----
-  syncAccountEntitlement(req: Request, res: Response) {
-    const parsed = syncAccountSchema.safeParse(req.body);
-    if (!parsed.success) {
-      return res.status(400).json({ error: 'Valid account UID and email are required to sync entitlements.' });
-    }
-
-    const db = getBillingDb();
-    const { firebaseUid, email, licenseKey } = parsed.data;
-
-    // 1. If a key was provided, link it to this Firebase account
-    if (licenseKey) {
-      const ent = db.getEntitlementByRawKey(licenseKey);
-      if (ent && db.isEntitlementActive(ent)) {
-        db.updateEntitlement(ent.id, { linkedFirebaseUid: firebaseUid });
-      }
-    }
-
-    // 2. Link any active entitlements matching the verified email to this UID
-    const byEmail = db.listEntitlementsByEmail(email);
-    for (const ent of byEmail) {
-      if (db.isEntitlementActive(ent) && !ent.linkedFirebaseUid) {
-        db.updateEntitlement(ent.id, { linkedFirebaseUid: firebaseUid });
-      }
-    }
-
-    // 3. Return all active entitlements linked to this account
-    const synced = db
-      .listEntitlementsByUid(firebaseUid)
-      .filter((e) => db.isEntitlementActive(e));
-
-    return res.json({
-      synced: true,
-      entitlements: synced.map((e) => formatPublicEntitlement(db, e)),
     });
   },
 

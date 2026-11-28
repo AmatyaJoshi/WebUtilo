@@ -44,7 +44,6 @@ export function createApiApp(): express.Express {
   app.post('/api/pro/portal', BillingController.createCustomerPortal);
   app.post('/api/pro/entitlement/validate', BillingController.validateEntitlement);
   app.post('/api/pro/entitlement/recover', BillingController.recoverByEmail);
-  app.post('/api/pro/entitlement/sync', BillingController.syncAccountEntitlement);
   app.post('/api/pro/credits/consume', BillingController.consumeCredits);
 
   // Dodo Payments: Advertising / Sponsor Slots, Checkout & Tracking

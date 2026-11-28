@@ -2,11 +2,6 @@ import React, { createContext, useCallback, useContext, useEffect, useState } fr
 import type { SupportedCurrency } from '../data/proPlans';
 import { SPONSOR_FRAMES, type SponsorFrame } from '../data/sponsors';
 
-export interface OptionalAuthUser {
-  uid: string;
-  email: string | null;
-}
-
 export interface ActiveEntitlement {
   id: string;
   provider: 'dodo' | 'stripe';
@@ -20,7 +15,6 @@ export interface ActiveEntitlement {
   expiresAt: string | null;
   licenseKeyPreview: string;
   customerEmail: string;
-  linkedFirebaseUid: string | null;
   deviceCount: number;
 }
 
@@ -34,9 +28,6 @@ interface EntitlementContextValue {
   refreshSponsors: () => Promise<void>;
   activateByKey: (rawKey: string) => Promise<{ ok: boolean; error?: string }>;
   clearEntitlement: () => void;
-  optionalUser: OptionalAuthUser | null;
-  connectGoogleAccount: () => Promise<{ ok: boolean; error?: string }>;
-  disconnectGoogleAccount: () => Promise<void>;
 }
 
 const EntitlementContext = createContext<EntitlementContextValue | null>(null);
@@ -44,7 +35,6 @@ const EntitlementContext = createContext<EntitlementContextValue | null>(null);
 const KEY_STORAGE = 'webutilo_pro_recovery_key';
 const DEVICE_STORAGE = 'webutilo_device_id';
 const CURRENCY_STORAGE = 'webutilo_currency_v2';
-const OPTIONAL_SYNC_HINT = 'webutilo_google_sync_enabled';
 
 function readStorageWithLegacy(nextKey: string, legacyKey: string): string | null {
   try {
@@ -89,7 +79,6 @@ export const EntitlementProvider: React.FC<{ children: React.ReactNode }> = ({ c
     readStorageWithLegacy(KEY_STORAGE, 'toolivo_pro_recovery_key')
   );
   const [sponsorFrames, setSponsorFrames] = useState<SponsorFrame[]>(SPONSOR_FRAMES);
-  const [optionalUser, setOptionalUser] = useState<OptionalAuthUser | null>(null);
 
   const setCurrency = useCallback((next: SupportedCurrency) => {
     setCurrencyState(next);
@@ -127,33 +116,34 @@ export const EntitlementProvider: React.FC<{ children: React.ReactNode }> = ({ c
         }),
       });
       const data = await res.json();
-      if (res.ok && data.valid && data.entitlement) {
-        try {
-          localStorage.setItem(KEY_STORAGE, cleaned);
-        } catch {
-          // Ignore storage error
-        }
-        setActiveRecoveryKey(cleaned);
-        setEntitlement(data.entitlement);
-        return { ok: true };
+      if (!res.ok || !data.active || !data.entitlement) {
+        return { ok: false, error: data.error || 'Key is not active.' };
       }
-      return { ok: false, error: data.error || 'Recovery key is invalid or expired.' };
+
+      setEntitlement(data.entitlement);
+      setActiveRecoveryKey(cleaned);
+      try {
+        localStorage.setItem(KEY_STORAGE, cleaned);
+      } catch {
+        // Ignore storage errors
+      }
+      return { ok: true };
     } catch {
-      return { ok: false, error: 'Could not verify recovery key right now.' };
+      return { ok: false, error: 'Could not reach license server. Check your connection.' };
     }
   }, []);
 
   const clearEntitlement = useCallback(() => {
+    setEntitlement(null);
+    setActiveRecoveryKey(null);
     try {
       localStorage.removeItem(KEY_STORAGE);
     } catch {
-      // Ignore storage error
+      // Ignore storage errors
     }
-    setActiveRecoveryKey(null);
-    setEntitlement(null);
   }, []);
 
-  // Validate saved accountless recovery key on mount & fetch live sponsor frames
+  // Revalidate saved recovery key & fetch live sponsor frames on mount
   useEffect(() => {
     refreshSponsors();
     let savedKey: string | null = null;
@@ -176,103 +166,6 @@ export const EntitlementProvider: React.FC<{ children: React.ReactNode }> = ({ c
     }
   }, [activateByKey, refreshSponsors]);
 
-  // Lazy-load Firebase Auth ONLY if the user previously opted into optional Google Account Sync
-  useEffect(() => {
-    let syncOptedIn = false;
-    try {
-      syncOptedIn = localStorage.getItem(OPTIONAL_SYNC_HINT) === '1';
-    } catch {
-      syncOptedIn = false;
-    }
-    if (!syncOptedIn) return;
-
-    let unsubscribe: (() => void) | null = null;
-    let active = true;
-
-    import('../lib/firebaseClient')
-      .then(({ subscribeOptionalAuth }) => {
-        if (!active) return;
-        unsubscribe = subscribeOptionalAuth(async (user) => {
-          setOptionalUser(user ? { uid: user.uid, email: user.email } : null);
-          if (user && user.email) {
-            try {
-              const savedKey = localStorage.getItem(KEY_STORAGE) || undefined;
-              const res = await fetch('/api/pro/entitlement/sync', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  firebaseUid: user.uid,
-                  email: user.email,
-                  licenseKey: savedKey,
-                }),
-              });
-              if (res.ok) {
-                const data = await res.json();
-                if (Array.isArray(data.entitlements) && data.entitlements.length > 0) {
-                  setEntitlement(data.entitlements[0]);
-                }
-              }
-            } catch {
-              // Optional sync silent fallback
-            }
-          }
-        });
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-      if (unsubscribe) unsubscribe();
-    };
-  }, []);
-
-  const connectGoogleAccount = useCallback(async () => {
-    try {
-      const { signInWithGoogleOptional } = await import('../lib/firebaseClient');
-      const user = await signInWithGoogleOptional();
-      if (!user.email) {
-        return { ok: false, error: 'Google account did not return an email address.' };
-      }
-      try {
-        localStorage.setItem(OPTIONAL_SYNC_HINT, '1');
-      } catch {
-        // Ignore
-      }
-      setOptionalUser({ uid: user.uid, email: user.email });
-      const savedKey = localStorage.getItem(KEY_STORAGE) || undefined;
-      const res = await fetch('/api/pro/entitlement/sync', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firebaseUid: user.uid,
-          email: user.email,
-          licenseKey: savedKey,
-        }),
-      });
-      const data = await res.json();
-      if (res.ok && Array.isArray(data.entitlements) && data.entitlements.length > 0) {
-        setEntitlement(data.entitlements[0]);
-      }
-      return { ok: true };
-    } catch (err) {
-      return {
-        ok: false,
-        error: err instanceof Error ? err.message : 'Google sign-in was cancelled.',
-      };
-    }
-  }, []);
-
-  const disconnectGoogleAccount = useCallback(async () => {
-    try {
-      localStorage.removeItem(OPTIONAL_SYNC_HINT);
-      const { signOutOptional } = await import('../lib/firebaseClient');
-      await signOutOptional();
-    } catch {
-      // Ignore
-    }
-    setOptionalUser(null);
-  }, []);
-
   return (
     <EntitlementContext.Provider
       value={{
@@ -285,9 +178,6 @@ export const EntitlementProvider: React.FC<{ children: React.ReactNode }> = ({ c
         refreshSponsors,
         activateByKey,
         clearEntitlement,
-        optionalUser,
-        connectGoogleAccount,
-        disconnectGoogleAccount,
       }}
     >
       {children}

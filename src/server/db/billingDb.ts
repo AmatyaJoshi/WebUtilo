@@ -38,7 +38,6 @@ export interface CheckoutSessionRecord {
   amountMinor: number;
   customerEmail: string;
   customerName: string | null;
-  linkedFirebaseUid: string | null;
   campaignId: string | null;
   entitlementId: string | null;
   status: 'created' | 'completed' | 'failed' | 'cancelled' | 'expired';
@@ -94,7 +93,6 @@ export interface EntitlementRecord {
   licenseKeyPreview: string;
   licenseKeyEnc: string;
   customerEmail: string;
-  linkedFirebaseUid: string | null;
   planId: string;
   entitlementType: 'pass' | 'subscription' | 'one_time' | 'credits';
   status: 'active' | 'expired' | 'revoked' | 'suspended';
@@ -313,7 +311,7 @@ const DEFAULT_PRICING_SEED: Omit<PricingItemRecord, 'updatedAt'>[] = [
       'Lowest effective monthly rate — save 44%',
       'Ad-free & sponsor-free workspace all year',
       'Commercial use license + tax-compliant invoice',
-      'Cross-device recovery key + optional account sync',
+      'Cross-device recovery key (no account required)',
     ],
   },
   {
@@ -480,7 +478,6 @@ export class BillingDatabase {
         amount_minor INTEGER NOT NULL,
         customer_email TEXT NOT NULL,
         customer_name TEXT,
-        linked_firebase_uid TEXT,
         campaign_id TEXT,
         entitlement_id TEXT,
         status TEXT NOT NULL DEFAULT 'created',
@@ -544,7 +541,6 @@ export class BillingDatabase {
         license_key_preview TEXT NOT NULL,
         license_key_enc TEXT NOT NULL,
         customer_email TEXT NOT NULL,
-        linked_firebase_uid TEXT,
         plan_id TEXT NOT NULL,
         entitlement_type TEXT NOT NULL,
         status TEXT NOT NULL DEFAULT 'active',
@@ -559,7 +555,6 @@ export class BillingDatabase {
       );
 
       CREATE INDEX IF NOT EXISTS idx_entitlements_email ON entitlements(customer_email);
-      CREATE INDEX IF NOT EXISTS idx_entitlements_uid ON entitlements(linked_firebase_uid);
       CREATE INDEX IF NOT EXISTS idx_entitlements_sub ON entitlements(source_subscription_id);
 
       CREATE TABLE IF NOT EXISTS sponsor_slots (
@@ -797,7 +792,6 @@ export class BillingDatabase {
     amountMinor: number;
     customerEmail: string;
     customerName?: string | null;
-    linkedFirebaseUid?: string | null;
     campaignId?: string | null;
     metadata?: Record<string, unknown>;
   }): CheckoutSessionRecord {
@@ -806,9 +800,9 @@ export class BillingDatabase {
       .prepare(
         `INSERT INTO checkout_sessions (
           id, provider, external_session_id, kind, item_id, currency, amount_minor,
-          customer_email, customer_name, linked_firebase_uid, campaign_id,
+          customer_email, customer_name, campaign_id,
           status, metadata_json, created_at, updated_at
-        ) VALUES (?, 'dodo', ?, ?, ?, ?, ?, ?, ?, ?, ?, 'created', ?, ?, ?)`
+        ) VALUES (?, 'dodo', ?, ?, ?, ?, ?, ?, ?, ?, 'created', ?, ?, ?)`
       )
       .run(
         input.id,
@@ -819,7 +813,6 @@ export class BillingDatabase {
         input.amountMinor,
         input.customerEmail.toLowerCase(),
         input.customerName ?? null,
-        input.linkedFirebaseUid ?? null,
         input.campaignId ?? null,
         JSON.stringify(input.metadata || {}),
         ts,
@@ -843,7 +836,6 @@ export class BillingDatabase {
       amountMinor: Number(row.amount_minor),
       customerEmail: String(row.customer_email),
       customerName: row.customer_name ? String(row.customer_name) : null,
-      linkedFirebaseUid: row.linked_firebase_uid ? String(row.linked_firebase_uid) : null,
       campaignId: row.campaign_id ? String(row.campaign_id) : null,
       entitlementId: row.entitlement_id ? String(row.entitlement_id) : null,
       status: String(row.status) as CheckoutSessionRecord['status'],
@@ -1179,7 +1171,6 @@ export class BillingDatabase {
   public createEntitlement(input: {
     provider?: PaymentProvider;
     customerEmail: string;
-    linkedFirebaseUid?: string | null;
     planId: string;
     entitlementType: EntitlementRecord['entitlementType'];
     creditsGranted?: number;
@@ -1205,10 +1196,10 @@ export class BillingDatabase {
       .prepare(
         `INSERT INTO entitlements (
           id, provider, license_key_hash, license_key_preview, license_key_enc,
-          customer_email, linked_firebase_uid, plan_id, entitlement_type, status,
+          customer_email, plan_id, entitlement_type, status,
           credits_balance, credits_total, expires_at, source_payment_id,
           source_subscription_id, devices_json, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?, '[]', ?, ?)`
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'active', ?, ?, ?, ?, ?, '[]', ?, ?)`
       )
       .run(
         id,
@@ -1217,7 +1208,6 @@ export class BillingDatabase {
         maskLicenseKey(rawKey),
         encryptLicenseKey(rawKey),
         input.customerEmail.toLowerCase(),
-        input.linkedFirebaseUid ?? null,
         input.planId,
         input.entitlementType,
         credits,
@@ -1267,13 +1257,6 @@ export class BillingDatabase {
     return rows.map((r) => this.mapEntitlementRow(r));
   }
 
-  public listEntitlementsByUid(uid: string): EntitlementRecord[] {
-    const rows = this.db
-      .prepare('SELECT * FROM entitlements WHERE linked_firebase_uid = ? ORDER BY created_at DESC')
-      .all(uid) as Record<string, unknown>[];
-    return rows.map((r) => this.mapEntitlementRow(r));
-  }
-
   public listAllEntitlements(limit = 100): EntitlementRecord[] {
     const rows = this.db
       .prepare('SELECT * FROM entitlements ORDER BY created_at DESC LIMIT ?')
@@ -1288,7 +1271,6 @@ export class BillingDatabase {
       expiresAt?: string | null;
       creditsBalance?: number;
       creditsTotal?: number;
-      linkedFirebaseUid?: string | null;
       devices?: string[];
       sourceSubscriptionId?: string | null;
     }
@@ -1302,7 +1284,6 @@ export class BillingDatabase {
           expires_at = ?,
           credits_balance = ?,
           credits_total = ?,
-          linked_firebase_uid = ?,
           devices_json = ?,
           source_subscription_id = ?,
           updated_at = ?
@@ -1313,7 +1294,6 @@ export class BillingDatabase {
         patch.expiresAt !== undefined ? patch.expiresAt : existing.expiresAt,
         patch.creditsBalance ?? existing.creditsBalance,
         patch.creditsTotal ?? existing.creditsTotal,
-        patch.linkedFirebaseUid !== undefined ? patch.linkedFirebaseUid : existing.linkedFirebaseUid,
         JSON.stringify(patch.devices ?? existing.devices),
         patch.sourceSubscriptionId !== undefined ? patch.sourceSubscriptionId : existing.sourceSubscriptionId,
         nowIso(),
@@ -1341,7 +1321,6 @@ export class BillingDatabase {
       licenseKeyPreview: String(r.license_key_preview),
       licenseKeyEnc: String(r.license_key_enc),
       customerEmail: String(r.customer_email),
-      linkedFirebaseUid: r.linked_firebase_uid ? String(r.linked_firebase_uid) : null,
       planId: String(r.plan_id),
       entitlementType: String(r.entitlement_type) as EntitlementRecord['entitlementType'],
       status: String(r.status) as EntitlementRecord['status'],

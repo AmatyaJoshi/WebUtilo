@@ -12,12 +12,10 @@ import {
   Globe,
   KeyRound,
   Lock,
-  LogOut,
   Mail,
   RefreshCw,
   ShieldCheck,
   Sparkles,
-  UserCheck,
 } from 'lucide-react';
 import {
   CURRENCY_OPTIONS,
@@ -51,7 +49,7 @@ const COMPARISON_ROWS: { feature: string; free: string; pro: string }[] = [
   {
     feature: 'Accountless Instant Recovery Key',
     free: 'No account needed',
-    pro: 'No account needed + optional Google sync',
+    pro: 'No account needed · Cross-device key',
   },
   {
     feature: 'Export Quality & Batch Workflows',
@@ -74,9 +72,6 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
     isPro,
     activateByKey,
     clearEntitlement,
-    optionalUser,
-    connectGoogleAccount,
-    disconnectGoogleAccount,
   } = useEntitlement();
 
   const [plans, setPlans] = useState<ProPlan[]>(PRO_PLANS);
@@ -95,7 +90,6 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
   const [restoreStatus, setRestoreStatus] = useState<{ ok: boolean; msg: string } | null>(null);
   const [recoverEmail, setRecoverEmail] = useState('');
   const [recoverMsg, setRecoverMsg] = useState<string | null>(null);
-  const [syncMsg, setSyncMsg] = useState<string | null>(null);
 
   // Post-checkout webhook verification state (never trusts URL params blindly)
   const [pendingSessionId, setPendingSessionId] = useState<string | null>(null);
@@ -233,7 +227,6 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
           email: email.trim(),
           customerName: billingName.trim() || undefined,
           currency,
-          linkedFirebaseUid: optionalUser?.uid || undefined,
         }),
       });
       const data = await res.json();
@@ -719,7 +712,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
         </div>
       </section>
 
-      {/* Restore Purchase Across Devices + Optional Google Account Sync */}
+      {/* Accountless Purchase Restoration Across Devices */}
       <section
         aria-label="Restore Pro purchase"
         className="grid grid-cols-1 gap-5 rounded-2xl border border-slate-200/90 bg-white p-5 sm:p-6 md:grid-cols-2 dark:border-slate-800 dark:bg-[#0D101C]"
@@ -764,12 +757,20 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               {restoreStatus.msg}
             </p>
           )}
+        </div>
 
-          <form onSubmit={handleEmailRecovery} className="mt-4 border-t border-slate-200/80 pt-3.5 dark:border-slate-800">
-            <label className="block text-[11px] font-semibold text-slate-600 dark:text-slate-400">
-              Lost your key? Resend active key(s) by email
-            </label>
-            <div className="mt-1.5 flex gap-2">
+        <div className="flex flex-col justify-between border-t border-slate-200/80 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-5 dark:border-slate-800">
+          <form onSubmit={handleEmailRecovery}>
+            <div className="flex items-center gap-2">
+              <Mail className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+              <h2 className="font-display text-sm font-bold text-slate-950 dark:text-white">
+                Lost your recovery key?
+              </h2>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+              No account or password needed. Enter the email used at checkout to resend your active key(s).
+            </p>
+            <div className="mt-3 flex gap-2">
               <input
                 type="email"
                 required
@@ -790,58 +791,6 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-300">{recoverMsg}</p>
             )}
           </form>
-        </div>
-
-        <div className="flex flex-col justify-between border-t border-slate-200/80 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-5 dark:border-slate-800">
-          <div>
-            <div className="flex items-center gap-2">
-              <UserCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
-              <h2 className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                Optional Account Sync
-              </h2>
-            </div>
-            <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-slate-400">
-              Accounts are completely optional on WebUtilo. If you prefer automatic syncing across laptops and mobile browsers without pasting keys, link a Google account anytime.
-            </p>
-          </div>
-
-          <div className="mt-4">
-            {optionalUser ? (
-              <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs">
-                <div className="min-w-0">
-                  <p className="truncate font-semibold text-slate-950 dark:text-white">
-                    Synced as {optionalUser.email}
-                  </p>
-                  <p className="text-[11px] text-emerald-700 dark:text-emerald-400">
-                    Active entitlements sync automatically
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => disconnectGoogleAccount()}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
-                >
-                  <LogOut className="h-3 w-3" />
-                  Sign out
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={async () => {
-                  setSyncMsg(null);
-                  const res = await connectGoogleAccount();
-                  if (!res.ok) setSyncMsg(res.error || 'Could not sign in.');
-                  else setSyncMsg('Account linked — active entitlements synced automatically.');
-                }}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-xs font-semibold text-slate-900 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
-              >
-                <UserCheck className="h-3.5 w-3.5 text-violet-600 dark:text-violet-400" />
-                Optionally Sync with Google Account
-              </button>
-            )}
-            {syncMsg && <p className="mt-2 text-[11px] text-slate-600 dark:text-slate-300">{syncMsg}</p>}
-          </div>
         </div>
       </section>
 
