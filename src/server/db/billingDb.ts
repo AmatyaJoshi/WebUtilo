@@ -412,25 +412,11 @@ export class BillingDatabase {
     const isVercel = Boolean(process.env.VERCEL);
     const defaultPath = isVercel
       ? path.join('/tmp', 'webutilo-billing.sqlite')
-      : path.resolve(process.cwd(), 'data', 'webutilo-billing.sqlite');
+      : path.resolve(process.cwd(), '.local-db', 'webutilo-billing.sqlite');
     const resolvedPath = dbPath || process.env.BILLING_DB_PATH?.trim() || defaultPath;
 
     if (resolvedPath !== ':memory:') {
       fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
-      // Seamlessly preserve existing synced Dodo product IDs when upgrading from legacy DB filename
-      if (!isVercel) {
-        const legacyPath = path.resolve(process.cwd(), 'data', 'toolivo-billing.sqlite');
-        if (resolvedPath === defaultPath && !fs.existsSync(defaultPath) && fs.existsSync(legacyPath)) {
-          try {
-            fs.renameSync(legacyPath, defaultPath);
-            if (fs.existsSync(`${legacyPath}-wal`)) fs.renameSync(`${legacyPath}-wal`, `${defaultPath}-wal`);
-            if (fs.existsSync(`${legacyPath}-shm`)) fs.renameSync(`${legacyPath}-shm`, `${defaultPath}-shm`);
-          } catch {
-            // If rename fails (e.g. open lock), copy main DB file cleanly
-            fs.copyFileSync(legacyPath, defaultPath);
-          }
-        }
-      }
     }
 
     this.db = new DatabaseSync(resolvedPath);
