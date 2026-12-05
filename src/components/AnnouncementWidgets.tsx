@@ -13,6 +13,13 @@ interface AnnouncementItem {
 
 const ANNOUNCEMENTS: AnnouncementItem[] = [
   {
+    id: 'ai-suite',
+    label: 'LOCAL AI',
+    message: '10 local AI tools now live: PDF summary, captioning, semantic search & meeting notes',
+    cta: 'Explore AI Tools',
+    href: '/category/ai',
+  },
+  {
     id: 'pdf-local',
     label: 'PDF SUITE',
     message: 'All 19 PDF tools run 100% locally in your browser with zero file uploads',
@@ -22,21 +29,14 @@ const ANNOUNCEMENTS: AnnouncementItem[] = [
   {
     id: 'pro-launch',
     label: 'WEBUTILO PRO',
-    message: 'Go sponsor-free from $2.99 USD (7-Day Pass) or save 44% on Yearly Pro',
+    message: 'Go ad free from $2.99 USD (7 Day Pass) or save 44% on Yearly Pro',
     cta: 'Go Pro',
     href: '/pro',
   },
   {
-    id: 'passport-studio',
-    label: 'NEW RELEASE',
-    message: 'Create 300 DPI passport photos and 4×6 tiled print sheets offline',
-    cta: 'Try Passport Maker',
-    href: '/passport-photo-maker',
-  },
-  {
     id: 'sponsor-frames',
     label: 'SPONSORS',
-    message: '8 dedicated sponsor frames open at $15 first month across homepage & 43 tools',
+    message: '8 dedicated sponsor frames open at $15 first month across homepage & 53 tools',
     cta: 'Book a Frame',
     href: '/advertise',
   },
@@ -85,7 +85,7 @@ export const AnimatedAnnouncementBar: React.FC<{
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="border-b border-indigo-400/30 bg-gradient-to-r from-[#4338CA] via-[#7C5CFF] to-[#2563EB] px-3 text-xs text-white shadow-[0_1px_12px_rgba(124,92,255,0.28)]"
+      className="border-b border-slate-800/80 bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-950 px-3 text-xs text-white"
     >
       <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-3">
         <div className="hidden items-center gap-0.5 sm:flex">
@@ -144,16 +144,18 @@ export const AnimatedAnnouncementBar: React.FC<{
    2. INFINITE MARQUEE — GPU-Composited Sibling Tracks (Single Texture Tile, Zero Lag)
    ========================================================================= */
 const MARQUEE_ITEMS: { label: string; meta: string; slug: string }[] = [
+  { label: 'AI PDF Summarizer', meta: 'Local Qwen2.5', slug: 'ai-pdf-summarizer' },
+  { label: 'AI Background Remover', meta: 'Neural Cutout', slug: 'ai-background-remover' },
+  { label: 'AI Semantic Search', meta: '384D Vectors', slug: 'ai-semantic-search' },
+  { label: 'AI Meeting Notes', meta: 'Action Items', slug: 'ai-meeting-notes' },
   { label: 'Merge PDF', meta: 'PDF + PDF → 1', slug: 'merge-pdf' },
   { label: 'Compress PDF', meta: 'Up to 85% smaller', slug: 'compress-pdf' },
   { label: 'PDF to Word', meta: 'Editable .DOC', slug: 'pdf-to-word' },
   { label: 'Sign PDF', meta: 'Draw or type', slug: 'sign-pdf' },
   { label: 'Video to GIF', meta: 'Looping GIF89a', slug: 'video-to-gif' },
   { label: 'Passport Photo', meta: '300 DPI · 4×6 Sheet', slug: 'passport-photo-maker' },
-  { label: 'Background Remover', meta: 'Transparent PNG', slug: 'background-remover' },
   { label: 'Volume Booster', meta: 'Up to +18 dB', slug: 'audio-volume-booster' },
   { label: 'JSON Formatter', meta: 'Validate & sort', slug: 'json-formatter' },
-  { label: 'QR Code Generator', meta: 'PNG & SVG', slug: 'qr-code-generator' },
 ];
 
 export const InfiniteToolsMarquee: React.FC<{
@@ -262,55 +264,68 @@ interface CarouselNotice {
 
 const CAROUSEL_NOTICES: CarouselNotice[] = [
   {
+    id: 'release-local-ai',
+    category: 'LOCAL AI SUITE',
+    dateLabel: '10 AI Tools',
+    title: '10 Private Local AI Utilities Running Directly on WebGPU & WASM',
+    description:
+      'Summarize PDFs, caption images, analyze sentiment and entities, run semantic document search, and extract meeting notes locally with zero API keys.',
+    ctaLabel: 'Open Local AI',
+    href: '/category/ai',
+    surfaceClass: 'bg-[#1E1B4B] border-indigo-500/40',
+    accentTextClass: 'text-indigo-200',
+    ctaVariant: 'default',
+  },
+  {
     id: 'release-pdf-suite',
     category: 'FEATURE RELEASE',
     dateLabel: 'PDF Suite',
-    title: 'Visual Organize, E-Sign & Permanent Redact PDF are now live',
+    title: 'Visual Organize, Sign & Permanent Redact PDF are now live',
     description:
-      'Drag thumbnails to reorder or delete pages, draw or type cursive signatures, and permanently flatten blacked-out redactions directly in browser memory.',
+      'Drag thumbnails to reorder or delete pages, draw or type cursive signatures, and permanently flatten redacted areas directly in browser memory.',
     ctaLabel: 'Open Sign PDF',
     href: '/sign-pdf',
-    surfaceClass: 'bg-[#4F46E5] border-[#6366F1]',
-    accentTextClass: 'text-indigo-100',
+    surfaceClass: 'bg-[#0F172A] border-slate-700',
+    accentTextClass: 'text-slate-300',
     ctaVariant: 'default',
   },
   {
     id: 'release-passport-bg',
     category: 'FEATURE RELEASE',
     dateLabel: 'Image Studio',
-    title: '300 DPI Passport Photo Maker & Instant Background Remover',
+    title: '300 DPI Passport Photo Maker & Neural Background Remover',
     description:
       'Frame biometric US 2×2 in, UK/EU/India 35×45 mm, or Canada 50×70 mm portraits and export tiled 4×6 print sheets with zero cloud uploads.',
     ctaLabel: 'Try Passport Maker',
     href: '/passport-photo-maker',
-    surfaceClass: 'bg-[#0284C7] border-[#38BDF8]',
-    accentTextClass: 'text-sky-100',
+    surfaceClass: 'bg-[#0C4A6E] border-sky-500/40',
+    accentTextClass: 'text-sky-200',
     ctaVariant: 'default',
   },
   {
     id: 'update-media-gif',
     category: 'PRODUCT UPDATE',
     dateLabel: 'Video & Audio',
-    title: 'Browser-Native MP4 to Animated GIF89a & +18 dB Volume Booster',
+    title: 'Local MP4 to Animated GIF89a & +18 dB Volume Booster',
     description:
-      'Trim clips to exact seconds, encode lightweight animated GIFs locally, or boost quiet recordings up to +18 dB with soft-clip protection.',
+      'Trim clips to exact seconds, encode lightweight animated GIFs locally, or boost quiet recordings up to +18 dB with soft clip protection.',
     ctaLabel: 'Launch Video to GIF',
     href: '/video-to-gif',
-    surfaceClass: 'bg-[#7C3AED] border-[#8B5CF6]',
-    accentTextClass: 'text-violet-100',
+    surfaceClass: 'bg-[#1E293B] border-slate-600/60',
+    accentTextClass: 'text-slate-300',
     ctaVariant: 'default',
   },
   {
     id: 'promo-pro',
     category: 'WEBUTILO PRO',
     dateLabel: 'INR & USD Plans',
-    title: 'Go Sponsor-Free from $2.99 USD (7-Day Pass) or Save 44% Yearly',
+    title: 'Go Ad Free from $2.99 USD (7 Day Pass) or Save 44% Yearly',
     description:
-      'Accountless 7-Day Pass, Monthly, Yearly, Lifetime, or Credit Packs with separate INR & USD pricing and commercial invoices via Dodo Payments.',
+      'Accountless 7 Day Pass, Monthly, Yearly, Lifetime, or Credit Packs with separate INR & USD pricing and commercial invoices via Dodo Payments.',
     ctaLabel: 'Go Pro Now',
     href: '/pro',
-    surfaceClass: 'bg-[#D97706] border-[#F59E0B]',
-    accentTextClass: 'text-amber-100',
+    surfaceClass: 'bg-[#78350F] border-amber-500/45',
+    accentTextClass: 'text-amber-200',
     ctaVariant: 'pro',
   },
   {
@@ -319,11 +334,11 @@ const CAROUSEL_NOTICES: CarouselNotice[] = [
     dateLabel: 'Sponsor Frames',
     title: '8 Dedicated Sponsor Frames Open at $15 First Month',
     description:
-      'Showcase your product logo, brand name, and tagline across the WebUtilo homepage and all 43 tools with automatic ?ref=webutilo attribution.',
+      'Showcase your product logo, brand name, and tagline across the WebUtilo homepage and all 53 tools with automatic ?ref=webutilo attribution.',
     ctaLabel: 'Book a Frame',
     href: '/advertise',
-    surfaceClass: 'bg-[#059669] border-[#10B981]',
-    accentTextClass: 'text-emerald-100',
+    surfaceClass: 'bg-[#064E3B] border-emerald-500/40',
+    accentTextClass: 'text-emerald-200',
     ctaVariant: 'default',
   },
 ];

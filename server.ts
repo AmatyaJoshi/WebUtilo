@@ -143,10 +143,10 @@ export class ErrorOverlay extends HTMLElement {}
         .setHeader('Cache-Control', 'no-cache')
         .json({
           id: '/',
-          name: 'WebUtilo — Free Local Utilities',
+          name: 'WebUtilo | Free Local AI & File Utilities',
           short_name: 'WebUtilo',
           description:
-            '43 free browser-native PDF, video, audio, image, text & developer utilities with zero uploads.',
+            '53 free local browser AI, PDF, video, audio, image, text & developer utilities with zero uploads and $0 cost.',
           theme_color: '#070A12',
           background_color: '#070A12',
           display: 'standalone',

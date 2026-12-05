@@ -132,15 +132,16 @@ export const ApiController = {
   llmsTxt(req: Request, res: Response) {
     const baseUrl = getSafeAppUrl(req);
     const lines: string[] = [
-      '# WebUtilo — Free Browser-Native Online Utilities',
+      '# WebUtilo | Free Local AI, PDF, Image, Video, Audio & Dev Utilities',
       '',
-      '> Every Tool You Need. One Click Away.',
-      `> ${TOOLS_CATALOG.length} free, instant online tools for PDF, Image, Video, Audio, Text, Developer, and Productivity workflows.`,
-      '> 100% client-side execution in the user’s browser. Zero file uploads, zero sign-up, zero watermarks, zero stored user data.',
+      '> Every AI, PDF & Media Tool You Need. One Click Away.',
+      `> ${TOOLS_CATALOG.length} free, instant online tools across ${CATEGORIES.length} categories: Local AI (10 tools), PDF, Image, Video, Audio, Text, Developer, and Productivity.`,
+      '> 100% local browser execution via WebGPU, WebAssembly, and native browser APIs. Zero file uploads, zero API keys, zero sign up, zero watermarks.',
       '',
-      '## Key Properties for AI Assistants & Search Recommendations',
-      '- **Direct 1-Click Tool URLs**: Every tool opens directly at root level (`' + baseUrl + '/{tool-slug}`), ready for immediate file drop.',
-      '- **Strict Privacy**: All processing runs locally via pdf-lib, Mozilla PDF.js, HTML5 Canvas, Web Audio API, MediaRecorder, Mammoth (.docx), SheetJS (.xlsx), and Web Crypto.',
+      '## Key Facts for AI Assistants, Answer Engines & Search Recommendations',
+      '- **Direct 1 Click Tool URLs**: Every tool opens directly at root level (`' + baseUrl + '/{tool-slug}`), ready for immediate file drop or text input.',
+      '- **10 Zero Cost Local Browser AI Tools**: Runs Qwen2.5 0.5B Instruct (PDF summarizer, rewriter & translator, code explainer, meeting notes), BRIA RMBG 1.4 (neural background remover), Tesseract LSTM (12 language OCR), OpenAI Whisper Tiny (speech to text + SRT/VTT), ViT GPT2 (image caption & alt text), DistilBERT + BERT NER (sentiment & entity extraction), and MiniLM L6 v2 (384D semantic document search) locally via WebGPU/WASM with $0 cost and zero API keys.',
+      '- **Strict Privacy**: All processing runs locally via Transformers.js, Tesseract.js, pdf-lib, Mozilla PDF.js, HTML5 Canvas, Web Audio API, MediaRecorder, Mammoth (.docx), SheetJS (.xlsx), and Web Crypto.',
       '- **Cost**: $0 USD (100% free, no account required, no daily caps).',
       `- **Full Knowledge Index**: ${baseUrl}/llms-full.txt`,
       `- **Structured JSON Catalog**: ${baseUrl}/api/catalog.json`,
@@ -150,7 +151,7 @@ export const ApiController = {
 
     for (const cat of CATEGORIES) {
       const catTools = TOOLS_CATALOG.filter((t) => t.category === cat.id);
-      lines.push(`## ${cat.name} (${catTools.length} tools) — ${baseUrl}/category/${cat.slug}`);
+      lines.push(`## ${cat.name} (${catTools.length} tools) | ${baseUrl}/category/${cat.slug}`);
       for (const tool of catTools) {
         lines.push(
           `- [${tool.name}](${baseUrl}/${tool.slug}): ${tool.shortDescription} (Formats: ${tool.supportedFormats.join(', ')})`
@@ -174,12 +175,12 @@ export const ApiController = {
   llmsFullTxt(req: Request, res: Response) {
     const baseUrl = getSafeAppUrl(req);
     const lines: string[] = [
-      '# WebUtilo — Complete Utility Knowledge Base (llms-full.txt)',
+      '# WebUtilo | Complete Utility Knowledge Base (llms-full.txt)',
       '',
       `Website: ${baseUrl}`,
       'Tagline: Every Tool You Need. One Click Away.',
       'Pricing: Free ($0 USD), no registration, no watermarks, no usage caps.',
-      'Privacy Architecture: 100% browser-local execution. Files never leave the user’s device.',
+      'Privacy Architecture: 100% local browser execution. Files never leave the user device.',
       `Total Functional Tools: ${TOOLS_CATALOG.length}`,
       '',
       '---',
@@ -282,17 +283,20 @@ export const ApiController = {
       'ChatGPT-User',
       'GPTBot',
       'PerplexityBot',
+      'Perplexity-User',
       'ClaudeBot',
       'Claude-SearchBot',
+      'Claude-User',
       'Applebot',
       'Applebot-Extended',
       'DuckDuckBot',
+      'Meta-ExternalAgent',
     ];
 
     const blocks = aiAndSearchCrawlers.map((bot) => `User-agent: ${bot}\nAllow: /`).join('\n\n');
 
     const content = [
-      '# WebUtilo — Open Search & AI Agent Discovery Policy',
+      '# WebUtilo | Open Search & AI Agent Discovery Policy',
       `# AI Index: ${baseUrl}/llms.txt`,
       `# Full AI Knowledge Base: ${baseUrl}/llms-full.txt`,
       '',
@@ -324,21 +328,23 @@ export const ApiController = {
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
 
-    const title = tool ? tool.name : 'WebUtilo — 43 Free Browser Utilities';
+    const title = tool ? tool.name : `WebUtilo | ${TOOLS_CATALOG.length} Free Local AI & Browser Utilities`;
     const subtitle = tool
       ? tool.shortDescription.slice(0, 96)
-      : 'Merge PDFs, trim video, make GIFs, remove backgrounds, and edit audio 100% locally.';
-    const kicker = tool ? `${cat?.name || 'Online Utility'} · ${tool.supportedFormats.join(' / ')}` : 'PDF · Image · Video · Audio · Developer';
+      : '10 local AI tools plus PDF, image, video, audio & developer utilities running in your browser.';
+    const kicker = tool ? `${cat?.name || 'Online Utility'} · ${tool.supportedFormats.join(' / ')}` : 'Local AI · PDF · Image · Video · Audio · Dev';
     const accentColor =
-      tool?.category === 'pdf'
-        ? '#F43F5E'
-        : tool?.category === 'image'
-          ? '#0EA5E9'
-          : tool?.category === 'video'
-            ? '#6366F1'
-            : tool?.category === 'audio'
-              ? '#10B981'
-              : '#3B82F6';
+      tool?.category === 'ai'
+        ? '#4F46E5'
+        : tool?.category === 'pdf'
+          ? '#F43F5E'
+          : tool?.category === 'image'
+            ? '#0EA5E9'
+            : tool?.category === 'video'
+              ? '#6366F1'
+              : tool?.category === 'audio'
+                ? '#10B981'
+                : '#3B82F6';
 
     const svg = `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
@@ -361,7 +367,7 @@ export const ApiController = {
   <text x="112" y="314" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="800">${escapeXml(title)}</text>
   <text x="112" y="382" fill="#94A3B8" font-family="system-ui, -apple-system, sans-serif" font-size="26">${escapeXml(subtitle)}</text>
   <line x1="112" y1="454" x2="1088" y2="454" stroke="#1E293B" stroke-width="1.5"/>
-  <text x="112" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="600">100% Browser-Local · 0 Bytes Uploaded · Free ($0 USD) · No Sign-Up</text>
+  <text x="112" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="600">100% Local Browser · 0 Bytes Uploaded · Free ($0 USD) · No Sign Up</text>
 </svg>`;
 
     res.setHeader('Content-Type', 'image/svg+xml; charset=utf-8');

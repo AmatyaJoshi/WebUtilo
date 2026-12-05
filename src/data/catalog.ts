@@ -1,4 +1,5 @@
 export type ToolCategoryId =
+  | "ai"
   | "pdf"
   | "image"
   | "video"
@@ -61,25 +62,48 @@ export interface SeoArticle {
 
 export const CATEGORIES: CategoryInfo[] = [
 	{
+		id: "ai",
+		name: "AI Tools",
+		shortName: "AI Tools",
+		slug: "ai",
+		description: "Ten private local AI utilities powered by WebGPU and WebAssembly. Summarize documents, extract meeting notes, remove backgrounds, run OCR, transcribe audio, generate alt text, analyze sentiment, search passages by meaning, rewrite copy, and explain code with zero uploads.",
+		seoTitle: "Free Local AI Tools | PDF Summarizer, OCR, Whisper & Vision | WebUtilo",
+		seoDescription: "Run 10 free local browser AI utilities with zero uploads and zero API keys: PDF summarizer, neural background remover, OCR, Whisper transcriber, image captioner, sentiment analyzer, semantic search, meeting notes, text rewriter, and code explainer.",
+		faqs: [
+			{
+				question: "How can WebUtilo run AI tools for $0 with no API key or server uploads?",
+				answer: "WebUtilo executes open weight neural models (Qwen2.5 0.5B, BRIA RMBG 1.4, Whisper Tiny, ViT GPT2, DistilBERT, BERT NER, MiniLM L6, and Tesseract LSTM) directly inside your browser using WebGPU and WebAssembly. Weights cache locally once and run completely on your device."
+			},
+			{
+				question: "Do WebUtilo AI tools work offline after the first run?",
+				answer: "Yes. Once an ONNX or Tesseract model finishes its initial download into browser Cache Storage, subsequent runs start immediately and work offline with zero internet traffic."
+			},
+			{
+				question: "Are my documents, images, audio, or source code used to train AI models?",
+				answer: "Never. Zero bytes of your input leave your computer or phone. Because inference runs inside a local browser Web Worker, no cloud provider or external AI API ever sees your data."
+			}
+		]
+	},
+	{
 		id: "pdf",
 		name: "PDF Suite",
 		shortName: "PDF Tools",
 		slug: "pdf",
-		description: "Complete browser-native PDF toolkit: merge, split, compress, organize pages, convert to/from Word, Excel, PowerPoint, JPG, and HTML, add watermarks, page numbers, sign, crop, redact, unlock, and compare PDFs with zero server uploads.",
-		seoTitle: "Free Online PDF Tools — Merge, Compress, Convert & Edit PDFs | WebUtilo",
-		seoDescription: "Use 18 free online PDF tools directly in your browser. Merge, split, compress, sign, watermark, rotate, and convert PDF to Word, Excel, JPG, and more with zero uploads.",
+		description: "Complete browser PDF toolkit: merge, split, compress, organize pages, convert with Word, Excel, PowerPoint, JPG, and HTML, add watermarks, page numbers, sign, crop, redact, unlock, and compare PDFs with zero uploads.",
+		seoTitle: "Free Online PDF Tools | Merge, Compress, Convert & Edit PDFs | WebUtilo",
+		seoDescription: "Use 19 free online PDF tools directly in your browser. Merge, split, compress, sign, watermark, rotate, and convert PDF to Word, Excel, JPG, and more with zero uploads.",
 		faqs: [
 			{
 				question: "Are my PDF documents uploaded to a remote server when using WebUtilo?",
-				answer: "No. Every PDF tool on WebUtilo runs 100% locally inside your web browser using pdf-lib and PDF.js. Sensitive contracts, financial statements, and IDs never leave your device."
+				answer: "No. Every PDF tool on WebUtilo runs 100% locally inside your web browser using PDF libraries in memory. Sensitive contracts, financial statements, and IDs never leave your device."
 			},
 			{
 				question: "Does WebUtilo add watermarks or limit daily PDF tasks?",
-				answer: "Never. All PDF utilities are free to use without sign-up, daily file caps, or forced WebUtilo watermarks."
+				answer: "Never. All PDF utilities are free to use without sign up, daily file caps, or forced WebUtilo watermarks."
 			},
 			{
 				question: "Can I convert Word (.docx) and Excel (.xlsx) files to PDF offline in my browser?",
-				answer: "Yes. WebUtilo parses .docx documents with Mammoth and spreadsheets with SheetJS locally in JavaScript, then generates clean multi-page PDF files directly in browser memory."
+				answer: "Yes. WebUtilo parses .docx documents with Mammoth and spreadsheets with SheetJS locally in JavaScript, then generates clean multipage PDF files directly in browser memory."
 			}
 		]
 	},
@@ -89,14 +113,14 @@ export const CATEGORIES: CategoryInfo[] = [
 		shortName: "Images",
 		slug: "image",
 		description: "Compress, resize, crop, rotate, remove backgrounds, create official passport photos, and convert JPG, PNG, and WebP assets locally using HTML5 Canvas.",
-		seoTitle: "Free Online Image Tools — Compress, Resize, Background Remover & Passport Photo | WebUtilo",
+		seoTitle: "Free Online Image Tools | Compress, Resize, Background Remover & Passport Photo | WebUtilo",
 		seoDescription: "Compress, resize, crop, remove image backgrounds, make passport photos, and convert JPG, PNG, and WebP locally in your browser with zero uploads.",
 		faqs: [{
 			question: "Does compressing or resizing images strip EXIF GPS location data?",
-			answer: "Yes. Re-encoding pixels through HTML5 Canvas outputs clean image files without embedded camera GPS coordinates or device metadata."
+			answer: "Yes. Encoding pixels through HTML5 Canvas outputs clean image files without embedded camera GPS coordinates or device metadata."
 		}, {
-			question: "Can I generate print-ready 4x6 passport photo sheets?",
-			answer: "Yes. The Passport Photo Maker supports US 2x2 inch, UK/EU/India 35x45 mm, Canada 50x70 mm, and custom dimensions, exporting both single photos and multi-photo 4x6 inch print sheets."
+			question: "Can I generate print ready 4x6 passport photo sheets?",
+			answer: "Yes. The Passport Photo Maker supports US 2x2 inch, UK, EU, and India 35x45 mm, Canada 50x70 mm, and custom dimensions, exporting single photos and tiled 4x6 inch print sheets."
 		}]
 	},
 	{
@@ -104,15 +128,15 @@ export const CATEGORIES: CategoryInfo[] = [
 		name: "Video Tools",
 		shortName: "Video",
 		slug: "video",
-		description: "Compress MP4/WebM clips, trim exact timestamps, convert video to animated GIF, turn audio into waveform videos, and extract lossless audio tracks on your device.",
-		seoTitle: "Free Online Video Tools — Compress, Trim, Video to GIF & Extract Audio | WebUtilo",
+		description: "Compress MP4 and WebM clips, trim exact timestamps, convert video to animated GIF, turn audio into waveform videos, and extract lossless audio tracks on your device.",
+		seoTitle: "Free Online Video Tools | Compress, Trim, Video to GIF & Extract Audio | WebUtilo",
 		seoDescription: "Compress, trim, convert video to animated GIF, create waveform videos from audio, and extract audio tracks locally in your browser without software installs.",
 		faqs: [{
-			question: "How does browser-based video compression and trimming work without uploading?",
-			answer: "WebUtilo decodes your video natively in the browser, renders frames at your chosen resolution or time range onto an offscreen Canvas, and encodes output via hardware-accelerated MediaRecorder."
+			question: "How does browser video compression and trimming work without uploading?",
+			answer: "WebUtilo decodes your video natively in the browser, renders frames at your chosen resolution or time range onto an offscreen Canvas, and encodes output via hardware accelerated MediaRecorder."
 		}, {
 			question: "Does the Video to GIF converter create real animated GIF files?",
-			answer: "Yes. WebUtilo includes a built-in pure TypeScript GIF89a LZW encoder that samples video frames locally and exports standard looping .gif files."
+			answer: "Yes. WebUtilo includes a pure TypeScript GIF89a LZW encoder that samples video frames locally and exports standard looping .gif files."
 		}]
 	},
 	{
@@ -120,15 +144,15 @@ export const CATEGORIES: CategoryInfo[] = [
 		name: "Audio Tools",
 		shortName: "Audio",
 		slug: "audio",
-		description: "Trim waveforms, boost volume up to +18 dB, change playback speed, convert and merge audio tracks, and run browser Text-to-Speech & Voice Dictation locally.",
-		seoTitle: "Free Online Audio Tools — Trim, Volume Booster, Converter & Text to Speech | WebUtilo",
-		seoDescription: "Trim audio clips, boost volume, change speed, merge and convert audio to WAV, and use Text-to-Speech locally via Web Audio API and Web Speech API.",
+		description: "Trim waveforms, boost volume up to +18 dB, change playback speed, convert and merge audio tracks, and run browser Text to Speech and Voice Dictation locally.",
+		seoTitle: "Free Online Audio Tools | Trim, Volume Booster, Converter & Text to Speech | WebUtilo",
+		seoDescription: "Trim audio clips, boost volume, change speed, merge and convert audio to WAV, and use Text to Speech locally via Web Audio API and Web Speech API.",
 		faqs: [{
-			question: "Why does WebUtilo export audio as 16-bit PCM WAV?",
-			answer: "Web Audio API decodes MP3, M4A, OGG, and WAV files into uncompressed PCM buffers, enabling instant, zero-loss studio-grade WAV exports without waiting for cloud servers."
+			question: "Why does WebUtilo export audio as 16 bit PCM WAV?",
+			answer: "Web Audio API decodes MP3, M4A, OGG, and WAV files into uncompressed PCM buffers, enabling instant, lossless studio WAV exports without waiting for cloud servers."
 		}, {
 			question: "Will boosting volume cause harsh audio distortion?",
-			answer: "The Volume Booster applies a built-in soft-clipping tanh limiter so louder tracks stay punchy and clean without harsh digital clipping."
+			answer: "The Volume Booster applies a smooth tanh limiter so louder tracks stay punchy and clean without harsh digital clipping."
 		}]
 	},
 	{
@@ -137,7 +161,7 @@ export const CATEGORIES: CategoryInfo[] = [
 		shortName: "Text",
 		slug: "text",
 		description: "Measure word counts, reading time, and top keyword density, or transform casing, deduplicate lines, and clean whitespace instantaneously.",
-		seoTitle: "Free Online Text Tools — Word Counter & Case Converter | WebUtilo",
+		seoTitle: "Free Online Text Tools | Word Counter & Case Converter | WebUtilo",
 		seoDescription: "Count words, characters, sentences, reading time, convert text casing, and remove duplicate lines privately in your browser.",
 		faqs: [{
 			question: "Is text pasted into WebUtilo logged or used to train models?",
@@ -149,12 +173,12 @@ export const CATEGORIES: CategoryInfo[] = [
 		name: "Developer Tools",
 		shortName: "Developer",
 		slug: "developer",
-		description: "Format and validate RFC 8259 JSON, encode/decode UTF-8 Base64 and file Data URIs, generate UUID v4 batches, and compute SHA-256/384/512 hashes locally.",
-		seoTitle: "Free Online Developer Tools — JSON Formatter, Base64, UUID & SHA Hash | WebUtilo",
+		description: "Format and validate RFC 8259 JSON, encode and decode UTF8 Base64 and file Data URIs, generate UUID v4 batches, and compute SHA256, SHA384, and SHA512 hashes locally.",
+		seoTitle: "Free Online Developer Tools | JSON Formatter, Base64, UUID & SHA Hash | WebUtilo",
 		seoDescription: "Format and validate JSON, encode Base64 strings and files, generate cryptographic UUID v4 IDs, and compute SHA digests locally in your browser.",
 		faqs: [{
 			question: "Is it safe to paste internal API payloads into the JSON Formatter?",
-			answer: "Yes. Parsing, key sorting, and formatting execute completely inside browser memory—open your DevTools Network tab to verify zero outbound traffic."
+			answer: "Yes. Parsing, key sorting, and formatting execute completely inside browser memory. Open your DevTools Network tab to verify zero outbound traffic."
 		}]
 	},
 	{
@@ -162,12 +186,12 @@ export const CATEGORIES: CategoryInfo[] = [
 		name: "Productivity Tools",
 		shortName: "Productivity",
 		slug: "productivity",
-		description: "Create permanent static PNG and vector SVG QR codes and generate high-entropy CSPRNG passwords with zero server transmission.",
-		seoTitle: "Free Online Productivity Tools — Static QR Code & Password Generator | WebUtilo",
-		seoDescription: "Generate never-expiring static QR codes in PNG/SVG and create high-entropy cryptographic passwords directly in your browser.",
+		description: "Create permanent static PNG and vector SVG QR codes and generate high entropy CSPRNG passwords with zero server transmission.",
+		seoTitle: "Free Online Productivity Tools | Static QR Code & Password Generator | WebUtilo",
+		seoDescription: "Generate permanent static QR codes in PNG and SVG and create high entropy cryptographic passwords directly in your browser.",
 		faqs: [{
 			question: "Do WebUtilo QR codes ever expire or redirect through tracking links?",
-			answer: "No. WebUtilo encodes your exact URL, Wi-Fi config, or text payload directly into a static QR code that works forever with zero tracking."
+			answer: "No. WebUtilo encodes your exact URL, WiFi config, or text payload directly into a static QR code that works forever with zero tracking."
 		}]
 	}
 ];
@@ -198,7 +222,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		faqs: [
 			{
 				question: "Are confidential PDFs uploaded to a server when merging?",
-				answer: "No. pdf-lib runs 100% client-side in your browser tab. Your documents never touch any server."
+				answer: "No. pdf-lib runs 100% local browser in your browser tab. Your documents never touch any server."
 			},
 			{
 				question: "Does merging compress or degrade PDF vector text?",
@@ -206,7 +230,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			},
 			{
 				question: "How many PDF files can I merge at once?",
-				answer: "There is no artificial count limit—you can combine as many PDFs as your device memory comfortably holds."
+				answer: "There is no artificial count limit, you can combine as many PDFs as your device memory comfortably holds."
 			}
 		],
 		relatedSlugs: [
@@ -214,8 +238,8 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"organize-pdf",
 			"compress-pdf"
 		],
-		seoTitle: "Merge PDF Online Free — Combine PDF Files Privately | WebUtilo",
-		seoDescription: "Merge multiple PDF files into one document free in your browser. No sign-up, no watermarks, zero server uploads."
+		seoTitle: "Merge PDF Online Free | Combine PDF Files Privately | WebUtilo",
+		seoDescription: "Merge multiple PDF files into one document free in your browser. No sign up, no watermarks, zero server uploads."
 	},
 	{
 		slug: "split-pdf",
@@ -258,7 +282,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"organize-pdf",
 			"pdf-to-jpg"
 		],
-		seoTitle: "Split PDF Online Free — Extract Pages or Burst to ZIP | WebUtilo",
+		seoTitle: "Split PDF Online Free | Extract Pages or Burst to ZIP | WebUtilo",
 		seoDescription: "Split PDF files by page range or extract every page into a ZIP archive directly in your browser. Free and private."
 	},
 	{
@@ -302,7 +326,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"pdf-to-jpg",
 			"repair-unlock-pdf"
 		],
-		seoTitle: "Compress PDF Online Free — Reduce PDF File Size Locally | WebUtilo",
+		seoTitle: "Compress PDF Online Free | Reduce PDF File Size Locally | WebUtilo",
 		seoDescription: "Shrink PDF file size online free with lossless or strong compression directly in your browser. Zero uploads or watermarks."
 	},
 	{
@@ -339,13 +363,13 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"rotate-pdf",
 			"merge-pdf"
 		],
-		seoTitle: "Organize & Delete PDF Pages Online Free — Visual Editor | WebUtilo",
+		seoTitle: "Organize & Delete PDF Pages Online Free | Visual Editor | WebUtilo",
 		seoDescription: "Reorder, rotate, duplicate, and delete PDF pages visually with live page thumbnails directly in your browser."
 	},
 	{
 		slug: "pdf-to-jpg",
 		name: "PDF to JPG / PNG",
-		shortDescription: "Convert every PDF page to crisp high-DPI JPG or PNG images and download individually or as ZIP.",
+		shortDescription: "Convert PDF pages to crisp high DPI JPG or PNG images individually or as ZIP.",
 		longDescription: "Render PDF pages into high-resolution JPG or PNG images using Mozilla PDF.js and HTML5 Canvas. Pick 1x, 2x, or 3x scale for sharp print or web visuals and export single frames or a full ZIP bundle.",
 		category: "pdf",
 		popular: true,
@@ -376,13 +400,13 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"compress-pdf",
 			"split-pdf"
 		],
-		seoTitle: "PDF to JPG & PNG Converter Online Free — High-DPI & ZIP | WebUtilo",
-		seoDescription: "Convert PDF pages to high-resolution JPG or PNG images directly in your browser with one-click ZIP download."
+		seoTitle: "PDF to JPG & PNG Converter Online Free | High-DPI & ZIP | WebUtilo",
+		seoDescription: "Convert PDF pages to high-resolution JPG or PNG images directly in your browser with instant ZIP download."
 	},
 	{
 		slug: "jpg-to-pdf",
 		name: "JPG & Image to PDF",
-		shortDescription: "Turn JPG, PNG, and WebP photos into a clean multi-page PDF with A4, Letter, or Fit sizing.",
+		shortDescription: "Turn JPG, PNG, and WebP photos into a clean multipage PDF with A4 or Letter sizing.",
 		longDescription: "Combine one or more JPG, PNG, or WebP images into a polished PDF document locally. Reorder photos, choose A4, US Letter, or exact Image Fit page geometry, pick portrait or landscape orientation, and configure margins.",
 		category: "pdf",
 		popular: true,
@@ -417,14 +441,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"merge-pdf",
 			"compress-pdf"
 		],
-		seoTitle: "JPG to PDF Converter Online Free — Combine Images to PDF | WebUtilo",
+		seoTitle: "JPG to PDF Converter Online Free | Combine Images to PDF | WebUtilo",
 		seoDescription: "Convert JPG, PNG, and WebP images into a multi-page PDF with A4, US Letter, and custom margins directly in your browser."
 	},
 	{
 		slug: "pdf-to-word",
 		name: "PDF to Word",
 		shortDescription: "Extract structured text and page layout from any PDF into an editable Word (.doc) document.",
-		longDescription: "Parse multi-page PDF text lines and paragraph blocks locally via PDF.js and export a cleanly formatted Microsoft Word-compatible (.doc) file plus editable plain text preview—zero cloud uploads.",
+		longDescription: "Parse multi-page PDF text lines and paragraph blocks locally via PDF.js and export a cleanly formatted Microsoft Word-compatible (.doc) file plus editable plain text preview, zero cloud uploads.",
 		category: "pdf",
 		popular: true,
 		processingMode: "browser",
@@ -454,14 +478,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"pdf-to-excel",
 			"pdf-reader-compare"
 		],
-		seoTitle: "PDF to Word Converter Online Free — Editable DOC Export | WebUtilo",
+		seoTitle: "PDF to Word Converter Online Free | Editable DOC Export | WebUtilo",
 		seoDescription: "Convert PDF documents into editable Word (.doc) files locally in your browser with zero uploads and instant download."
 	},
 	{
 		slug: "word-to-pdf",
 		name: "Word to PDF",
-		shortDescription: "Convert Microsoft Word (.docx) documents into clean, print-ready PDF files in your browser.",
-		longDescription: "Parse real Microsoft Word .docx files locally using Mammoth and typeset headings, paragraphs, and bullet lists onto crisp A4 or US Letter PDF pages with pdf-lib—no Microsoft Office required.",
+		shortDescription: "Convert Microsoft Word (.docx) documents into clean, print ready PDF files locally.",
+		longDescription: "Parse real Microsoft Word .docx files locally using Mammoth and typeset headings, paragraphs, and bullet lists onto crisp A4 or US Letter PDF pages with pdf-lib, no Microsoft Office required.",
 		category: "pdf",
 		popular: true,
 		processingMode: "browser",
@@ -475,7 +499,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		howToSteps: [
 			"Drop a Microsoft Word (.docx) file into the dropzone.",
 			"Inspect the parsed document preview and choose A4 or US Letter page format.",
-			"Click Convert to PDF to generate and download your print-ready PDF locally."
+			"Click Convert to PDF to generate and download your print ready PDF locally."
 		],
 		useCases: ["Locking resume and cover letter formatting into a universal PDF before job applications.", "Sharing client proposals and SOPs in read-only PDF format."],
 		faqs: [{
@@ -490,7 +514,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"excel-to-pdf",
 			"html-to-pdf"
 		],
-		seoTitle: "Word to PDF Converter Online Free — DOCX to PDF Locally | WebUtilo",
+		seoTitle: "Word to PDF Converter Online Free | DOCX to PDF Locally | WebUtilo",
 		seoDescription: "Convert Microsoft Word (.docx) documents to clean A4 or US Letter PDF files privately in your browser."
 	},
 	{
@@ -527,7 +551,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"pdf-to-word",
 			"split-pdf"
 		],
-		seoTitle: "PDF to Excel Converter Online Free — Extract Tables to XLSX | WebUtilo",
+		seoTitle: "PDF to Excel Converter Online Free | Extract Tables to XLSX | WebUtilo",
 		seoDescription: "Extract PDF tables into real Microsoft Excel (.xlsx) and CSV spreadsheets locally in your browser with zero uploads."
 	},
 	{
@@ -568,13 +592,13 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"word-to-pdf",
 			"html-to-pdf"
 		],
-		seoTitle: "Excel & CSV to PDF Converter Online Free — XLSX to PDF | WebUtilo",
+		seoTitle: "Excel & CSV to PDF Converter Online Free | XLSX to PDF | WebUtilo",
 		seoDescription: "Convert Excel (.xlsx, .xls) and CSV spreadsheets into clean landscape or portrait PDF tables directly in your browser."
 	},
 	{
 		slug: "pdf-to-ppt",
 		name: "PDF to Slides / Presentation",
-		shortDescription: "Convert PDF pages into a widescreen presentation deck (HTML Slides) and high-res slide PNG pack.",
+		shortDescription: "Convert PDF pages into a widescreen HTML slide deck and crisp slide PNG pack.",
 		longDescription: "Render every PDF page into crisp 16:9 widescreen slide visuals paired with extracted speaker notes. Download a standalone self-contained HTML slide deck (with keyboard arrow navigation) or a ZIP pack of slide PNGs ready to drop into PowerPoint or Google Slides.",
 		category: "pdf",
 		popular: false,
@@ -608,7 +632,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "html-to-pdf",
 		name: "HTML & Markdown to PDF",
-		shortDescription: "Convert HTML markup, Markdown notes, or plain text documents into formatted multi-page PDFs.",
+		shortDescription: "Convert HTML markup, Markdown notes, or plain text into formatted multipage PDFs.",
 		longDescription: "Paste or drop .html, .md, or .txt files, automatically strip tags while preserving headings, paragraphs, and lists, and generate a cleanly typeset PDF document inside browser memory.",
 		category: "pdf",
 		popular: false,
@@ -673,7 +697,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"merge-pdf",
 			"split-pdf"
 		],
-		seoTitle: "Rotate PDF Pages Online Free — Lossless 90°/180°/270° | WebUtilo",
+		seoTitle: "Rotate PDF Pages Online Free | Lossless 90°/180°/270° | WebUtilo",
 		seoDescription: "Rotate PDF pages losslessly and inspect embedded PDF metadata directly in your browser."
 	},
 	{
@@ -706,7 +730,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"sign-pdf",
 			"redact-crop-pdf"
 		],
-		seoTitle: "Watermark PDF Online Free — Add Custom Text Stamps | WebUtilo",
+		seoTitle: "Watermark PDF Online Free | Add Custom Text Stamps | WebUtilo",
 		seoDescription: "Add customizable diagonal or centered text watermarks with opacity and color controls to any PDF locally."
 	},
 	{
@@ -739,7 +763,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"watermark-pdf",
 			"organize-pdf"
 		],
-		seoTitle: "Add Page Numbers to PDF Online Free — Custom Headers & Footers | WebUtilo",
+		seoTitle: "Add Page Numbers to PDF Online Free | Custom Headers & Footers | WebUtilo",
 		seoDescription: "Automatically number PDF pages in 6 header or footer positions with cover-page skip directly in your browser."
 	},
 	{
@@ -776,7 +800,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"redact-crop-pdf",
 			"merge-pdf"
 		],
-		seoTitle: "Sign PDF Online Free — Draw or Type Electronic Signature | WebUtilo",
+		seoTitle: "Sign PDF Online Free | Draw or Type Electronic Signature | WebUtilo",
 		seoDescription: "Sign PDF documents free in your browser by drawing or typing a signature with live visual placement and zero uploads."
 	},
 	{
@@ -810,14 +834,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"repair-unlock-pdf",
 			"split-pdf"
 		],
-		seoTitle: "Crop & Redact PDF Online Free — Trim Margins & Black Out Info | WebUtilo",
+		seoTitle: "Crop & Redact PDF Online Free | Trim Margins & Black Out Info | WebUtilo",
 		seoDescription: "Crop PDF page margins and visually redact sensitive content with permanent flatten option directly in your browser."
 	},
 	{
 		slug: "pdf-reader-compare",
 		name: "PDF Reader & Compare",
-		shortDescription: "Read PDFs with instant text search or compare two PDF versions side-by-side line-by-line.",
-		longDescription: "Open any PDF in a fast browser reader with zoom, page jump, and keyword search—or switch to Compare Mode to load two PDF revisions and highlight added and removed lines side-by-side locally.",
+		shortDescription: "Read PDFs with instant text search or compare two PDF versions side by side.",
+		longDescription: "Open any PDF in a fast browser reader with zoom, page jump, and keyword search, or switch to Compare Mode to load two PDF revisions and highlight added and removed lines side by side locally.",
 		category: "pdf",
 		popular: false,
 		processingMode: "browser",
@@ -850,7 +874,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "repair-unlock-pdf",
 		name: "Repair, Unlock & Scrub PDF",
-		shortDescription: "Rebuild damaged PDF cross-reference tables, remove owner print/copy locks, and edit metadata.",
+		shortDescription: "Rebuild damaged PDF structures, remove owner print/copy locks, and edit metadata.",
 		longDescription: "Re-serialize problematic PDFs via pdf-lib to repair malformed cross-reference tables, remove owner permission restrictions (where authorized), and scrub or update hidden Author, Creator, and Title metadata.",
 		category: "pdf",
 		popular: false,
@@ -885,7 +909,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		slug: "image-compressor",
 		name: "Image Compressor",
 		shortDescription: "Reduce JPG, PNG, and WebP file sizes in batches with live quality control and exact byte savings.",
-		longDescription: "Compress raster images locally using HTML5 Canvas. Tune quality and output format (WebP or JPEG) while inspecting side-by-side byte savings—zero files uploaded.",
+		longDescription: "Compress raster images locally using HTML5 Canvas. Tune quality and output format (WebP or JPEG) while inspecting side by side byte savings, zero files uploaded.",
 		category: "image",
 		popular: true,
 		processingMode: "browser",
@@ -919,14 +943,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"webp-converter",
 			"image-crop-rotate"
 		],
-		seoTitle: "Free Online Image Compressor — Shrink JPG, PNG & WebP | WebUtilo",
+		seoTitle: "Free Online Image Compressor | Shrink JPG, PNG & WebP | WebUtilo",
 		seoDescription: "Compress JPG, PNG, and WebP images locally in your browser with batch processing and zero uploads."
 	},
 	{
 		slug: "image-resizer",
 		name: "Image Resizer",
-		shortDescription: "Scale images to exact pixel dimensions or standard web/social presets with aspect-ratio lock.",
-		longDescription: "Resize PNG, JPG, and WebP assets to exact pixel dimensions using high-quality Canvas resampling with one-click OG, HD, Square, and Icon presets.",
+		shortDescription: "Scale images to exact pixel dimensions or web presets with aspect ratio lock.",
+		longDescription: "Resize PNG, JPG, and WebP assets to exact pixel dimensions using high quality Canvas resampling with instant OG, HD, Square, and Icon presets.",
 		category: "image",
 		popular: true,
 		processingMode: "browser",
@@ -956,14 +980,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"image-crop-rotate",
 			"passport-photo-maker"
 		],
-		seoTitle: "Resize Image Online Free — Exact Pixels & Presets | WebUtilo",
+		seoTitle: "Resize Image Online Free | Exact Pixels & Presets | WebUtilo",
 		seoDescription: "Resize JPG, PNG, and WebP images to exact pixel dimensions privately in your browser."
 	},
 	{
 		slug: "background-remover",
 		name: "Background Remover",
 		shortDescription: "Remove solid or studio photo backgrounds cleanly via pixel chroma cutout and export transparent PNG.",
-		longDescription: "Click any background pixel on your image—or auto-detect corners—and dial tolerance and edge feathering to punch crisp transparent alpha cutouts locally. Export as transparent PNG or swap in a solid studio backdrop color.",
+		longDescription: "Click any background pixel on your image, or auto detect corners, and dial tolerance and edge feathering to punch crisp transparent alpha cutouts locally. Export as transparent PNG or swap in a solid studio backdrop color.",
 		category: "image",
 		popular: true,
 		processingMode: "browser",
@@ -997,14 +1021,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"image-crop-rotate",
 			"png-to-jpg"
 		],
-		seoTitle: "Free Background Remover Online — Transparent PNG Cutout | WebUtilo",
+		seoTitle: "Free Background Remover Online | Transparent PNG Cutout | WebUtilo",
 		seoDescription: "Remove image backgrounds locally in your browser with eyedropper tolerance, edge feathering, and transparent PNG export."
 	},
 	{
 		slug: "passport-photo-maker",
 		name: "Passport Photo Maker",
 		shortDescription: "Format official US 2×2 in, UK/EU/India 35×45 mm, and Visa photos plus 4×6 print sheets.",
-		longDescription: "Crop and size ID photos to exact official passport and visa dimensions at 300 DPI. Position your face using alignment guides, adjust zoom and brightness, and export either a single digital photo or a print-ready 4×6 inch multi-photo sheet.",
+		longDescription: "Crop and size ID photos to exact official passport and visa dimensions at 300 DPI. Position your face using alignment guides, adjust zoom and brightness, and export either a single digital photo or a print ready 4×6 inch multi-photo sheet.",
 		category: "image",
 		popular: true,
 		processingMode: "browser",
@@ -1021,7 +1045,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"Select your country standard (US 2×2 in, UK/EU/India 35×45 mm, Canada 50×70 mm, Japan 35×45 mm).",
 			"Adjust zoom and vertical/horizontal framing inside the head guide, then download a Single Photo or 4×6 Print Sheet."
 		],
-		useCases: ["Creating compliant US, UK, Schengen, Indian, or Canadian passport & visa photos at home.", "Printing 6–8 wallet-sized ID photos on a single inexpensive 4×6 inch drugstore print."],
+		useCases: ["Creating compliant US, UK, Schengen, Indian, or Canadian passport & visa photos at home.", "Printing 6 to 8 wallet sized ID photos on a single inexpensive 4×6 inch drugstore print."],
 		faqs: [{
 			question: "What resolution are the exported passport photos?",
 			answer: "All exports render at true 300 DPI (for example, 600×600 px for US 2×2 inch and 1800×1200 px for a 4×6 inch print sheet)."
@@ -1034,7 +1058,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"image-crop-rotate",
 			"image-resizer"
 		],
-		seoTitle: "Free Passport Photo Maker — US 2×2, 35×45 mm & 4×6 Print Sheet | WebUtilo",
+		seoTitle: "Free Passport Photo Maker | US 2×2, 35×45 mm & 4×6 Print Sheet | WebUtilo",
 		seoDescription: "Create 300 DPI passport and visa photos with official size presets and 4×6 print sheets privately in your browser."
 	},
 	{
@@ -1065,7 +1089,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		useCases: ["Framing 16:9 YouTube thumbnails, 9:16 Reels covers, or 1:1 avatars.", "Correcting upside-down mobile photos and boosting dim lighting."],
 		faqs: [{
 			question: "Does cropping lower image sharpness?",
-			answer: "No—cropped pixels are extracted directly from the full native resolution image."
+			answer: "No, cropped pixels are extracted directly from the full native resolution image."
 		}],
 		relatedSlugs: [
 			"image-resizer",
@@ -1078,7 +1102,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "jpg-to-png",
 		name: "JPG to PNG",
-		shortDescription: "Convert JPEG images to lossless PNG files in batches with instant client-side downloads.",
+		shortDescription: "Convert JPEG images to lossless PNG files in batches with instant local downloads.",
 		longDescription: "Decode JPG/JPEG images and re-encode as lossless PNG files inside browser memory with batch queue support.",
 		category: "image",
 		popular: false,
@@ -1094,14 +1118,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		useCases: ["Preparing images for lossless editing workflows and design tools."],
 		faqs: [{
 			question: "Is there any limit on batch conversions?",
-			answer: "No account limits—convert up to 15 images per batch directly in browser memory."
+			answer: "No account limits, convert up to 15 images per batch directly in browser memory."
 		}],
 		relatedSlugs: [
 			"png-to-jpg",
 			"webp-converter",
 			"image-compressor"
 		],
-		seoTitle: "JPG to PNG Converter Online Free — Zero Uploads | WebUtilo",
+		seoTitle: "JPG to PNG Converter Online Free | Zero Uploads | WebUtilo",
 		seoDescription: "Convert JPG images to lossless PNG directly in your browser with batch support."
 	},
 	{
@@ -1130,14 +1154,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"image-compressor",
 			"webp-converter"
 		],
-		seoTitle: "PNG to JPG Converter Online Free — Custom Matte Fill | WebUtilo",
+		seoTitle: "PNG to JPG Converter Online Free | Custom Matte Fill | WebUtilo",
 		seoDescription: "Convert PNG to JPG locally in your browser with custom background fill and quality control."
 	},
 	{
 		slug: "webp-converter",
 		name: "WebP Converter",
 		shortDescription: "Convert JPG and PNG assets to modern WebP or decode WebP back to PNG and JPEG.",
-		longDescription: "Bi-directional client-side image format conversion supporting WebP, PNG, and JPEG with quality control.",
+		longDescription: "Two way local browser image format conversion supporting WebP, PNG, and JPEG with quality control.",
 		category: "image",
 		popular: false,
 		processingMode: "browser",
@@ -1168,7 +1192,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"jpg-to-png",
 			"png-to-jpg"
 		],
-		seoTitle: "Free WebP Converter Online — Convert To & From WebP | WebUtilo",
+		seoTitle: "Free WebP Converter Online | Convert To & From WebP | WebUtilo",
 		seoDescription: "Convert images to and from WebP locally in your browser with zero uploads."
 	},
 	{
@@ -1206,7 +1230,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"video-to-gif",
 			"video-to-mp3"
 		],
-		seoTitle: "Free Online Video Compressor — Shrink Video Locally | WebUtilo",
+		seoTitle: "Free Online Video Compressor | Shrink Video Locally | WebUtilo",
 		seoDescription: "Compress MP4 and WebM videos directly in your browser with configurable resolution and bitrate."
 	},
 	{
@@ -1244,14 +1268,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"video-to-gif",
 			"video-to-mp3"
 		],
-		seoTitle: "Free Online Video Trimmer & Cutter — No Watermark | WebUtilo",
+		seoTitle: "Free Online Video Trimmer & Cutter | No Watermark | WebUtilo",
 		seoDescription: "Trim and cut MP4, WebM, and MOV video clips directly in your browser with zero uploads and no watermarks."
 	},
 	{
 		slug: "video-to-gif",
 		name: "Video to GIF Converter",
 		shortDescription: "Turn MP4, WebM, or MOV clips into looping animated GIFs with custom FPS and width.",
-		longDescription: "Sample frames from any segment of your video and encode a real, universally playable animated GIF89a file right inside your browser—ideal for GitHub PRs, docs, and social posts.",
+		longDescription: "Sample frames from any segment of your video and encode a real, universally playable animated GIF89a file right inside your browser, ideal for GitHub PRs, docs, and social posts.",
 		category: "video",
 		popular: true,
 		processingMode: "browser",
@@ -1269,20 +1293,20 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		],
 		howToSteps: [
 			"Drop an MP4, WebM, or MOV video clip.",
-			"Set Start/End seconds (up to 15s recommended), output width (320–640px), and frame rate (5–15 FPS).",
+			"Set Start/End seconds (up to 15s recommended), output width (320 to 640px), and frame rate (5 to 15 FPS).",
 			"Click Convert to GIF to encode and download your animated .gif locally."
 		],
 		useCases: ["Embedding interactive UI demos directly into GitHub pull requests and Notion docs.", "Creating lightweight looping clips from tutorials and product walkthroughs."],
 		faqs: [{
 			question: "How do I keep my animated GIF file size small?",
-			answer: "Use 8–10 FPS, keep clips between 3 and 8 seconds, and choose 400–480px width for crisp yet compact GIFs."
+			answer: "Use 8 to 10 FPS, keep clips between 3 and 8 seconds, and choose 400 to 480px width for crisp yet compact GIFs."
 		}],
 		relatedSlugs: [
 			"video-trimmer",
 			"video-compressor",
 			"image-compressor"
 		],
-		seoTitle: "Video to GIF Converter Online Free — MP4 to Animated GIF | WebUtilo",
+		seoTitle: "Video to GIF Converter Online Free | MP4 to Animated GIF | WebUtilo",
 		seoDescription: "Convert MP4, WebM, and MOV clips into looping animated GIFs with custom FPS and width directly in your browser."
 	},
 	{
@@ -1312,7 +1336,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		useCases: ["Extracting voiceovers, lectures, and podcast audio from recorded video clips."],
 		faqs: [{
 			question: "Why WAV export?",
-			answer: "Web Audio API decodes tracks to lossless PCM buffers, enabling instant zero-loss WAV export entirely client-side."
+			answer: "Web Audio API decodes tracks to lossless PCM buffers, enabling instant lossless WAV export entirely local browser."
 		}],
 		relatedSlugs: [
 			"audio-trimmer",
@@ -1350,14 +1374,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		useCases: ["Publishing podcast clips and voiceovers to YouTube, X, or LinkedIn with animated audio bars.", "Creating 9:16 audiograms for Instagram Reels and YouTube Shorts."],
 		faqs: [{
 			question: "Is the audio synced inside the exported video?",
-			answer: "Yes. The real-time MediaStream combines both the live Canvas visualizer and your audio track."
+			answer: "Yes. The live MediaStream combines both the live Canvas visualizer and your audio track."
 		}],
 		relatedSlugs: [
 			"audio-trimmer",
 			"audio-volume-booster",
 			"video-compressor"
 		],
-		seoTitle: "Audio to Video Maker Online Free — Animated Waveform Video | WebUtilo",
+		seoTitle: "Audio to Video Maker Online Free | Animated Waveform Video | WebUtilo",
 		seoDescription: "Convert MP3 and WAV audio tracks into 16:9 or 9:16 animated waveform videos with cover art directly in your browser."
 	},
 	{
@@ -1402,7 +1426,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "audio-volume-booster",
 		name: "Audio Volume Booster & Speed",
-		shortDescription: "Boost quiet recordings up to +18 dB with soft-clipping limiter and adjust speed (0.5×–2.0×).",
+		shortDescription: "Boost quiet recordings up to +18 dB with smooth limiter and speed control (0.5x to 2.0x).",
 		longDescription: "Rescue quiet voice memos, lectures, or podcasts. Boost or attenuate gain from -12 dB to +18 dB with a transparent tanh soft-limiter, adjust playback speed smoothly, audition live, and export clean WAV.",
 		category: "audio",
 		popular: false,
@@ -1473,14 +1497,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"audio-volume-booster",
 			"video-to-mp3"
 		],
-		seoTitle: "Free Audio Converter & Audio Merger Online — WAV Export | WebUtilo",
+		seoTitle: "Free Audio Converter & Audio Merger Online | WAV Export | WebUtilo",
 		seoDescription: "Convert MP3, M4A, OGG, and WebM to WAV or merge multiple audio files into one track directly in your browser."
 	},
 	{
 		slug: "text-to-speech",
 		name: "Text to Speech & Voice Dictation",
 		shortDescription: "Read text aloud with natural browser voices across languages or transcribe mic speech to text.",
-		longDescription: "Use your device’s native Web Speech Synthesis engine to read scripts aloud with selectable voices, languages, speed, and pitch—plus switch to Live Dictation mode to transcribe spoken notes directly into copyable text.",
+		longDescription: "Use your device’s native Web Speech Synthesis engine to read scripts aloud with selectable voices, languages, speed, and pitch, plus switch to Live Dictation mode to transcribe spoken notes directly into copyable text.",
 		category: "audio",
 		popular: true,
 		processingMode: "browser",
@@ -1494,7 +1518,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		],
 		howToSteps: [
 			"Paste your script and pick any installed language/voice from the voice selector.",
-			"Adjust speaking rate (0.5×–2.0×) and pitch, then press Speak to listen immediately.",
+			"Adjust speaking rate (0.5× to 2.0×) and pitch, then press Speak to listen immediately.",
 			"Switch to Dictation tab to transcribe live microphone speech to text (Chrome/Edge/Safari)."
 		],
 		useCases: ["Proofreading essays, newsletters, and scripts by listening aloud.", "Drafting hands-free meeting notes and video scripts using live speech-to-text."],
@@ -1514,7 +1538,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		slug: "word-counter",
 		name: "Word & Character Counter",
 		shortDescription: "Measure words, characters, sentences, paragraphs, reading pace, and top keyword frequency.",
-		longDescription: "Real-time local text inspector built for writers, technical editors, and SEO workflows.",
+		longDescription: "Live local text inspector built for writers, technical editors, and SEO workflows.",
 		category: "text",
 		popular: false,
 		processingMode: "browser",
@@ -1541,14 +1565,14 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"text-to-speech",
 			"json-formatter"
 		],
-		seoTitle: "Free Online Word & Character Counter — Instant Stats | WebUtilo",
+		seoTitle: "Free Online Word & Character Counter | Instant Stats | WebUtilo",
 		seoDescription: "Count words, characters, sentences, reading time, and top terms locally in your browser."
 	},
 	{
 		slug: "case-converter",
 		name: "Case Converter & Text Cleaner",
-		shortDescription: "Convert between Title, camelCase, snake_case, kebab-case, and deduplicate or sort lines.",
-		longDescription: "One-click string casing transforms, duplicate line removal, alphabetical sorting, and whitespace cleanup.",
+		shortDescription: "Convert between Title, camelCase, snake_case, and slug formats or deduplicate lines.",
+		longDescription: "Instant string casing transforms, duplicate line removal, alphabetical sorting, and whitespace cleanup.",
 		category: "text",
 		popular: false,
 		processingMode: "browser",
@@ -1568,7 +1592,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		useCases: ["Cleaning pasted spreadsheet columns and converting headings into URL slugs or identifiers."],
 		faqs: [{
 			question: "Does deduplication preserve ordering?",
-			answer: "Yes—first occurrences stay in exact input order."
+			answer: "Yes, first occurrences stay in exact input order."
 		}],
 		relatedSlugs: [
 			"word-counter",
@@ -1596,7 +1620,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		],
 		howToSteps: [
 			"Paste raw or minified JSON into the left editor pane.",
-			"Choose 2-space, 4-space, or Minify mode and optional A–Z key sorting.",
+			"Choose 2 space, 4 space, or Minify mode and optional A to Z key sorting.",
 			"Copy validated JSON or download as a .json file."
 		],
 		useCases: ["Inspecting API responses, webhook bodies, and configuration manifests securely."],
@@ -1609,13 +1633,13 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			"uuid-hash-generator",
 			"case-converter"
 		],
-		seoTitle: "Free Online JSON Formatter & Validator — Beautify & Minify | WebUtilo",
+		seoTitle: "Free Online JSON Formatter & Validator | Beautify & Minify | WebUtilo",
 		seoDescription: "Format, validate, sort keys, and minify JSON locally in your browser."
 	},
 	{
 		slug: "base64-codec",
 		name: "Base64 Encoder / Decoder",
-		shortDescription: "Encode or decode UTF-8 text, URL-safe strings, and local files to Base64 Data URIs.",
+		shortDescription: "Encode or decode UTF8 text, URL safe strings, and local files to Base64 Data URIs.",
 		longDescription: "Unicode-safe TextEncoder/TextDecoder Base64 pipeline supporting RFC 4648 URL-safe output and local file Data URI conversion.",
 		category: "developer",
 		popular: false,
@@ -1648,7 +1672,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "uuid-hash-generator",
 		name: "UUID & SHA Hash Generator",
-		shortDescription: "Generate cryptographic UUID v4 batches and compute SHA-256, SHA-384, and SHA-512 hashes.",
+		shortDescription: "Generate cryptographic UUID v4 batches and compute SHA256, SHA384, and SHA512 hashes.",
 		longDescription: "Powered by the native Web Crypto API for collision-resistant RFC 4122 UUID v4 generation and instant SHA cryptographic digests.",
 		category: "developer",
 		popular: false,
@@ -1682,7 +1706,7 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 	{
 		slug: "qr-code-generator",
 		name: "QR Code Generator",
-		shortDescription: "Create crisp static QR codes for URLs, text, or Wi-Fi and export in PNG or vector SVG.",
+		shortDescription: "Create crisp static QR codes for URLs, text, or WiFi and export in PNG or vector SVG.",
 		longDescription: "Generate static, never-expiring QR codes with custom colors, sizes up to 1024px, selectable error correction (L/M/Q/H), and crisp vector SVG output.",
 		category: "productivity",
 		popular: true,
@@ -1709,19 +1733,19 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 			answer: "Never. WebUtilo encodes your payload directly into a static QR code with zero redirect tracking."
 		}],
 		relatedSlugs: ["password-generator", "image-resizer"],
-		seoTitle: "Free Static QR Code Generator — PNG & Vector SVG | WebUtilo",
+		seoTitle: "Free Static QR Code Generator | PNG & Vector SVG | WebUtilo",
 		seoDescription: "Generate never-expiring static QR codes in PNG and SVG format locally in your browser."
 	},
 	{
 		slug: "password-generator",
 		name: "Password Generator",
-		shortDescription: "Build high-entropy cryptographic passwords with live bit-strength calculation.",
+		shortDescription: "Build high entropy cryptographic passwords with live bit strength calculation.",
 		longDescription: "Uses window.crypto.getRandomValues() to generate unpredictable passwords locally with configurable length, pools, and ambiguous character filtering.",
 		category: "productivity",
 		popular: false,
 		processingMode: "browser",
 		engineLabel: "Web Crypto CSPRNG",
-		supportedFormats: ["8–64 char passwords"],
+		supportedFormats: ["8 to 64 char passwords"],
 		keywords: [
 			"password generator",
 			"strong random password",
@@ -1729,8 +1753,8 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		],
 		howToSteps: [
 			"Adjust password length and toggle uppercase, lowercase, digits, and symbols.",
-			"Review real-time entropy bit strength.",
-			"Copy directly—zero passwords are ever logged or transmitted."
+			"Review live entropy bit strength.",
+			"Copy directly, zero passwords are ever logged or transmitted."
 		],
 		useCases: ["Creating unique production credentials, API secrets, and admin passphrases."],
 		faqs: [{
@@ -1740,6 +1764,406 @@ export const TOOLS_CATALOG: ToolMetadata[] = [
 		relatedSlugs: ["uuid-hash-generator", "qr-code-generator"],
 		seoTitle: "Cryptographic Password Generator Online Free | WebUtilo",
 		seoDescription: "Generate high-entropy passwords locally using Web Crypto CSPRNG with zero server storage."
+	},
+	{
+		slug: "ai-pdf-summarizer",
+		name: "AI PDF & Document Summarizer",
+		shortDescription: "Summarize PDFs, Word docs, and text locally with grounded Q&A.",
+		longDescription: "Drop any PDF, Word (.docx), Markdown, or text file, or paste notes directly, to generate TL;DR, key bullet points, or detailed briefs using a local WebGPU and WASM Qwen2.5 0.5B model. Ask follow up questions grounded strictly in your document with zero uploads and $0 cost.",
+		category: "ai",
+		popular: true,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · Qwen2.5 0.5B (WebGPU/WASM)",
+		supportedFormats: ["PDF", "DOCX", "TXT", "MD"],
+		keywords: [
+			"free ai pdf summarizer",
+			"local ai document summarizer",
+			"offline pdf summarizer no upload",
+			"private ai chat with pdf",
+			"browser ai pdf summary"
+		],
+		howToSteps: [
+			"Drop a PDF, Word (.docx), Markdown, or TXT file, or paste document text directly.",
+			"Choose TL;DR, Key Bullets, or Detailed Brief and click Summarize Document.",
+			"Watch the summary stream locally in real time, copy or export Markdown, and ask grounded follow up questions."
+		],
+		useCases: [
+			"Summarizing confidential legal contracts, NDAs, and financial PDFs without cloud AI leaks.",
+			"Extracting executive bullet points from long research papers, technical specs, and meeting notes."
+		],
+		faqs: [
+			{
+				question: "Is my PDF uploaded to OpenAI or any cloud server when summarizing?",
+				answer: "No. Text is extracted locally via PDF.js or Mammoth and summarized by Qwen2.5 0.5B running inside your browser WebGPU or WASM worker with zero bytes uploaded."
+			},
+			{
+				question: "What if my PDF is a scanned image without selectable text?",
+				answer: "Run the scanned PDF through WebUtilo AI Image OCR first to extract the text locally, then paste it into AI PDF Summarizer."
+			}
+		],
+		relatedSlugs: ["ai-meeting-notes", "ai-semantic-search", "ai-image-ocr"],
+		seoTitle: "Free AI PDF & Document Summarizer | Private Local AI | WebUtilo",
+		seoDescription: "Summarize PDF, DOCX, and text documents 100% locally in your browser with free WebGPU and WASM AI and grounded Q&A. Zero uploads, zero API keys."
+	},
+	{
+		slug: "ai-background-remover",
+		name: "AI Neural Background Remover",
+		shortDescription: "Remove complex photo backgrounds with neural matting and custom backdrops.",
+		longDescription: "Remove complex photo backgrounds with clean hair and edge precision using the BRIA RMBG 1.4 neural segmentation network running locally via WebGPU and WASM. Inspect results with an interactive split slider, apply solid or custom backdrops, adjust edge feathering, and export crisp PNG or WebP.",
+		category: "ai",
+		popular: true,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · BRIA RMBG 1.4 (WebGPU/WASM)",
+		supportedFormats: ["JPG", "PNG", "WebP"],
+		keywords: [
+			"ai background remover free",
+			"neural background remover browser",
+			"rmbg 1.4 online free",
+			"remove photo background no upload",
+			"transparent png cutout ai"
+		],
+		howToSteps: [
+			"Drop a portrait, product photo, pet, or graphic in JPG, PNG, or WebP format.",
+			"Click Remove Background to run BRIA RMBG 1.4 locally in your browser.",
+			"Compare with the Before/After slider, pick a transparent or colored backdrop, adjust feathering, and download PNG or WebP."
+		],
+		useCases: [
+			"Creating ecommerce product cutouts with clean white or transparent backgrounds.",
+			"Isolating portraits, headshots, and hair detail for design decks and passport photos."
+		],
+		faqs: [
+			{
+				question: "How is AI Neural Background Remover different from the standard Background Remover?",
+				answer: "AI Neural Background Remover runs the deep learning BRIA RMBG 1.4 model to segment complex scenes, hair, and uneven lighting automatically, whereas the classic Canvas tool targets flat solid color backdrops instantaneously."
+			},
+			{
+				question: "Does it reduce my image resolution or add watermarks?",
+				answer: "No. Your full resolution photo is composited locally onto HTML5 Canvas and exported cleanly as PNG or WebP with zero watermarks."
+			}
+		],
+		relatedSlugs: ["ai-image-captioner", "background-remover", "passport-photo-maker"],
+		seoTitle: "Free AI Background Remover | Local Neural RMBG Cutout | WebUtilo",
+		seoDescription: "Remove complex image backgrounds locally with BRIA RMBG 1.4 neural AI in your browser. Clean cutout, custom backdrops, PNG and WebP export, zero uploads."
+	},
+	{
+		slug: "ai-image-ocr",
+		name: "AI Image & PDF OCR",
+		shortDescription: "Extract editable text from images, receipts, and scanned PDFs in 12 languages.",
+		longDescription: "Convert screenshots, camera photos, receipts, and multipage scanned PDFs into clean editable text directly in your browser using Tesseract.js LSTM neural optical character recognition. Select from 12 languages, inspect recognition confidence, clean line breaks, and export to TXT or Markdown.",
+		category: "ai",
+		popular: true,
+		processingMode: "browser",
+		engineLabel: "Tesseract.js WASM LSTM + PDF.js",
+		supportedFormats: ["JPG", "PNG", "WebP", "Scanned PDF"],
+		keywords: [
+			"free online ocr",
+			"image to text ai free",
+			"scanned pdf ocr browser",
+			"tesseract ocr online private",
+			"extract text from screenshot"
+		],
+		howToSteps: [
+			"Drop a JPG, PNG, WebP image or a multipage scanned PDF.",
+			"Choose the document language (12 languages supported) and PDF page count if applicable.",
+			"Click Extract Text (OCR), review confidence and text, then copy or download as .TXT or .MD."
+		],
+		useCases: [
+			"Digitizing scanned contracts, invoices, receipts, and printed lecture handouts privately.",
+			"Copying text out of locked screenshots, slide decks, and product photos."
+		],
+		faqs: [
+			{
+				question: "Can AI Image OCR extract text from multipage scanned PDFs?",
+				answer: "Yes. WebUtilo renders each scanned PDF page locally at high DPI via PDF.js and runs Tesseract LSTM OCR page by page directly in your browser."
+			},
+			{
+				question: "Which languages are supported by browser OCR?",
+				answer: "English, Hindi, Spanish, French, German, Italian, Portuguese, Japanese, Simplified Chinese, Korean, Arabic, and Russian."
+			}
+		],
+		relatedSlugs: ["ai-pdf-summarizer", "ai-image-captioner", "pdf-to-word"],
+		seoTitle: "Free AI Image & Scanned PDF OCR | Image to Text Locally | WebUtilo",
+		seoDescription: "Extract text from images, screenshots, and scanned PDFs in 12 languages using local Tesseract LSTM OCR in your browser. Zero uploads, 100% free."
+	},
+	{
+		slug: "ai-audio-transcriber",
+		name: "AI Audio & Speech Transcriber",
+		shortDescription: "Transcribe audio, video, or mic speech locally with Whisper and SRT/VTT export.",
+		longDescription: "Turn voice memos, podcasts, interviews, meeting clips, and videos into accurate timestamped transcripts using OpenAI Whisper Tiny ONNX models running 100% inside your browser. Choose Fast English or Multilingual mode, click timestamps to jump playback, and export TXT, SRT, or VTT captions.",
+		category: "ai",
+		popular: true,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · Whisper Tiny ONNX + Web Audio",
+		supportedFormats: ["MP3", "WAV", "M4A", "OGG", "WebM", "MP4", "Mic"],
+		keywords: [
+			"free ai audio transcriber",
+			"whisper speech to text in browser",
+			"audio to srt subtitles free",
+			"private offline audio transcription",
+			"transcribe video to text no upload"
+		],
+		howToSteps: [
+			"Drop an audio or video file (MP3, WAV, M4A, OGG, WebM, MP4) or record directly from your microphone.",
+			"Choose Fast English (75 MB) or Multilingual (90 MB) Whisper Tiny mode and click Transcribe Audio.",
+			"Click any timestamped segment to jump playback, edit the transcript, and export .TXT, .SRT, or .VTT."
+		],
+		useCases: [
+			"Generating SRT and WebVTT captions for YouTube, Reels, courses, and product demos.",
+			"Transcribing confidential interviews, lectures, and voice notes without uploading audio."
+		],
+		faqs: [
+			{
+				question: "Can I export subtitle files (.SRT and .VTT) directly from the transcription?",
+				answer: "Yes. Whisper generates segment timestamps automatically so you can export ready to upload .SRT and .VTT caption tracks or plain .TXT in one click."
+			},
+			{
+				question: "Does it work on MP4 video files as well as MP3 and WAV audio?",
+				answer: "Yes. WebUtilo decodes and resamples the audio track from MP4 and WebM videos to 16 kHz mono PCM locally via the Web Audio API before running Whisper."
+			}
+		],
+		relatedSlugs: ["ai-meeting-notes", "video-to-mp3", "audio-trimmer"],
+		seoTitle: "Free AI Audio Transcriber | Local Whisper Speech to Text & SRT | WebUtilo",
+		seoDescription: "Transcribe audio, video, and mic recordings into text, SRT, and VTT subtitles 100% locally with Whisper AI in your browser. Zero uploads, $0 cost."
+	},
+	{
+		slug: "ai-text-rewriter",
+		name: "AI Text Rewriter & Translator",
+		shortDescription: "Proofread grammar, adjust tone, or translate into 12 languages locally.",
+		longDescription: "Polish emails, fix grammar, shorten wordy drafts, switch between professional and casual tones, or translate paragraphs across 12 languages using a local WebGPU and WASM Qwen2.5 0.5B language model. Compare live word deltas and chain edits with zero cloud logging.",
+		category: "ai",
+		popular: false,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · Qwen2.5 0.5B (WebGPU/WASM)",
+		supportedFormats: ["Plain Text", "Markdown", "12 Languages"],
+		keywords: [
+			"free ai text rewriter",
+			"private ai proofreader online",
+			"offline ai translator browser",
+			"rewrite email tone free no login",
+			"local ai grammar checker"
+		],
+		howToSteps: [
+			"Paste your email, paragraph, essay, or copy into Original Text.",
+			"Pick a mode: Proofread, Concise, Professional, Casual, Expand, or Translate (with target language).",
+			"Stream the result locally, inspect word count change, copy, or click Use Output as Input to refine further."
+		],
+		useCases: [
+			"Proofreading confidential client emails, HR drafts, and internal memos privately.",
+			"Translating UI strings, product descriptions, and support replies without API quotas."
+		],
+		faqs: [
+			{
+				question: "Does the AI Text Rewriter share my cached model with other WebUtilo AI tools?",
+				answer: "Yes. AI Text Rewriter, AI PDF Summarizer, AI Code Explainer, and AI Meeting Notes share the same cached Qwen2.5 0.5B model so you only download it once."
+			},
+			{
+				question: "Are my drafts logged or stored anywhere?",
+				answer: "Never. All text generation happens inside your local browser tab with zero outbound text transmission."
+			}
+		],
+		relatedSlugs: ["ai-pdf-summarizer", "ai-sentiment-analyzer", "word-counter"],
+		seoTitle: "Free AI Text Rewriter, Proofreader & Translator | Local AI | WebUtilo",
+		seoDescription: "Proofread grammar, rewrite tone, and translate text into 12 languages 100% locally in your browser with zero uploads and zero sign up."
+	},
+	{
+		slug: "ai-code-explainer",
+		name: "AI Code & JSON Explainer",
+		shortDescription: "Explain code step by step, spot bugs, and generate TypeScript types locally.",
+		longDescription: "Paste proprietary source code or internal API JSON payloads for instant local JSON syntax validation, formatting, and WebGPU/WASM AI analysis. Explain logic step by step, audit for bugs and edge cases, summarize nested schemas, or generate TypeScript interfaces without leaking secrets to external APIs.",
+		category: "ai",
+		popular: false,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · Qwen2.5 0.5B (WebGPU/WASM)",
+		supportedFormats: ["JSON", "TypeScript", "JavaScript", "Python", "SQL"],
+		keywords: [
+			"free ai code explainer",
+			"private ai json explainer",
+			"json to typescript ai local",
+			"offline code review ai browser",
+			"explain code without uploading"
+		],
+		howToSteps: [
+			"Paste any TypeScript, JavaScript, Python, SQL, or JSON snippet into the editor.",
+			"Select Explain Step by Step, Find Potential Bugs, Summarize Schema, or Generate TS Types.",
+			"Click Analyze Snippet to stream the engineering breakdown locally and copy the output."
+		],
+		useCases: [
+			"Safely inspecting internal API responses, webhook payloads, and proprietary functions without cloud LLM data leak risks.",
+			"Generating TypeScript interfaces and catching null safety or schema edge cases fast."
+		],
+		faqs: [
+			{
+				question: "Is it safe to paste proprietary company code or internal JSON into AI Code Explainer?",
+				answer: "Yes. Unlike cloud chatbots, WebUtilo executes Qwen2.5 0.5B directly inside your browser worker. Open DevTools Network tab to confirm zero payload uploads."
+			},
+			{
+				question: "Does it validate JSON syntax before running AI analysis?",
+				answer: "Yes. JSON inputs are validated instantaneously on every keystroke so syntax errors are flagged immediately before you even trigger AI inference."
+			}
+		],
+		relatedSlugs: ["json-formatter", "base64-codec", "ai-text-rewriter"],
+		seoTitle: "Free AI Code & JSON Explainer | Private Local Code AI | WebUtilo",
+		seoDescription: "Explain code step by step, find bugs, summarize JSON schemas, and generate TypeScript types 100% locally in your browser. Zero cloud uploads, $0 cost."
+	},
+	{
+		slug: "ai-image-captioner",
+		name: "AI Image Caption & Alt Text",
+		shortDescription: "Generate accessible WCAG alt text, scene captions, and HTML tags locally.",
+		longDescription: "Analyze photos, product shots, and editorial images completely inside your browser using ViT GPT2 vision captioning. Generate descriptive WCAG alt text, copy ready to paste HTML img tags, and extract SEO keywords with zero image uploads.",
+		category: "ai",
+		popular: false,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · ViT GPT2 Vision (WebGPU/WASM)",
+		supportedFormats: ["JPG", "PNG", "WebP"],
+		keywords: [
+			"ai image caption generator free",
+			"ai alt text generator local",
+			"wcag image alt text ai",
+			"vision captioning in browser",
+			"seo image alt tag generator"
+		],
+		howToSteps: [
+			"Drop a JPG, PNG, or WebP photo into the captioning workspace.",
+			"Click Generate Caption & Alt Text to run local ViT GPT2 vision analysis.",
+			"Edit the description if needed and copy the alt text, HTML img tag, or keyword list."
+		],
+		useCases: [
+			"Adding WCAG compliant alt text across product catalogs, blogs, and documentation.",
+			"Generating quick scene descriptions and SEO image keywords without cloud vision APIs."
+		],
+		faqs: [
+			{
+				question: "Are uploaded product photos sent to an external vision API?",
+				answer: "No. ViT GPT2 runs inside your local browser Web Worker so unpublished product shots and private photos stay completely on your device."
+			},
+			{
+				question: "Does it output ready to use HTML img markup?",
+				answer: "Yes. Alongside the editable caption, WebUtilo generates an escaped HTML img snippet with lazy loading and extracted SEO keywords."
+			}
+		],
+		relatedSlugs: ["ai-background-remover", "ai-image-ocr", "image-compressor"],
+		seoTitle: "Free AI Image Caption & Alt Text Generator | Local Vision AI | WebUtilo",
+		seoDescription: "Generate accessible WCAG alt text, scene captions, and HTML img tags locally in your browser using ViT GPT2 vision AI. Zero uploads, $0 cost."
+	},
+	{
+		slug: "ai-sentiment-analyzer",
+		name: "AI Sentiment & Entity Analyzer",
+		shortDescription: "Score document tone and extract people, organizations, and locations locally.",
+		longDescription: "Evaluate customer reviews, support tickets, press coverage, and memos locally using DistilBERT sentiment classification and BERT Named Entity Recognition (NER). Inspect overall and sentence confidence bars or extract structured people, organizations, and places with zero data transmission.",
+		category: "ai",
+		popular: false,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · DistilBERT + BERT NER",
+		supportedFormats: ["Plain Text", "Feedback", "Reports"],
+		keywords: [
+			"ai sentiment analyzer free",
+			"named entity recognition browser",
+			"local ner extractor",
+			"distilbert sentiment online",
+			"private tone analyzer"
+		],
+		howToSteps: [
+			"Paste customer feedback, reviews, news copy, or internal notes into Source Text.",
+			"Choose Sentiment Scoring for polarity breakdown or Named Entities (NER) for structured extraction.",
+			"Click Analyze to inspect confidence bars and detected people, organizations, and locations locally."
+		],
+		useCases: [
+			"Auditing customer support queues and survey feedback without exposing PII to cloud NLP services.",
+			"Extracting organizations, executive names, and geographies from press releases and research."
+		],
+		faqs: [
+			{
+				question: "Which entity categories does the local NER model detect?",
+				answer: "BERT NER identifies Person (PER), Organization (ORG), Location (LOC), and Topic (MISC) spans with confidence scores directly in your browser."
+			},
+			{
+				question: "Does sentiment analysis inspect individual sentences as well as the whole text?",
+				answer: "Yes. WebUtilo scores both overall document polarity and each individual sentence so you can spot mixed feedback immediately."
+			}
+		],
+		relatedSlugs: ["ai-semantic-search", "ai-pdf-summarizer", "word-counter"],
+		seoTitle: "Free AI Sentiment & Named Entity (NER) Analyzer | Local NLP | WebUtilo",
+		seoDescription: "Analyze text sentiment polarity and extract people, organizations, and locations locally with DistilBERT and BERT NER in your browser. Zero uploads."
+	},
+	{
+		slug: "ai-semantic-search",
+		name: "AI Semantic Document Search",
+		shortDescription: "Rank PDF or text passages by meaning using local 384D vector embeddings.",
+		longDescription: "Search PDFs, policies, Markdown docs, and research notes by meaning rather than exact keyword matches. WebUtilo computes 384 dimensional vector embeddings locally with MiniLM L6 v2 (23 MB) and ranks passages instantly via cosine similarity with zero vector database fees.",
+		category: "ai",
+		popular: false,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · MiniLM L6 v2 Embeddings",
+		supportedFormats: ["PDF", "TXT", "MD"],
+		keywords: [
+			"ai semantic document search",
+			"local vector embeddings browser",
+			"search pdf by meaning free",
+			"minilm cosine similarity tool",
+			"private rag search in browser"
+		],
+		howToSteps: [
+			"Drop a PDF, TXT, or Markdown file, or paste blank line separated passages into the workspace.",
+			"Enter a natural language question in the search bar.",
+			"Click Search Passages to compute local MiniLM embeddings and view ranked similarity matches."
+		],
+		useCases: [
+			"Finding relevant clauses in long policies, handbooks, and contracts using natural questions.",
+			"Testing semantic retrieval quality and cosine similarity locally without API keys."
+		],
+		faqs: [
+			{
+				question: "How is semantic search different from Ctrl F keyword search?",
+				answer: "Semantic search converts your query and each passage into dense meaning vectors with MiniLM L6 v2, surfacing relevant paragraphs even when they use different wording."
+			},
+			{
+				question: "How large is the local embedding model?",
+				answer: "MiniLM L6 v2 is approximately 23 MB and caches locally on first run, making semantic ranking fast even on standard laptops."
+			}
+		],
+		relatedSlugs: ["ai-pdf-summarizer", "ai-sentiment-analyzer", "pdf-reader-compare"],
+		seoTitle: "Free AI Semantic Document Search | Local Vector Embeddings | WebUtilo",
+		seoDescription: "Search PDF and text passages by meaning using local MiniLM L6 vector embeddings and cosine similarity in your browser. Zero uploads, $0 cost."
+	},
+	{
+		slug: "ai-meeting-notes",
+		name: "AI Meeting Notes Extractor",
+		shortDescription: "Turn rough notes or SRT/VTT transcripts into minutes, actions, and emails.",
+		longDescription: "Drop an SRT or VTT transcript from Whisper or paste rough meeting notes to generate structured Executive Minutes, an Action Checklist with owners and deadlines, or a crisp Follow Up Email. Shares the locally cached Qwen2.5 0.5B model with zero uploads.",
+		category: "ai",
+		popular: true,
+		processingMode: "browser",
+		engineLabel: "Transformers.js · Qwen2.5 0.5B (WebGPU/WASM)",
+		supportedFormats: ["TXT", "MD", "SRT", "VTT"],
+		keywords: [
+			"ai meeting notes generator free",
+			"extract action items from transcript",
+			"srt to meeting minutes ai",
+			"private meeting summarizer browser",
+			"local ai follow up email"
+		],
+		howToSteps: [
+			"Drop a .TXT, .MD, .SRT, or .VTT transcript file, or paste rough call notes.",
+			"Select Executive Minutes, Action Checklist, or Follow Up Email.",
+			"Click Generate Notes to stream structured output locally and copy or export Markdown."
+		],
+		useCases: [
+			"Converting confidential board calls and standups into structured decisions and action owners.",
+			"Pairing directly with WebUtilo AI Audio Transcriber SRT exports for an end to end private workflow."
+		],
+		faqs: [
+			{
+				question: "Can I drop SRT or VTT subtitle files directly from AI Audio Transcriber?",
+				answer: "Yes. WebUtilo strips SRT and VTT timestamps automatically so the local model focuses cleanly on spoken decisions and tasks."
+			},
+			{
+				question: "Does AI Meeting Notes require a separate model download?",
+				answer: "No. It shares the exact same cached Qwen2.5 0.5B model used by AI PDF Summarizer, AI Text Rewriter, and AI Code Explainer."
+			}
+		],
+		relatedSlugs: ["ai-audio-transcriber", "ai-pdf-summarizer", "ai-text-rewriter"],
+		seoTitle: "Free AI Meeting Notes & Action Items Extractor | Local AI | WebUtilo",
+		seoDescription: "Turn meeting notes and SRT/VTT transcripts into executive minutes, action checklists, and follow up emails 100% locally in your browser. Zero uploads."
 	}
 ];
 export const PLATFORM_FAQ_GROUPS: PlatformFaqGroup[] = [
@@ -1749,7 +2173,7 @@ export const PLATFORM_FAQ_GROUPS: PlatformFaqGroup[] = [
 		items: [
 			{
 				question: "Does WebUtilo upload my PDFs, images, videos, or audio files to a server?",
-				answer: "No. Every single utility on WebUtilo executes 100% locally inside your web browser using WebAssembly/JavaScript engines (pdf-lib, Mozilla PDF.js, HTML5 Canvas, Web Audio API, MediaRecorder, Mammoth, SheetJS, and Web Crypto). Your files never leave your device."
+				answer: "No. Every utility on WebUtilo executes 100% locally inside your web browser using WebGPU, WebAssembly, and native browser engines. Your files never leave your device."
 			},
 			{
 				question: "Do I need to create an account or sign in to use WebUtilo?",
@@ -1757,17 +2181,35 @@ export const PLATFORM_FAQ_GROUPS: PlatformFaqGroup[] = [
 			},
 			{
 				question: "How can I verify that my files are truly processed locally?",
-				answer: "Open your browser DevTools Network tab before dropping a file into any tool—you will see zero upload requests containing your file bytes. Closing the tab immediately releases all temporary memory."
+				answer: "Open your browser DevTools Network tab before dropping a file into any tool. You will see zero upload requests containing your file bytes, and closing the tab clears all temporary memory."
+			}
+		]
+	},
+	{
+		id: "local-ai-suite",
+		title: "Local Browser AI Suite (WebGPU & WASM)",
+		items: [
+			{
+				question: "What AI tools are available for free on WebUtilo?",
+				answer: "WebUtilo provides 10 local browser AI tools at $0 cost: AI PDF & Document Summarizer, AI Neural Background Remover, AI Image & PDF OCR, AI Audio & Speech Transcriber, AI Text Rewriter & Translator, AI Code & JSON Explainer, AI Image Caption & Alt Text, AI Sentiment & Entity Analyzer, AI Semantic Document Search, and AI Meeting Notes Extractor."
+			},
+			{
+				question: "Why do AI tools show an initial model download progress bar on the first run?",
+				answer: "Because WebUtilo runs neural models directly on your device instead of sending your files to paid cloud APIs, your browser downloads quantized ONNX weights once into local Cache Storage. Every subsequent run loads straight from cache and works offline."
+			},
+			{
+				question: "Do I need a dedicated GPU or API key to use WebUtilo AI tools?",
+				answer: "No API key or account is ever required. WebUtilo automatically accelerates AI inference with WebGPU when supported by your browser and falls back cleanly to WebAssembly CPU execution on any laptop or desktop."
 			}
 		]
 	},
 	{
 		id: "pdf-suite",
-		title: "PDF Suite (iLovePDF & Smallpdf Workflows)",
+		title: "PDF Suite Workflows",
 		items: [
 			{
 				question: "What PDF tools are included in WebUtilo?",
-				answer: "WebUtilo includes 18 browser-native PDF tools: Merge PDF, Split PDF (with ZIP burst), Compress PDF (Lossless & Strong), Organize/Delete Pages, Rotate PDF, PDF to JPG/PNG, JPG/Image to PDF, PDF to Word (.doc), Word (.docx) to PDF, PDF to Excel (.xlsx/.csv), Excel/CSV to PDF, PDF to Slides, HTML/Markdown to PDF, Watermark PDF, Add Page Numbers, Sign PDF, Crop & Redact PDF, PDF Reader & Compare, and Repair/Unlock/Scrub PDF."
+				answer: "WebUtilo includes 19 browser PDF tools: Merge PDF, Split PDF (with ZIP burst), Compress PDF, Organize Pages, Rotate PDF, PDF to JPG/PNG, JPG to PDF, PDF to Word, Word to PDF, PDF to Excel, Excel to PDF, PDF to Slides, HTML to PDF, Watermark PDF, Page Numbers, Sign PDF, Crop & Redact PDF, PDF Reader & Compare, and Repair & Unlock PDF."
 			},
 			{
 				question: "Does WebUtilo stamp its own watermark on exported PDFs?",
@@ -1781,28 +2223,56 @@ export const PLATFORM_FAQ_GROUPS: PlatformFaqGroup[] = [
 	},
 	{
 		id: "media-suite",
-		title: "Video, Audio & Image Suite (Clip Utils Workflows)",
+		title: "Video, Audio & Image Suite",
 		items: [{
 			question: "What video, audio, and image utilities can I run without installing software?",
-			answer: "You can compress and trim videos, convert video to animated GIF89a, extract lossless WAV audio from video, build animated waveform videos from audio, boost volume up to +18 dB, change audio speed, merge audio files, run Text-to-Speech and Voice Dictation, compress/resize/crop images, remove backgrounds, and create 300 DPI passport photo sheets."
+			answer: "You can compress and trim videos, convert video to animated GIF89a, extract lossless WAV audio from video, build animated waveform videos from audio, boost volume up to +18 dB, change audio speed, merge audio files, run Text to Speech and Voice Dictation, compress, resize, and crop images, remove backgrounds, and create 300 DPI passport photo sheets."
 		}, {
 			question: "Are there file size limits for browser video and PDF tools?",
-			answer: "There are no arbitrary account caps. Performance depends on your device RAM and CPU—most PDFs, images, and video clips under 100 MB process smoothly in modern Chrome, Edge, Firefox, and Safari."
+			answer: "There are no arbitrary account caps. Performance depends on your device RAM and CPU, and most PDFs, images, and video clips under 100 MB process smoothly in modern Chrome, Edge, Firefox, and Safari."
 		}]
 	},
 	{
 		id: "platform",
-		title: "Compatibility, Offline Speed & AI Discoverability",
+		title: "Compatibility, Offline Speed & Discoverability",
 		items: [{
 			question: "Which browsers and devices work best with WebUtilo?",
 			answer: "WebUtilo runs natively on desktop and mobile versions of Chrome, Edge, Safari, Brave, and Firefox across macOS, Windows, Linux, iOS, and Android."
 		}, {
 			question: "How does WebUtilo stay completely free for users?",
-			answer: "Because files are processed on your own device rather than expensive cloud transcoding farms, WebUtilo keeps infrastructure overhead ultra-lean and relies on non-intrusive, owner-curated sponsorships rather than intrusive ad trackers or paywalls."
+			answer: "Because files process on your own device rather than expensive cloud transcoding farms, WebUtilo keeps infrastructure lean and relies on curated sponsorships rather than intrusive ad trackers or paywalls."
 		}]
 	}
 ];
 export const SEO_ARTICLES: SeoArticle[] = [
+	{
+		slug: "private-browser-local-ai-tools-webgpu-guide",
+		title: "How Local Browser AI Works: Summarize PDFs, Transcribe Audio & Remove Backgrounds at $0 Cost",
+		excerpt: "Discover how WebGPU, WebAssembly, and quantized ONNX models run private AI document summaries, Whisper transcription, OCR, and neural cutouts directly on your device.",
+		category: "ai",
+		readMinutes: 5,
+		publishedDate: "2026-11-28",
+		relatedToolSlugs: [
+			"ai-pdf-summarizer",
+			"ai-background-remover",
+			"ai-image-ocr",
+			"ai-audio-transcriber"
+		],
+		sections: [
+			{
+				heading: "1. Zero Upload AI vs. Cloud AI APIs",
+				body: "Traditional online AI tools upload your contracts, photos, voice recordings, and source code to remote GPU clusters, creating privacy exposure, rate limits, and subscription paywalls. WebUtilo runs open weight models like Qwen2.5 0.5B, BRIA RMBG 1.4, Whisper Tiny, and Tesseract LSTM completely inside your browser via WebGPU and WASM."
+			},
+			{
+				heading: "2. One-Time Local Caching for Offline Speed",
+				body: "On your first run, quantized weights cache locally in browser Cache Storage. Subsequent runs initialize in seconds without re-downloading, and three text tools share a single cached Qwen2.5 model to conserve storage."
+			},
+			{
+				heading: "3. Choosing the Right Local AI Utility",
+				body: "Use AI Image OCR on scanned PDFs before feeding text into AI PDF Summarizer, pair AI Audio Transcriber with SRT/VTT export for instant video captions, and run AI Neural Background Remover when photos contain complex hair or uneven studio lighting."
+			}
+		]
+	},
 	{
 		slug: "how-to-compress-pdf-without-losing-quality",
 		title: "How to Compress PDF Files Privately Without Uploading Sensitive Docs",
@@ -1817,16 +2287,16 @@ export const SEO_ARTICLES: SeoArticle[] = [
 		],
 		sections: [{
 			heading: "1. Choose Lossless vs. Strong Compression",
-			body: "Text-heavy PDFs stay crisp and searchable using Lossless Structure Optimization. Scanned documents and photo-heavy brochures shrink dramatically (50%–85%) when resampled to 120–150 DPI JPEG streams via Strong mode."
+			body: "Text heavy PDFs stay crisp and searchable using Lossless Structure Optimization. Scanned documents and photo heavy brochures shrink dramatically (50% to 85%) when resampled to 120 to 150 DPI JPEG streams via Strong mode."
 		}, {
-			heading: "2. Zero-Upload Security for Contracts & Financial PDFs",
+			heading: "2. Zero Upload Security for Contracts & Financial PDFs",
 			body: "Traditional online PDF tools upload your documents to third-party servers. WebUtilo executes PDF.js and pdf-lib strictly inside local browser memory so confidential records never leave your machine."
 		}]
 	},
 	{
 		slug: "how-to-convert-word-excel-and-images-to-pdf",
 		title: "Converting Word (.docx), Excel (.xlsx), and JPGs to PDF in the Browser",
-		excerpt: "Step-by-step guide to creating print-ready PDFs from Office documents and images without installing desktop suites.",
+		excerpt: "Clear guide to creating print ready PDFs from Office documents and images without installing desktop suites.",
 		category: "pdf",
 		readMinutes: 4,
 		publishedDate: "2026-11-22",
@@ -1836,7 +2306,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
 			"jpg-to-pdf"
 		],
 		sections: [{
-			heading: "Client-Side Office Parsing",
+			heading: "Local Browser Office Parsing",
 			body: "Modern browser libraries parse .docx XML and .xlsx workbooks locally in milliseconds, formatting headings, paragraphs, and wide landscape tables directly into clean A4 or US Letter PDFs."
 		}]
 	},
@@ -1857,7 +2327,7 @@ export const SEO_ARTICLES: SeoArticle[] = [
 			body: "Uploading a 4000px camera photo for a 900px web container wastes megabytes even at low quality settings. Resize assets to their rendered pixel dimensions first using the Image Resizer."
 		}, {
 			heading: "2. Prefer WebP for Web Delivery",
-			body: "At 78%–84% quality, WebP preserves sharp edges and smooth gradients while delivering noticeably smaller payloads than legacy JPEG or PNG."
+			body: "At 78% to 84% quality, WebP preserves sharp edges and smooth gradients while delivering noticeably smaller payloads than legacy JPEG or PNG."
 		}]
 	},
 	{
@@ -1912,6 +2382,11 @@ export const SEO_ARTICLES: SeoArticle[] = [
 		}]
 	}
 ];
+export const CATALOG = {
+	categories: CATEGORIES,
+	tools: TOOLS_CATALOG,
+} as const;
+
 export function getToolBySlug(slug: string): ToolMetadata | undefined {
 	return TOOLS_CATALOG.find((t) => t.slug === slug);
 }

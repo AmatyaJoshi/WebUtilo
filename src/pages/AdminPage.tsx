@@ -362,7 +362,7 @@ export const AdminPage: React.FC = () => {
         const errorCount = Array.isArray(data.errors) ? data.errors.length : 0;
         setBusyMsg(
           `Dodo Product Sync complete: created ${createdCount} product(s)` +
-            (errorCount > 0 ? ` (${errorCount} warnings — check Dodo API key permissions).` : ' and linked all Product IDs automatically.')
+            (errorCount > 0 ? ` (${errorCount} warnings: check Dodo API key permissions).` : ' and linked all Product IDs automatically.')
         );
         await loadOverview(token);
         await handleFetchDodoProducts();

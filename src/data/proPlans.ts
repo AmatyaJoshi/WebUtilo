@@ -48,27 +48,27 @@ export function formatBillingSuffix(plan: Pick<ProPlan, 'kind' | 'billingInterva
   if (plan.kind === 'subscription' && plan.billingInterval === 'month') return '/ month';
   if (plan.kind === 'subscription' && plan.billingInterval === 'year') return '/ year';
   if (plan.kind === 'pass') return `for ${plan.durationDays || 7} days`;
-  if (plan.kind === 'credits') return 'one-time pack';
-  return 'one-time';
+  if (plan.kind === 'credits') return 'single pack';
+  return 'single payment';
 }
 
 export const PRO_PLANS: ProPlan[] = [
   {
     id: 'pass-7d',
     kind: 'pass',
-    name: '7-Day Pass',
-    targetAudience: 'For one-off projects',
-    subLabel: 'Single non-recurring payment · Nothing to cancel',
+    name: '7 Day Pass',
+    targetAudience: 'For short term projects',
+    subLabel: 'Single payment · Nothing to cancel',
     priceUsd: 2.99,
     priceInr: 149,
     billingInterval: null,
     durationDays: 7,
     creditsGranted: 0,
     highlights: [
-      'Full 7-day Pro access across all 43 tools',
-      'Sponsor-free focused workspace',
-      'Unlimited multi-file PDF & media batches',
-      'Instant recovery key · Zero auto-renewal',
+      'Full 7 day Pro access across all 53 tools',
+      'Ad free focused workspace',
+      'Unlimited multi file PDF & media batches',
+      'Instant recovery key · Zero auto renewal',
     ],
   },
   {
@@ -83,9 +83,9 @@ export const PRO_PLANS: ProPlan[] = [
     durationDays: 30,
     creditsGranted: 0,
     highlights: [
-      'Everything in 7-Day Pass, continuously active',
+      'Everything in 7 Day Pass, continuously active',
       'Zero sponsor frames on Home & all tool pages',
-      'High-DPI export presets & priority batch queue',
+      'High DPI export presets & priority batch queue',
       'Merchant of Record tax/GST invoice included',
     ],
   },
@@ -102,17 +102,17 @@ export const PRO_PLANS: ProPlan[] = [
     creditsGranted: 0,
     featured: true,
     highlights: [
-      'Lowest effective monthly rate — save 44%',
-      'Ad-free & sponsor-free workspace all year',
-      'Commercial use license + tax-compliant invoice',
-      'Cross-device recovery key (no account required)',
+      'Lowest effective monthly rate, save 44%',
+      'Ad free workspace all year',
+      'Commercial use license + tax compliant invoice',
+      'Multi device recovery key (no account required)',
     ],
   },
   {
     id: 'lifetime',
     kind: 'one_time',
     name: 'Lifetime Pro',
-    targetAudience: 'One-time permanent license',
+    targetAudience: 'Single permanent license',
     subLabel: 'Pay once · Permanent Pro access forever',
     priceUsd: 79,
     priceInr: 4999,
@@ -120,8 +120,8 @@ export const PRO_PLANS: ProPlan[] = [
     durationDays: null,
     creditsGranted: 0,
     highlights: [
-      'Single one-time purchase — never billed again',
-      'Permanent sponsor-free workspace across devices',
+      'Single purchase, never billed again',
+      'Permanent ad free workspace across devices',
       'All future browser utilities & batch presets included',
       'Commercial invoice + lifetime recovery key',
     ],
@@ -130,17 +130,17 @@ export const PRO_PLANS: ProPlan[] = [
     id: 'credits-100',
     kind: 'credits',
     name: '100 Pro Credits',
-    targetAudience: 'Pay-as-you-go heavy batches',
-    subLabel: 'One-time top-up · Credits never expire',
+    targetAudience: 'Flexible heavy batches',
+    subLabel: 'Single pack · Credits never expire',
     priceUsd: 4.99,
     priceInr: 249,
     billingInterval: null,
     durationDays: null,
     creditsGranted: 100,
     highlights: [
-      '100 usage-based credits for high-volume batch exports',
-      'Never expires — stacks onto your existing recovery key',
-      'Unlocks sponsor-free sessions while credits remain',
+      '100 usage credits for high volume batch exports',
+      'Never expires, stacks onto your existing recovery key',
+      'Unlocks ad free sessions while credits remain',
       'Instant Dodo Payments delivery',
     ],
   },
@@ -148,8 +148,8 @@ export const PRO_PLANS: ProPlan[] = [
     id: 'credits-500',
     kind: 'credits',
     name: '500 Pro Credits',
-    targetAudience: 'Teams & high-volume studios',
-    subLabel: 'Bulk credit pack · 40% lower per-credit cost',
+    targetAudience: 'Teams & high volume studios',
+    subLabel: 'Bulk credit pack · 40% lower unit cost',
     priceUsd: 14.99,
     priceInr: 799,
     billingInterval: null,
@@ -157,10 +157,10 @@ export const PRO_PLANS: ProPlan[] = [
     creditsGranted: 500,
     featured: true,
     highlights: [
-      '500 non-expiring credits for bulk document & media pipelines',
+      '500 permanent credits for bulk document & media pipelines',
       'Shareable recovery key across up to 5 workstations',
       'Commercial tax/GST receipt from Dodo Payments MoR',
-      'Sponsor-free workspace included',
+      'Ad free workspace included',
     ],
   },
 ];
@@ -169,7 +169,7 @@ export const PRO_FAQS: { question: string; answer: string }[] = [
   {
     question: 'Do I need to create an account or password to buy WebUtilo Pro?',
     answer:
-      'No. Just enter your email during Dodo Payments checkout. Once your payment is verified via signed webhook, WebUtilo generates a unique recovery key (WBLO-XXXX-XXXX-XXXX) and emails it to you so you can restore Pro on any browser or device.',
+      'No. Just enter your email during Dodo Payments checkout. Once your payment is verified via signed webhook, WebUtilo generates a unique recovery key and emails it to you so you can restore Pro on any browser or device.',
   },
   {
     question: 'Can I pay in INR (UPI/Cards) or USD?',
@@ -177,13 +177,13 @@ export const PRO_FAQS: { question: string; answer: string }[] = [
       'Yes. Dodo Payments acts as our Merchant of Record with dedicated INR pricing for Indian customers (supporting UPI, RuPay, and local cards with GST invoicing) and dedicated USD pricing for international customers (supporting global cards and Apple Pay, plus local currencies where supported).',
   },
   {
-    question: 'Does the 7-Day Pass, Lifetime License, or Credit Pack auto-renew?',
+    question: 'Does the 7 Day Pass, Lifetime License, or Credit Pack auto renew?',
     answer:
-      'Never. Only Monthly Pro and Yearly Pro are recurring subscriptions (cancellable anytime). 7-Day Passes, Lifetime Pro, and Credit Packs are single one-time payments.',
+      'Never. Only Monthly Pro and Yearly Pro are recurring subscriptions (cancellable anytime). 7 Day Passes, Lifetime Pro, and Credit Packs are single payments.',
   },
   {
     question: 'Are my files still processed 100% locally on WebUtilo Pro?',
     answer:
-      'Yes. Both free and Pro users keep 100% browser-local processing—your PDFs, images, videos, and audio tracks never leave your device.',
+      'Yes. Both free and Pro users keep 100% local browser processing. Your PDFs, images, videos, and audio tracks never leave your device.',
   },
 ];

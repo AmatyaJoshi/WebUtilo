@@ -847,8 +847,8 @@ export const BillingController = {
 
       if (!stdUsdId && standardSlots[0]) {
         const p = await createDodoProduct({
-          name: 'WebUtilo Sponsor Frame — 1 Month (USD)',
-          description: 'Curated sponsor frame across WebUtilo homepage & all 43 utilities',
+          name: 'WebUtilo Sponsor Frame | 1 Month (USD)',
+          description: 'Curated sponsor frame across WebUtilo homepage & all 53 utilities',
           currency: 'USD',
           priceMinor: standardSlots[0].priceUsdMinor,
           recurringInterval: null,
@@ -859,8 +859,8 @@ export const BillingController = {
       }
       if (!stdInrId && standardSlots[0]) {
         const p = await createDodoProduct({
-          name: 'WebUtilo Sponsor Frame — 1 Month (INR)',
-          description: 'Curated sponsor frame across WebUtilo homepage & all 43 utilities',
+          name: 'WebUtilo Sponsor Frame | 1 Month (INR)',
+          description: 'Curated sponsor frame across WebUtilo homepage & all 53 utilities',
           currency: 'INR',
           priceMinor: standardSlots[0].priceInrMinor,
           recurringInterval: null,
@@ -953,7 +953,7 @@ export const BillingController = {
       await sendTransactionalEmail(db, {
         to: campaign.contactEmail,
         template: 'sponsor_approved',
-        subject: `Live Now — Your WebUtilo Sponsor Placement (${campaign.brandName})`,
+        subject: `Live Now: Your WebUtilo Sponsor Placement (${campaign.brandName})`,
         bodyText: `Great news! Your sponsor placement on ${campaign.slotId} is now live until ${exp.toISOString()}.`,
       });
       return res.json({ campaign: updated });
@@ -967,7 +967,7 @@ export const BillingController = {
       await sendTransactionalEmail(db, {
         to: campaign.contactEmail,
         template: 'sponsor_rejected',
-        subject: `Editorial Review Update — WebUtilo Sponsor Booking (${campaign.brandName})`,
+        subject: `Editorial Review Update: WebUtilo Sponsor Booking (${campaign.brandName})`,
         bodyText: `Your sponsor submission was not approved (${notes || 'did not meet editorial guidelines'}). A full refund can be issued via Dodo Payments.`,
       });
       return res.json({ campaign: updated });
@@ -1018,7 +1018,7 @@ export const BillingController = {
     await sendTransactionalEmail(db, {
       to: campaign.contactEmail,
       template: 'sponsor_refunded',
-      subject: `Refund Initiated — WebUtilo Sponsor Campaign (${campaign.brandName})`,
+      subject: `Refund Initiated: WebUtilo Sponsor Campaign (${campaign.brandName})`,
       bodyText: `A refund has been initiated for campaign ${campaign.id}. Slot ${campaign.slotId} has been released.`,
     });
     return res.json({ campaign: updated });

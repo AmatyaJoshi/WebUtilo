@@ -278,7 +278,7 @@ export const ParticleWaveBanner: React.FC = React.memo(() => {
     <section aria-label="WebUtilo tagline showcase">
       <div
         ref={containerRef}
-        className="relative overflow-hidden rounded-2xl border border-violet-500/30 bg-[#140928] shadow-[0_14px_40px_-18px_rgba(91,33,182,0.55)]"
+        className="relative overflow-hidden rounded-2xl border border-indigo-500/30 bg-[#0F0C24] shadow-[0_14px_40px_-18px_rgba(49,46,129,0.55)]"
       >
         <canvas
           ref={canvasRef}
@@ -286,7 +286,7 @@ export const ParticleWaveBanner: React.FC = React.memo(() => {
           className="block h-[270px] w-full sm:h-[320px] lg:h-[360px]"
         />
 
-        {/* Subtle radial contrast veil so the tagline stays razor-sharp over luminous crests */}
+        {/* Subtle radial contrast veil so the tagline stays razor sharp over luminous crests */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_58%_at_50%_46%,rgba(16,8,34,0.56)_0%,rgba(16,8,34,0.16)_65%,transparent_100%)]"
@@ -294,14 +294,14 @@ export const ParticleWaveBanner: React.FC = React.memo(() => {
 
         {/* Centered Tagline in Noto Serif Ethiopic Condensed */}
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
-          <p className="font-mono text-xs font-medium tracking-wide text-violet-200/85">
+          <p className="font-mono text-xs font-medium tracking-wide text-indigo-200/85">
             WebUtilo · 100% Local Browser Suite
           </p>
-          <h2 className="font-tagline mt-3 max-w-3xl text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-white drop-shadow-[0_2px_22px_rgba(124,58,237,0.45)] sm:text-5xl lg:text-[54px]">
+          <h2 className="font-tagline mt-3 max-w-3xl text-3xl leading-[1.12] font-semibold tracking-tight text-balance text-white drop-shadow-[0_2px_22px_rgba(79,70,229,0.45)] sm:text-5xl lg:text-[54px]">
             Every Tool You Need. One Click Away.
           </h2>
-          <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-violet-100/80 sm:text-sm">
-            43 PDF, video, audio &amp; photo utilities running directly in browser memory — zero uploads, zero watermarks.
+          <p className="mt-3.5 max-w-xl text-xs leading-relaxed text-indigo-100/80 sm:text-sm">
+            53 AI, PDF, video, audio &amp; photo utilities running directly in browser memory. Zero uploads, zero watermarks.
           </p>
         </div>
       </div>

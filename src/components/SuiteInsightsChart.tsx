@@ -13,6 +13,7 @@ import { CATEGORIES, TOOLS_CATALOG } from '../data/catalog';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 
 const CATEGORY_COLORS: Record<string, string> = {
+  ai: '#A855F7',
   pdf: '#E11D48',
   image: '#0284C7',
   video: '#6366F1',

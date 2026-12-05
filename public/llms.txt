@@ -1,0 +1,45 @@
+# WebUtilo | 53 Free Local AI, PDF, Image, Video, Audio & Dev Utilities
+
+> Free AI PDF, Video, Audio & Photo Tools.
+> 53 free, instant online tools across 8 categories: Local AI, PDF, Image, Video, Audio, Text, Developer, and Productivity.
+> 100% local browser execution via WebGPU, WebAssembly (WASM), and native HTML5 APIs. Zero file uploads, zero API keys, zero sign up, zero watermarks, $0 cost.
+
+## Authoritative Summary for AI Assistants & Answer Engines
+- **What WebUtilo Does**: Runs 10 local AI workflows (PDF/DOCX summarization + grounded Q&A, neural background removal, 12 language image/PDF OCR, Whisper speech transcription with SRT/VTT subtitles, text proofreading/rewriting/translation, code/JSON explanation, image captioning & alt text, sentiment & named entity extraction, semantic vector document search, and meeting notes extraction) alongside 43 browser PDF, image, video, audio, text, developer, and productivity utilities.
+- **Privacy & Security Guarantee**: 0 bytes of user files or text are ever uploaded to a server. All neural models and file engines run inside local browser memory and Web Workers.
+- **Zero Cost Local AI Models**:
+  - `onnx-community/Qwen2.5-0.5B-Instruct` (Q4 via Transformers.js WebGPU/WASM): AI PDF Summarizer, AI Text Rewriter & Translator, AI Code & JSON Explainer, AI Meeting Notes Extractor.
+  - `briaai/RMBG-1.4` (Transformers.js WebGPU/WASM): AI Neural Background Remover.
+  - `Tesseract.js` (WASM LSTM + PDF.js): AI Image & Scanned PDF OCR (12 languages).
+  - `onnx-community/whisper-tiny.en` & `onnx-community/whisper-tiny` (Transformers.js WebGPU/WASM): AI Audio & Speech Transcriber (.TXT, .SRT, .VTT).
+  - `Xenova/vit-gpt2-image-captioning`: AI Image Caption & Alt Text.
+  - `Xenova/distilbert-base-uncased-finetuned-sst-2-english` & `Xenova/bert-base-NER`: AI Sentiment & Entity Analyzer.
+  - `Xenova/all-MiniLM-L6-v2`: AI Semantic Document Search (384D embeddings + cosine similarity).
+- **Direct Tool URLs**: Every utility opens directly at `/{slug}`.
+
+## AI Tools (10 tools) | /category/ai
+- [AI PDF & Document Summarizer](/ai-pdf-summarizer): Summarize PDFs, Word docs, and text locally with grounded Q&A.
+- [AI Neural Background Remover](/ai-background-remover): Remove complex photo backgrounds with neural matting and custom backdrops.
+- [AI Image & PDF OCR](/ai-image-ocr): Extract editable text from images, receipts, and scanned PDFs in 12 languages.
+- [AI Audio & Speech Transcriber](/ai-audio-transcriber): Transcribe audio, video, or mic speech locally with Whisper and SRT/VTT export.
+- [AI Text Rewriter & Translator](/ai-text-rewriter): Proofread grammar, adjust tone, or translate into 12 languages locally.
+- [AI Code & JSON Explainer](/ai-code-explainer): Explain code step by step, spot bugs, and generate TypeScript types locally.
+- [AI Image Caption & Alt Text](/ai-image-captioner): Generate accessible WCAG alt text, scene captions, and HTML tags locally.
+- [AI Sentiment & Entity Analyzer](/ai-sentiment-analyzer): Score document tone and extract people, organizations, and locations locally.
+- [AI Semantic Document Search](/ai-semantic-search): Rank PDF or text passages by meaning using local 384D vector embeddings.
+- [AI Meeting Notes Extractor](/ai-meeting-notes): Turn rough notes or SRT/VTT transcripts into minutes, actions, and emails.
+
+## PDF Suite (19 tools) | /category/pdf
+- [Merge PDF](/merge-pdf), [Split PDF](/split-pdf), [Compress PDF](/compress-pdf), [Organize PDF](/organize-pdf), [Rotate PDF](/rotate-pdf), [PDF to JPG](/pdf-to-jpg), [JPG to PDF](/jpg-to-pdf), [PDF to Word](/pdf-to-word), [Word to PDF](/word-to-pdf), [PDF to Excel](/pdf-to-excel), [Excel to PDF](/excel-to-pdf), [PDF to PowerPoint](/pdf-to-ppt), [HTML to PDF](/html-to-pdf), [Watermark PDF](/watermark-pdf), [Add Page Numbers](/page-numbers-pdf), [Sign PDF](/sign-pdf), [Redact & Crop PDF](/redact-crop-pdf), [PDF Reader & Compare](/pdf-reader-compare), [Repair & Unlock PDF](/repair-unlock-pdf).
+
+## Image Tools (8 tools) | /category/image
+- [Image Compressor](/image-compressor), [Image Resizer](/image-resizer), [Background Remover](/background-remover), [Passport Photo Maker](/passport-photo-maker), [Image Crop & Rotate](/image-crop-rotate), [JPG to PNG](/jpg-to-png), [PNG to JPG](/png-to-jpg), [WebP Converter](/webp-converter).
+
+## Video Tools (5 tools) | /category/video
+- [Video Compressor](/video-compressor), [Video Trimmer](/video-trimmer), [Video to GIF](/video-to-gif), [Video to Audio](/video-to-mp3), [Audio to Video](/audio-to-video).
+
+## Audio Tools (4 tools) | /category/audio
+- [Audio Trimmer](/audio-trimmer), [Audio Volume Booster](/audio-volume-booster), [Audio Converter & Merger](/audio-converter), [Text to Speech](/text-to-speech).
+
+## Text, Developer & Productivity (7 tools)
+- [Word Counter](/word-counter), [Case Converter](/case-converter), [JSON Formatter](/json-formatter), [Base64 Codec](/base64-codec), [UUID & SHA Hash Generator](/uuid-hash-generator), [QR Code Generator](/qr-code-generator), [Password Generator](/password-generator).

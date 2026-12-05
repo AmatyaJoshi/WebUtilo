@@ -29,20 +29,20 @@ import { ParticleWaveBanner } from '../components/ParticleWaveBanner';
 import { ToolWorkbenchSkeleton } from '../components/ui/skeleton';
 
 const MOST_USED_SLUGS = [
+  'ai-pdf-summarizer',
+  'ai-background-remover',
+  'ai-audio-transcriber',
   'merge-pdf',
   'compress-pdf',
-  'pdf-to-word',
-  'sign-pdf',
-  'video-to-gif',
   'passport-photo-maker',
 ];
 
 const SHORT_CUES: Record<string, string> = {
+  'ai-pdf-summarizer': 'Local AI summary & Q&A',
+  'ai-background-remover': 'Neural photo cutout',
+  'ai-audio-transcriber': 'Whisper text, SRT & VTT',
   'merge-pdf': 'Combine PDFs in order',
   'compress-pdf': 'Shrink PDF file size',
-  'pdf-to-word': 'Editable .doc export',
-  'sign-pdf': 'Draw or type e-signature',
-  'video-to-gif': 'MP4 to looping GIF',
   'passport-photo-maker': '300 DPI + 4×6 sheet',
 };
 
@@ -66,11 +66,11 @@ const CompactToolTile = React.memo(function CompactToolTile({
       }}
       className={`enterprise-card group flex flex-col gap-2 rounded-xl p-2.5 hover:-translate-y-0.5 active:scale-[0.99] sm:gap-3 sm:p-3.5 ${className}`}
     >
-      {/* Instant Visual Preview — Compact on Mobile/Tablet, Full on Desktop */}
+      {/* Instant Visual Preview */}
       <ToolVisual slug={tool.slug} category={tool.category} variant="card" />
 
       <div className="flex items-start gap-2 px-0.5 sm:gap-2.5">
-        <div className="mt-0.5 hidden h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300/90 bg-slate-100 text-slate-700 transition-colors group-hover:border-violet-500/50 group-hover:text-violet-600 sm:flex dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:group-hover:border-violet-400/60 dark:group-hover:text-violet-300">
+        <div className="mt-0.5 hidden h-7 w-7 shrink-0 items-center justify-center rounded-md border border-slate-300/90 bg-slate-100 text-slate-700 transition-colors group-hover:border-indigo-500/50 group-hover:text-indigo-600 sm:flex dark:border-slate-700/80 dark:bg-slate-800/90 dark:text-slate-200 dark:group-hover:border-indigo-400/60 dark:group-hover:text-indigo-300">
           <CategoryIcon category={tool.category} className="h-3.5 w-3.5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -78,7 +78,7 @@ const CompactToolTile = React.memo(function CompactToolTile({
             <h3 className="truncate font-display text-xs font-bold text-slate-950 sm:text-sm dark:text-white">
               {tool.name}
             </h3>
-            <ArrowRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-violet-500 group-hover:opacity-100 sm:inline dark:text-slate-400 dark:group-hover:text-violet-300" />
+            <ArrowRight className="hidden h-3.5 w-3.5 shrink-0 text-slate-500 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:text-indigo-500 group-hover:opacity-100 sm:inline dark:text-slate-400 dark:group-hover:text-indigo-300" />
           </div>
           <p className="mt-0.5 line-clamp-1 text-[11px] leading-snug text-slate-600 sm:line-clamp-2 sm:text-xs dark:text-slate-300">
             {cue || tool.shortDescription}
@@ -177,10 +177,13 @@ export const HomePage: React.FC<{
         <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 pt-7 pb-7 sm:px-8 sm:pt-10 sm:pb-9">
           <div className="max-w-4xl">
             <h1 className="font-display text-2xl font-extrabold tracking-tight text-balance text-slate-950 sm:text-4xl lg:text-[42px] lg:leading-[1.12] dark:text-white">
-              Free PDF, Video, Audio &amp; Photo Tools
+              Free AI PDF, Video, Audio &amp; Photo Tools
             </h1>
-            <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-[15px] dark:text-slate-200/85">
-              Merge, compress, convert, sign, trim, and edit files directly in your browser. Zero uploads, zero sign-up, zero watermarks.
+            <p
+              data-seo-summary="true"
+              className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-[15px] dark:text-slate-200/85"
+            >
+              Summarize, transcribe, convert, compress, and edit files locally in your browser. Zero uploads, zero sign up, zero watermarks.
             </p>
           </div>
 
@@ -191,12 +194,12 @@ export const HomePage: React.FC<{
                 100% Private (0 bytes uploaded)
               </span>
               <span className="inline-flex items-center gap-1.5 font-medium">
-                <Zap className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
-                {TOOLS_CATALOG.length} instant local tools
+                <Zap className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
+                {TOOLS_CATALOG.length} local AI &amp; file tools ($0 cost)
               </span>
               <span className="hidden items-center gap-1.5 sm:inline-flex">
                 <CheckCircle2 className="h-3.5 w-3.5 text-slate-400 dark:text-slate-300" />
-                No account · Offline-ready
+                WebGPU / WASM · Offline ready
               </span>
             </div>
 
@@ -208,9 +211,9 @@ export const HomePage: React.FC<{
                   type="search"
                   value={inlineQuery}
                   onChange={(e) => setInlineQuery(e.target.value)}
-                  placeholder="Search 43 tools (PDF, GIF...)"
+                  placeholder={`Search ${TOOLS_CATALOG.length} tools...`}
                   aria-label="Filter tools"
-                  className="w-full rounded-xl border border-slate-300/90 bg-white/95 py-2.5 pr-8 pl-10 text-xs text-slate-950 shadow-xs backdrop-blur-md placeholder:text-slate-400 focus:border-violet-500 focus:outline-none dark:border-white/15 dark:bg-[#0E101C]/85 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-violet-400"
+                  className="w-full rounded-xl border border-slate-300/90 bg-white/95 py-2.5 pr-8 pl-10 text-xs text-slate-950 shadow-xs backdrop-blur-md placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-white/15 dark:bg-[#0E101C]/85 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-indigo-400"
                 />
                 {inlineQuery && (
                   <button
@@ -227,7 +230,7 @@ export const HomePage: React.FC<{
                 type="button"
                 onClick={onOpenCommand}
                 title="Open quick launcher (Ctrl K)"
-                className="hidden shrink-0 rounded-xl border border-slate-300/90 bg-white/95 px-3 py-2.5 font-mono text-[11px] font-medium text-slate-600 shadow-xs backdrop-blur-md transition-colors hover:border-violet-500 hover:text-slate-950 sm:inline-flex dark:border-white/15 dark:bg-[#0E101C]/85 dark:text-slate-300 dark:hover:border-violet-400 dark:hover:text-white"
+                className="hidden shrink-0 rounded-xl border border-slate-300/90 bg-white/95 px-3 py-2.5 font-mono text-[11px] font-medium text-slate-600 shadow-xs backdrop-blur-md transition-colors hover:border-indigo-500 hover:text-slate-950 sm:inline-flex dark:border-white/15 dark:bg-[#0E101C]/85 dark:text-slate-300 dark:hover:border-indigo-400 dark:hover:text-white"
               >
                 Ctrl K
               </button>
@@ -321,7 +324,7 @@ export const HomePage: React.FC<{
                   onClick={() => handleCategoryChange(tab.id)}
                   className={`relative shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium whitespace-nowrap transition-colors ${
                     active
-                      ? 'bg-white text-slate-950 shadow-xs dark:bg-violet-600 dark:text-white'
+                      ? 'bg-white text-slate-950 shadow-xs dark:bg-indigo-600 dark:text-white'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -354,7 +357,7 @@ export const HomePage: React.FC<{
                 <button
                   type="button"
                   onClick={() => setShowAllToolsMobile((v) => !v)}
-                  className="rounded-xl border border-slate-300/90 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:border-violet-500 hover:text-slate-950 dark:border-slate-700 dark:bg-[#0E101C] dark:text-slate-200 dark:hover:border-violet-400 dark:hover:text-white"
+                  className="rounded-xl border border-slate-300/90 bg-white px-5 py-2.5 text-xs font-semibold text-slate-800 shadow-xs transition-colors hover:border-indigo-500 hover:text-slate-950 dark:border-slate-700 dark:bg-[#0E101C] dark:text-slate-200 dark:hover:border-indigo-400 dark:hover:text-white"
                 >
                   {showAllToolsMobile
                     ? 'Show fewer tools'
@@ -374,7 +377,7 @@ export const HomePage: React.FC<{
                 setInlineQuery('');
                 setActiveCategory('all');
               }}
-              className="mt-3 rounded-lg bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-violet-700"
+              className="mt-3 rounded-lg bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
             >
               Show all {TOOLS_CATALOG.length} tools
             </button>
@@ -382,10 +385,10 @@ export const HomePage: React.FC<{
         )}
       </section>
 
-      {/* Luminous 3D Particle Wave Banner with Tagline in Noto Serif Ethiopic Condensed */}
+      {/* Luminous 3D Particle Wave Banner with Tagline */}
       {!inlineQuery && <ParticleWaveBanner />}
 
-      {/* Collapsible FAQ Section — Cleanly Below the Fold for Users, Search Engines & AI Agents */}
+      {/* Collapsible FAQ Section */}
       <section aria-label="Frequently asked questions" className="border-t border-slate-200/90 pt-7 sm:pt-10 dark:border-slate-800/80">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -393,7 +396,7 @@ export const HomePage: React.FC<{
               Frequently Asked Questions
             </h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Privacy, browser processing, and supported file formats.
+              Local AI models, privacy, browser processing, and supported file formats.
             </p>
           </div>
           <a
@@ -402,7 +405,7 @@ export const HomePage: React.FC<{
               e.preventDefault();
               navigate('/faq');
             }}
-            className="text-xs font-semibold text-violet-700 hover:underline dark:text-violet-400"
+            className="text-xs font-semibold text-indigo-700 hover:underline dark:text-indigo-400"
           >
             View all FAQs →
           </a>
@@ -490,7 +493,10 @@ export const ToolDetailPage: React.FC<{
               )}
             </button>
           </div>
-          <p className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+          <p
+            data-seo-summary="true"
+            className="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400"
+          >
             {tool.shortDescription}
           </p>
           <p className="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400">
@@ -606,7 +612,7 @@ export const ToolsDirectoryPage: React.FC<{
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             {catObj
               ? catObj.description
-              : 'Select any utility to start immediately—zero sign-up, zero file uploads.'}
+              : 'Select any utility to start immediately. Zero sign up, zero file uploads.'}
           </p>
         </div>
 
@@ -617,7 +623,7 @@ export const ToolsDirectoryPage: React.FC<{
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Filter tools..."
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-xs text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-800 dark:bg-[#0D121F] dark:text-white"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pr-3 pl-9 text-xs text-slate-900 focus:border-indigo-500 focus:outline-none dark:border-slate-800 dark:bg-[#0D121F] dark:text-white"
           />
         </div>
       </div>
@@ -631,7 +637,7 @@ export const ToolsDirectoryPage: React.FC<{
       {catObj && catObj.faqs.length > 0 && (
         <section className="border-t border-slate-200 pt-8 dark:border-slate-800/80">
           <h2 className="font-display text-lg font-bold text-slate-950 dark:text-white">
-            {catObj.name} — Frequently Asked Questions
+            {catObj.name} Frequently Asked Questions
           </h2>
           <div className="mt-4">
             <FaqAccordion items={catObj.faqs} defaultOpenFirst />
@@ -834,22 +840,22 @@ export const StaticInfoPage: React.FC<{ page: 'about' | 'privacy' | 'terms' }> =
       subtitle: 'Every Tool You Need. One Click Away.',
       sections: [
         {
-          h: 'Built for 2-Second Instant Utility',
-          p: 'WebUtilo brings together 43 everyday PDF, image, video, audio, text, developer, and productivity utilities into one fast workspace—no downloads, no sign-in walls, and no watermarks.',
+          h: 'Built for Instant AI & File Utility',
+          p: `WebUtilo brings together ${TOOLS_CATALOG.length} everyday local browser AI, PDF, image, video, audio, text, developer, and productivity utilities into one fast workspace with no downloads, no API keys, no sign in walls, and no watermarks.`,
         },
         {
-          h: '100% Browser-Native Execution',
-          p: 'Every conversion, compression, redaction, signature, and audio export runs directly inside your device browser using pdf-lib, Mozilla PDF.js, HTML5 Canvas, Web Audio API, Mammoth, SheetJS, and Web Crypto.',
+          h: '100% Local Browser Execution',
+          p: 'Every AI summary, neural cutout, OCR scan, Whisper transcription, image caption, semantic search, PDF conversion, and audio export runs directly inside your device browser using Transformers.js (WebGPU/WASM), Tesseract.js, pdf-lib, Mozilla PDF.js, HTML5 Canvas, Web Audio API, Mammoth, SheetJS, and Web Crypto.',
         },
       ],
     },
     privacy: {
       title: 'Privacy Policy',
-      subtitle: 'Zero sign-in. Zero file uploads. Zero stored user data.',
+      subtitle: 'Zero sign in. Zero file uploads. Zero stored user data.',
       sections: [
         {
-          h: 'Local-Only File Processing',
-          p: 'Files you drop into WebUtilo utilities are processed strictly inside your browser tab RAM and are never uploaded to WebUtilo servers or third-party cloud storage.',
+          h: 'Local Only File Processing',
+          p: 'Files you drop into WebUtilo utilities are processed strictly inside your browser tab RAM and are never uploaded to WebUtilo servers or third party cloud storage.',
         },
         {
           h: 'No User Accounts or Behavioral Profiling',
@@ -867,7 +873,7 @@ export const StaticInfoPage: React.FC<{ page: 'about' | 'privacy' | 'terms' }> =
         },
         {
           h: 'No Warranty',
-          p: 'Utilities execute locally in your browser as-is; always keep original backups of critical legal, financial, or media files.',
+          p: 'Utilities execute locally in your browser on an as is basis; always keep original backups of critical legal, financial, or media files.',
         },
       ],
     },

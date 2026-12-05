@@ -32,24 +32,24 @@ import { useEntitlement } from '../context/EntitlementContext';
 
 const COMPARISON_ROWS: { feature: string; free: string; pro: string }[] = [
   {
-    feature: 'All 43 PDF, Image, Video, Audio & Dev Tools',
+    feature: 'All 53 Local AI, PDF, Image, Video, Audio & Dev Tools',
     free: 'Included (Free)',
     pro: 'Included + early access',
   },
   {
     feature: 'Local Browser Privacy (Zero Server Uploads)',
-    free: '100% browser-local',
-    pro: '100% browser-local',
+    free: '100% local browser',
+    pro: '100% local browser',
   },
   {
-    feature: 'Sponsor-Free Focused Workspace',
+    feature: 'Ad Free Focused Workspace',
     free: 'Includes sponsor frames',
     pro: 'Zero sponsor frames',
   },
   {
     feature: 'Accountless Instant Recovery Key',
     free: 'No account needed',
-    pro: 'No account needed · Cross-device key',
+    pro: 'No account needed · Multi device key',
   },
   {
     feature: 'Export Quality & Batch Workflows',
@@ -298,7 +298,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               </span>
               <div>
                 <p className="font-display text-sm font-bold text-slate-950 dark:text-white">
-                  WebUtilo Pro Active — {entitlement.planName}
+                  WebUtilo Pro Active: {entitlement.planName}
                 </p>
                 <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-300">
                   Key <code className="font-mono font-semibold">{entitlement.licenseKeyPreview}</code> ·{' '}
@@ -322,7 +322,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                   type="button"
                   disabled={portalBusy}
                   onClick={handleOpenCustomerPortal}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-violet-700 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-50"
                 >
                   <ExternalLink className="h-3.5 w-3.5" />
                   {portalBusy ? 'Opening Dodo Portal...' : 'Manage Billing & Invoices'}
@@ -340,21 +340,21 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
         </section>
       )}
 
-      {/* Webhook Verification Result Banner (Post-Checkout Return) */}
+      {/* Webhook Verification Result Banner */}
       {verificationNotice && (
-        <section className="rounded-2xl border border-violet-500/40 bg-violet-500/10 p-5 dark:border-violet-400/35 dark:bg-violet-500/12">
-          <p className="text-xs font-semibold text-violet-900 dark:text-violet-200">
+        <section className="rounded-2xl border border-indigo-500/40 bg-indigo-500/10 p-5 dark:border-indigo-400/35 dark:bg-indigo-500/12">
+          <p className="text-xs font-semibold text-indigo-900 dark:text-indigo-200">
             {verificationNotice}
           </p>
           {verifiedKey && (
             <div className="mt-3 flex flex-wrap items-center gap-2.5">
-              <code className="rounded-lg border border-violet-400/50 bg-white px-3.5 py-2 font-mono text-sm font-bold tracking-wider text-slate-950 dark:bg-slate-950 dark:text-amber-300">
+              <code className="rounded-lg border border-indigo-400/50 bg-white px-3.5 py-2 font-mono text-sm font-bold tracking-wider text-slate-950 dark:bg-slate-950 dark:text-amber-300">
                 {verifiedKey}
               </code>
               <button
                 type="button"
                 onClick={handleCopyVerifiedKey}
-                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-3 py-2 text-xs font-semibold text-white hover:bg-violet-600 dark:bg-white dark:text-slate-950"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-slate-950 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-600 dark:bg-white dark:text-slate-950"
               >
                 {copiedKey ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
                 {copiedKey ? 'Copied Key' : 'Copy Recovery Key'}
@@ -364,7 +364,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
         </section>
       )}
 
-      {/* Seamless Header + Multi-Currency Selector */}
+      {/* Seamless Header + Multi Currency Selector */}
       <section className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 font-mono text-[11px] font-extrabold tracking-wider text-slate-950 dark:bg-amber-500 dark:text-white">
@@ -372,7 +372,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
             <span>WEBUTILO PRO · ACCOUNTLESS · DODO PAYMENTS</span>
           </div>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            A cleaner, faster, sponsor-free workspace — no account required
+            A cleaner, faster, ad free workspace with no account required
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-200/85">
             Pay in INR (UPI &amp; Indian cards) or USD (global cards &amp; Apple Pay) through Dodo Payments Merchant of Record. Receive an instant recovery key to unlock Pro on any device.
@@ -387,7 +387,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               No signup · Instant recovery key
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-3.5 w-3.5 text-violet-600 dark:text-violet-300" />
+              <ShieldCheck className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-300" />
               GST / VAT invoice included
             </span>
           </div>
@@ -405,7 +405,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                   onClick={() => setCurrency(code)}
                   className={`rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
                     currency === code
-                      ? 'bg-violet-600 text-white shadow-xs'
+                      ? 'bg-indigo-600 text-white shadow-xs'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -531,7 +531,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                       : 'border border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200'
                   }`}
                 >
-                  {active ? `Selected — ${plan.name}` : `Select ${plan.name}`}
+                  {active ? `Selected: ${plan.name}` : `Select ${plan.name}`}
                 </span>
               </div>
             </button>
@@ -604,10 +604,10 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                     {selectedPlan.kind === 'subscription'
                       ? `Recurring ${selectedPlan.billingInterval}ly`
                       : selectedPlan.kind === 'pass'
-                        ? 'Non-recurring 7-day pass'
+                        ? 'Single 7 day pass'
                         : selectedPlan.kind === 'credits'
-                          ? `${selectedPlan.creditsGranted} non-expiring credits`
-                          : 'One-time permanent license'}
+                          ? `${selectedPlan.creditsGranted} permanent credits`
+                          : 'Single permanent license'}
                   </span>
                 </div>
                 <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
@@ -631,7 +631,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                 <span>Unique recovery key emailed automatically after verified Dodo webhook.</span>
               </li>
               <li className="flex items-center gap-2">
-                <FileCheck2 className="h-3.5 w-3.5 shrink-0 text-violet-600 dark:text-violet-400" />
+                <FileCheck2 className="h-3.5 w-3.5 shrink-0 text-indigo-600 dark:text-indigo-400" />
                 <span>Dodo Payments handles global VAT, sales tax, and Indian GST invoices.</span>
               </li>
             </ul>
@@ -641,7 +641,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
           <div className="p-5 sm:p-6 lg:col-span-7">
             <div className="flex items-center justify-between">
               <p className="font-mono text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-                No Account Needed — Enter Delivery Email
+                No Account Needed · Enter Delivery Email
               </p>
               <span className="inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-emerald-700 dark:text-emerald-400">
                 <CreditCard className="h-3 w-3" />
@@ -662,7 +662,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@company.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-950 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-950 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
                   />
                 </div>
                 <div>
@@ -675,7 +675,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
                     value={billingName}
                     onChange={(e) => setBillingName(e.target.value)}
                     placeholder="For GST / VAT commercial invoice"
-                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-950 placeholder:text-slate-400 focus:border-violet-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
+                    className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-xs text-slate-950 placeholder:text-slate-400 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
                   />
                 </div>
               </div>
@@ -699,7 +699,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               <p className="text-center text-[11px] text-slate-500 dark:text-slate-400">
                 {selectedPlan.kind === 'subscription'
                   ? 'Cancel anytime in one click · Automatic tax/GST receipt from Dodo Payments'
-                  : 'One-time purchase · Zero auto-renewal · Instant recovery key delivery'}
+                  : 'Single purchase · Zero auto renewal · Instant recovery key delivery'}
               </p>
             </form>
 
@@ -719,7 +719,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
       >
         <div>
           <div className="flex items-center gap-2">
-            <KeyRound className="h-4 w-4 text-violet-600 dark:text-violet-400" />
+            <KeyRound className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
             <h2 className="font-display text-sm font-bold text-slate-950 dark:text-white">
               Already bought Pro? Restore on this device
             </h2>
@@ -735,11 +735,11 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
               value={restoreKeyInput}
               onChange={(e) => setRestoreKeyInput(e.target.value)}
               placeholder="WBLO-XXXX-XXXX-XXXX"
-              className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs uppercase text-slate-950 focus:border-violet-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
+              className="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 font-mono text-xs uppercase text-slate-950 focus:border-indigo-500 focus:outline-none dark:border-slate-700 dark:bg-[#090B14] dark:text-white"
             />
             <button
               type="submit"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-violet-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-violet-700"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-bold text-white hover:bg-indigo-700"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               Restore
@@ -834,7 +834,7 @@ export const ProPage: React.FC<{ navigate: (path: string) => void }> = ({ naviga
           <button
             type="button"
             onClick={() => navigate('/advertise')}
-            className="text-xs font-semibold text-violet-700 hover:underline dark:text-violet-400"
+            className="text-xs font-semibold text-indigo-700 hover:underline dark:text-indigo-400"
           >
             Want to sponsor WebUtilo? →
           </button>

@@ -16,9 +16,9 @@ export default defineConfig(() => {
         includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'WebUtilo — Free Local Utilities',
+          name: 'WebUtilo | Free Local AI & File Utilities',
           short_name: 'WebUtilo',
-          description: '43 free browser-native PDF, video, audio, image, text & developer utilities with zero uploads.',
+          description: '53 free local browser AI, PDF, video, audio, image, text & developer utilities with zero uploads and $0 cost.',
           theme_color: '#070A12',
           background_color: '#070A12',
           display: 'standalone',
@@ -46,8 +46,10 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          // Precache all app shell assets, lazy tool bundles, vendor chunks, PDF.js .mjs worker, and .wasm modules
+          // Precache app shell assets, lazy tool bundles, vendor chunks, PDF.js .mjs worker, and lightweight .wasm modules
+          // Exclude heavy ONNX Runtime WebAssembly binaries (cached on-demand via browser Cache Storage)
           globPatterns: ['**/*.{js,mjs,css,html,ico,png,svg,woff,woff2,wasm}'],
+          globIgnores: ['**/ort-wasm*', '**/vendor-ai*'],
           maximumFileSizeToCacheInBytes: 12 * 1024 * 1024,
           cleanupOutdatedCaches: true,
           clientsClaim: true,
@@ -199,12 +201,16 @@ export default defineConfig(() => {
         '@': path.resolve(import.meta.dirname, '.'),
       },
     },
+    worker: {
+      format: 'es',
+    },
     build: {
-      chunkSizeWarningLimit: 1000,
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return;
+            if (id.includes('@huggingface/transformers') || id.includes('onnxruntime') || id.includes('tesseract.js')) return 'vendor-ai';
             if (id.includes('pdf-lib') || id.includes('pdfjs-dist')) return 'vendor-pdf';
             if (id.includes('xlsx') || id.includes('mammoth') || id.includes('jszip')) return 'vendor-office';
             if (id.includes('lucide-react')) return 'vendor-icons';

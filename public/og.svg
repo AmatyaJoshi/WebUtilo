@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1" opacity="0.5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#070A12"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="64" y="64" width="1072" height="502" rx="24" fill="#0D121F" stroke="#1E293B" stroke-width="2"/>
+  <rect x="64" y="64" width="1072" height="6" rx="3" fill="#4F46E5"/>
+  <g transform="translate(112, 118)">
+    <text x="0" y="32" font-family="system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="-1">
+      <tspan fill="#60A5FA">Web</tspan><tspan fill="#FFFFFF">Utilo</tspan>
+    </text>
+    <rect x="0" y="42" width="78" height="5" rx="2.5" fill="#4F46E5"/>
+  </g>
+  <text x="112" y="226" fill="#818CF8" font-family="ui-monospace, Menlo, monospace" font-size="22" font-weight="600">Local AI · PDF · Image · Video · Audio · Developer</text>
+  <text x="112" y="314" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="54" font-weight="800">Free AI PDF, Video, Audio &amp; Photo Tools</text>
+  <text x="112" y="382" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="25">53 private browser utilities: 10 local AI models plus complete PDF &amp; media suite</text>
+  <line x1="112" y1="454" x2="1088" y2="454" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="112" y="508" fill="#34D399" font-family="ui-monospace, Menlo, monospace" font-size="21" font-weight="600">100% Local Browser (WebGPU / WASM) · 0 Bytes Uploaded · $0 Cost · No API Keys</text>
+</svg>

@@ -85,12 +85,12 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
   return (
     <div className="mx-auto max-w-5xl space-y-10 px-4 py-7 sm:space-y-12 sm:px-8 sm:py-10">
       {checkoutNotice && (
-        <section className="rounded-2xl border border-violet-500/40 bg-violet-500/10 p-5 dark:border-violet-400/35">
+        <section className="rounded-2xl border border-indigo-500/40 bg-indigo-500/10 p-5 dark:border-indigo-400/35">
           <div className="flex items-start gap-3">
             {verifiedCampaign ? (
               <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-500" />
             ) : (
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-violet-500" />
+              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-indigo-500" />
             )}
             <div>
               <p className="text-xs font-semibold text-slate-950 dark:text-white">{checkoutNotice}</p>
@@ -107,15 +107,15 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
       {/* Header */}
       <section className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
         <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded bg-violet-600 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-white">
+          <div className="inline-flex items-center gap-1.5 rounded bg-indigo-600 px-2.5 py-0.5 font-mono text-[11px] font-bold tracking-wider text-white">
             <Sparkles className="h-3.5 w-3.5" />
             <span>SPONSOR WEBUTILO · 8 EXCLUSIVE FRAMES</span>
           </div>
           <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-balance text-slate-950 sm:text-4xl dark:text-white">
-            Put your brand beside 43 high-intent browser utilities
+            Put your brand beside 53 high intent AI &amp; browser utilities
           </h1>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-200/85">
-            Clean, non-intrusive sponsor placements displayed on the WebUtilo homepage and right beside every active PDF, video, audio, and image workbench—billed transparently via Dodo Payments in USD or INR.
+            Clean sponsor placements displayed on the WebUtilo homepage and right beside every active local AI, PDF, video, audio, and image workbench. Billed transparently via Dodo Payments in USD or INR.
           </p>
         </div>
 
@@ -129,7 +129,7 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
                 onClick={() => setCurrency(code)}
                 className={`rounded-lg px-3 py-1.5 font-mono text-xs font-bold transition-colors ${
                   currency === code
-                    ? 'bg-violet-600 text-white shadow-xs'
+                    ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
@@ -146,12 +146,12 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
           {
             icon: Layers,
             title: 'Only 8 Curated Frames',
-            desc: 'Flat $15 USD (₹1,299 INR) first month across all 8 frames—zero banner clutter.',
+            desc: 'Flat $15 USD (₹1,299 INR) first month across all 8 frames with zero banner clutter.',
           },
           {
             icon: MousePointerClick,
             title: 'Verified Clicks & Impressions',
-            desc: 'Every outbound link includes automatic ?ref=webutilo attribution plus real-time impression and click tracking.',
+            desc: 'Every outbound link includes automatic ?ref=webutilo attribution plus live impression and click tracking.',
           },
           {
             icon: ShieldCheck,
@@ -162,7 +162,7 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
           const Icon = item.icon;
           return (
             <div key={item.title} className="enterprise-card rounded-2xl p-5">
-              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-violet-600/12 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300">
+              <div className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-600/12 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                 <Icon className="h-4.5 w-4.5" />
               </div>
               <h2 className="mt-3 font-display text-sm font-bold text-slate-950 dark:text-white">
@@ -223,13 +223,13 @@ export const AdvertisePage: React.FC<{ navigate: (path: string) => void }> = ({ 
         </h2>
         <ol className="mt-4 grid grid-cols-1 gap-4 text-xs sm:grid-cols-4">
           {[
-            ['01', 'Choose Frame & Creative', 'Pick any open frame (01–08) and enter brand name, logo, tagline, https:// URL, and email.'],
+            ['01', 'Choose Frame & Creative', 'Pick any open frame (01 to 08) and enter brand name, logo, tagline, https:// URL, and email.'],
             ['02', 'Pay via Dodo Payments', 'Complete checkout in USD or INR (UPI/Cards/Apple Pay) with automatic GST/VAT invoicing.'],
             ['03', 'Webhook Verification', 'WebUtilo verifies the signed Dodo webhook and queues your campaign in Pending Admin Approval.'],
-            ['04', 'Live Publication', 'Once approved by our team, your brand goes live across Home & all 43 tools with click tracking.'],
+            ['04', 'Live Publication', 'Once approved by our team, your brand goes live across Home & all 53 tools with click tracking.'],
           ].map(([step, title, body]) => (
             <li key={step} className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-[#090B14]">
-              <span className="font-mono text-xs font-bold text-violet-600 dark:text-violet-400">{step}</span>
+              <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400">{step}</span>
               <p className="mt-1.5 font-display text-xs font-bold text-slate-950 dark:text-white">{title}</p>
               <p className="mt-1 leading-relaxed text-slate-600 dark:text-slate-400">{body}</p>
             </li>

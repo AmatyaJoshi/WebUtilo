@@ -68,7 +68,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
                 {isIOS ? 'Install WebUtilo on iPhone / iPad' : 'Install WebUtilo Web App'}
               </DrawerTitle>
               <DrawerDescription>
-                Run all 43 PDF, image, video, and audio utilities in a standalone window with offline caching.
+                Run all 53 local AI, PDF, image, video, and audio utilities in a standalone window with offline caching.
               </DrawerDescription>
             </DrawerHeader>
 
@@ -82,7 +82,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
                     Scroll down and tap <strong className="text-slate-950 dark:text-white">Add to Home Screen</strong>.
                   </li>
                   <li>
-                    Tap <strong className="text-slate-950 dark:text-white">Add</strong> to launch WebUtilo full-screen offline.
+                    Tap <strong className="text-slate-950 dark:text-white">Add</strong> to launch WebUtilo full screen offline.
                   </li>
                 </ol>
               ) : (
@@ -110,7 +110,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
                       )}
                       <span>
                         {allModulesCached
-                          ? 'All 43 local tools cached for offline use'
+                          ? 'All 53 local tools cached for offline use'
                           : sw.isCachingTools
                             ? `Caching tool modules (${sw.cachedModules}/${sw.totalModules})...`
                             : 'Offline tool cache ready to download'}
@@ -126,7 +126,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
                       onClick={() => void warmOfflineToolCache(true)}
                       className="mt-2.5 h-8 w-full text-xs"
                     >
-                      {sw.isCachingTools ? 'Caching local utilities...' : 'Cache all 43 tools for offline'}
+                      {sw.isCachingTools ? 'Caching local utilities...' : 'Cache core tools for offline'}
                     </Button>
                   )}
                 </div>
@@ -161,8 +161,8 @@ export const OfflineIndicator: React.FC = () => {
         <WifiOff className="h-3.5 w-3.5 shrink-0" />
         <span>
           {sw.isOfflineReady || sw.cachedModules > 0
-            ? 'Offline Mode — Cached browser tools remain ready'
-            : 'Offline Mode — Local browser tools remain ready'}
+            ? 'Offline Mode: Cached browser tools remain ready'
+            : 'Offline Mode: Local browser tools remain ready'}
         </span>
       </div>
     );

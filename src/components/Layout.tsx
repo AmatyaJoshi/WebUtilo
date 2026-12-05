@@ -5,6 +5,7 @@ import {
   ArrowUp,
   ChevronDown,
   Code2,
+  Cpu,
   Crown,
   FileText,
   Film,
@@ -56,6 +57,8 @@ export function CategoryIcon({
   className?: string;
 }) {
   switch (category) {
+    case 'ai':
+      return <Cpu className={className} />;
     case 'pdf':
       return <FileText className={className} />;
     case 'image':
@@ -308,6 +311,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onClose, n
 
 /* Persistent One-Click Sidebar Navigation (Clip Utils pattern) */
 const SIDEBAR_GROUPS: { label: string; categories: ToolCategoryId[] }[] = [
+  { label: 'Local AI Tools', categories: ['ai'] },
   { label: 'PDF Tools', categories: ['pdf'] },
   { label: 'Video Tools', categories: ['video'] },
   { label: 'Audio Tools', categories: ['audio'] },
@@ -419,7 +423,7 @@ export const AppLayout: React.FC<LayoutProps> = ({
                 onClick={(e) => handleNav(e, '/')}
                 className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                   currentPath === '/'
-                    ? 'bg-violet-600/10 font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300'
+                    ? 'bg-indigo-600/10 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
                 }`}
               >
@@ -431,7 +435,7 @@ export const AppLayout: React.FC<LayoutProps> = ({
                 onClick={(e) => handleNav(e, '/faq')}
                 className={`flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-xs font-medium transition-colors ${
                   currentPath === '/faq'
-                    ? 'bg-violet-600/10 font-semibold text-violet-700 dark:bg-violet-500/15 dark:text-violet-300'
+                    ? 'bg-indigo-600/10 font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300'
                     : 'text-slate-700 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white'
                 }`}
               >
@@ -439,7 +443,7 @@ export const AppLayout: React.FC<LayoutProps> = ({
                 <span className="truncate">FAQ &amp; Help</span>
               </a>
 
-              {/* Eye-Catching Solid High-Contrast Go Pro Sidebar CTA (White font on Yellow in Dark Mode) */}
+              {/* Eye-Catching Solid High-Contrast Go Pro Sidebar CTA */}
               <motion.a
                 href="/pro"
                 whileHover={{ y: -1 }}
@@ -461,7 +465,7 @@ export const AppLayout: React.FC<LayoutProps> = ({
                   </span>
                 </div>
                 <p className="mt-1.5 text-[11px] font-medium leading-snug text-slate-900 dark:text-white/95">
-                  Sponsor-free workspace, batch presets &amp; INR/USD invoices
+                  Ad free workspace, batch presets &amp; INR/USD invoices
                 </p>
               </motion.a>
             </div>
@@ -660,6 +664,26 @@ export const AppLayout: React.FC<LayoutProps> = ({
           <div className="mx-auto max-w-6xl space-y-6 sm:space-y-8">
             <div className="grid grid-cols-2 gap-5 text-xs sm:grid-cols-4 sm:gap-6">
               <div>
+                <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Local AI Tools</p>
+                <ul className="mt-2.5 space-y-1.5 text-slate-500 dark:text-slate-400">
+                  {[
+                    ['AI PDF Summarizer', '/ai-pdf-summarizer'],
+                    ['AI Background Remover', '/ai-background-remover'],
+                    ['AI Audio Transcriber', '/ai-audio-transcriber'],
+                    ['AI Image Captioner', '/ai-image-captioner'],
+                    ['AI Semantic Search', '/ai-semantic-search'],
+                    ['AI Meeting Notes', '/ai-meeting-notes'],
+                  ].map(([label, href]) => (
+                    <li key={href}>
+                      <a href={href} onClick={(e) => handleNav(e, href)} className="hover:text-slate-950 dark:hover:text-white">
+                        {label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
                 <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Popular PDF Tools</p>
                 <ul className="mt-2.5 space-y-1.5 text-slate-500 dark:text-slate-400">
                   {[
@@ -680,35 +704,15 @@ export const AppLayout: React.FC<LayoutProps> = ({
               </div>
 
               <div>
-                <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Image &amp; Photo Tools</p>
+                <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Photo, Video &amp; Audio</p>
                 <ul className="mt-2.5 space-y-1.5 text-slate-500 dark:text-slate-400">
                   {[
-                    ['Background Remover', '/background-remover'],
                     ['Passport Photo Maker', '/passport-photo-maker'],
                     ['Image Compressor', '/image-compressor'],
-                    ['Image Resizer', '/image-resizer'],
-                    ['JPG to PDF', '/jpg-to-pdf'],
-                    ['WebP Converter', '/webp-converter'],
-                  ].map(([label, href]) => (
-                    <li key={href}>
-                      <a href={href} onClick={(e) => handleNav(e, href)} className="hover:text-slate-950 dark:hover:text-white">
-                        {label}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div>
-                <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Video, Audio &amp; Dev</p>
-                <ul className="mt-2.5 space-y-1.5 text-slate-500 dark:text-slate-400">
-                  {[
                     ['Video to GIF', '/video-to-gif'],
                     ['Video Trimmer', '/video-trimmer'],
-                    ['Video Compressor', '/video-compressor'],
                     ['Audio Volume Booster', '/audio-volume-booster'],
                     ['JSON Formatter', '/json-formatter'],
-                    ['QR Code Generator', '/qr-code-generator'],
                   ].map(([label, href]) => (
                     <li key={href}>
                       <a href={href} onClick={(e) => handleNav(e, href)} className="hover:text-slate-950 dark:hover:text-white">
@@ -723,9 +727,9 @@ export const AppLayout: React.FC<LayoutProps> = ({
                 <p className="font-display font-semibold text-slate-900 dark:text-slate-100">Categories &amp; Info</p>
                 <ul className="mt-2.5 space-y-1.5 text-slate-500 dark:text-slate-400">
                   {[
+                    ['Local AI Suite', '/category/ai'],
                     ['PDF Suite', '/category/pdf'],
                     ['Video Tools', '/category/video'],
-                    ['Audio Tools', '/category/audio'],
                     ['FAQ & Help', '/faq'],
                     ['Workflow Guides', '/guides'],
                     ['Privacy Policy', '/privacy'],
@@ -800,7 +804,7 @@ const BackToTopButton: React.FC = () => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 12, scale: 0.92 }}
           transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed right-5 bottom-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/90 bg-white/95 text-slate-900 shadow-lg backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-violet-500 hover:bg-violet-600 hover:text-white hover:shadow-[0_0_24px_-4px_rgba(124,58,237,0.55)] focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:outline-none dark:border-violet-400/35 dark:bg-[#131629]/95 dark:text-white dark:hover:border-violet-400 dark:hover:bg-violet-600"
+          className="fixed right-5 bottom-6 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-300/90 bg-white/95 text-slate-900 shadow-lg backdrop-blur-md transition-all hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-600 hover:text-white hover:shadow-[0_0_24px_-4px_rgba(79,70,229,0.5)] focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none dark:border-indigo-400/35 dark:bg-[#131629]/95 dark:text-white dark:hover:border-indigo-400 dark:hover:bg-indigo-600"
         >
           <ArrowUp className="h-4.5 w-4.5" />
         </motion.button>

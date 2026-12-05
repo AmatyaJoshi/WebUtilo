@@ -53,7 +53,7 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
     : 'https://yourbrand.com?ref=webutilo';
 
   const isBanner = frame.id === 'frame-top';
-  const frameTitle = isBanner ? 'Full-Width Top Banner' : `Frame ${frame.number}`;
+  const frameTitle = isBanner ? 'Full Width Top Banner' : `Frame ${frame.number}`;
 
   const handleCheckout = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -110,19 +110,19 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
-          aria-label={`Sponsor Frame ${frame.number}`}
+          aria-label={`Sponsor ${frameTitle}`}
           className="sidebar-scroll max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl dark:border-slate-800 dark:bg-[#0D121F]"
         >
           <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4 dark:border-slate-800">
             <div>
-              <p className="font-mono text-xs text-violet-600 dark:text-violet-400">
-                {isBanner ? 'Full-Width Top Banner · Dodo Payments MoR' : `Frame ${frame.number} of 08 · Dodo Payments MoR`}
+              <p className="font-mono text-xs text-indigo-600 dark:text-indigo-400">
+                {isBanner ? 'Full Width Top Banner · Dodo Payments MoR' : `Frame ${frame.number} of 08 · Dodo Payments MoR`}
               </p>
               <h2 className="mt-1 font-display text-lg font-bold text-slate-950 dark:text-white">
-                {isBanner ? 'Sponsor Full-Width Top Banner' : `Sponsor Frame ${frame.number}`}
+                {isBanner ? 'Sponsor Full Width Top Banner' : `Sponsor Frame ${frame.number}`}
               </h2>
               <p className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-emerald-700 dark:text-emerald-400">
-                {formatFramePrice(frame, currency)} · {isBanner ? 'Exclusive top full-width slot' : 'First month flat rate'}
+                {formatFramePrice(frame, currency)} · {isBanner ? 'Exclusive top banner slot' : 'First month flat rate'}
               </p>
             </div>
             <button
@@ -145,7 +145,7 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
                   onClick={() => setCurrency(code)}
                   className={`rounded-md px-3 py-1 font-mono text-xs font-semibold transition-colors ${
                     currency === code
-                      ? 'bg-violet-600 text-white shadow-2xs'
+                      ? 'bg-indigo-600 text-white shadow-2xs'
                       : 'text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white'
                   }`}
                 >
@@ -175,7 +175,7 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
           {/* Live Frame Preview */}
           <div className="mt-4">
             <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
-              Live placement preview (Home wall + alongside all 43 tool pages)
+              Live placement preview (Home wall + alongside all 53 tool pages)
             </p>
             <div className="mt-2 flex items-center gap-3.5 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3.5 dark:border-slate-800 dark:bg-slate-900/60">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-white font-display text-xs font-bold text-slate-950 dark:border-slate-700 dark:bg-slate-950 dark:text-white">
@@ -315,7 +315,7 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-violet-700 disabled:opacity-50"
+                  className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-xs font-bold text-white shadow-xs transition-colors hover:bg-indigo-700 disabled:opacity-50"
                 >
                   <Lock className="h-3.5 w-3.5" />
                   {submitting
@@ -328,7 +328,7 @@ export const SponsorBookingModal: React.FC<SponsorModalProps> = ({ frame, onClos
             <p className="flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <span>
-                Paid bookings are verified via signed Dodo webhook and queued for quick admin approval before going live across Home &amp; all 43 tools with <code className="font-mono text-slate-700 dark:text-slate-300">?ref=webutilo</code> tracking.
+                Paid bookings are verified via signed Dodo webhook and queued for quick admin approval before going live across Home &amp; all 53 tools with <code className="font-mono text-slate-700 dark:text-slate-300">?ref=webutilo</code> tracking.
               </span>
             </p>
           </form>
@@ -561,10 +561,10 @@ export function TopSponsorBannerTile({
         </span>
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-bold text-slate-950 dark:text-white">
-            Your brand — Full-width banner
+            Your brand · Full width banner
           </p>
           <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
-            Featured top placement across homepage &amp; 43 tools
+            Featured top placement across homepage &amp; 53 tools
           </p>
         </div>
       </div>
@@ -674,7 +674,7 @@ export const ToolPageSponsorRail: React.FC<{ slug: string }> = ({ slug }) => {
         <button
           type="button"
           onClick={() => setSelectedFrame(!frameA.sponsor ? frameA : !frameB.sponsor ? frameB : frames[0])}
-          className="inline-flex items-center gap-0.5 font-medium text-violet-600 hover:underline dark:text-violet-400"
+          className="inline-flex items-center gap-0.5 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
         >
           <span>{formatFramePriceShort(frameA, currency)}</span>
           <ArrowUpRight className="h-3 w-3" />

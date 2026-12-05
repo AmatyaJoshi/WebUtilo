@@ -68,14 +68,15 @@ export interface ResolvedSeoMetadata {
 
 export const SITE_SEO_CONFIG = {
 	siteName: "WebUtilo",
-	tagline: "Every Tool You Need. One Click Away.",
+	tagline: "Every AI, PDF & Media Tool You Need. One Click Away.",
 	locale: "en_US",
 	defaultOgImage: "/og.svg",
 	twitterCard: "summary_large_image",
-	defaultRobots: "index, follow",
-	brandDescription: "Privacy-first browser utility suite for PDF, image, video, audio, text, developer, and productivity workflows with zero file uploads and zero sign-up."
+	defaultRobots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
+	brandDescription: "Private local browser AI, PDF, image, video, audio, text, developer, and productivity utility suite running 100% on device via WebGPU and WebAssembly with zero uploads, zero API keys, and zero sign up."
 };
 export const CATEGORY_APP_SCHEMA_TYPE: Record<ToolCategoryId, string> = {
+	ai: "UtilitiesApplication",
 	pdf: "UtilitiesApplication",
 	image: "DesignApplication",
 	video: "MultimediaApplication",
@@ -85,6 +86,20 @@ export const CATEGORY_APP_SCHEMA_TYPE: Record<ToolCategoryId, string> = {
 	productivity: "BusinessApplication"
 };
 export const CATEGORY_SEO_KEYWORDS: Record<ToolCategoryId, string[]> = {
+	ai: [
+		"free local ai tools",
+		"browser ai pdf summarizer",
+		"ai neural background remover",
+		"free online image ocr",
+		"whisper audio transcriber browser",
+		"private ai text rewriter",
+		"local ai code explainer",
+		"ai image caption alt text generator",
+		"local ai sentiment and entity analyzer",
+		"browser semantic document search",
+		"ai meeting notes action item extractor",
+		"webgpu ai utilities no api key"
+	],
 	pdf: [
 		"free online pdf tools",
 		"merge pdf",
@@ -179,8 +194,8 @@ function buildToolEntry(tool: ToolMetadata): ToolSeoEntry {
 		applicationCategory: CATEGORY_APP_SCHEMA_TYPE[tool.category],
 		applicationSubCategory: category?.name || "Online Utility",
 		featureList: [
-			"100% client-side browser processing (zero server uploads)",
-			"No sign-up, account, or watermark required",
+			"100% local browser processing (zero server uploads)",
+			"No sign up, account, or watermark required",
 			`Engine: ${tool.engineLabel}`,
 			`Supported formats: ${tool.supportedFormats.join(", ")}`,
 			...tool.useCases
@@ -188,7 +203,7 @@ function buildToolEntry(tool: ToolMetadata): ToolSeoEntry {
 	};
 }
 /**
-* Centralized dynamic SEO schema registry for all 7 WebUtilo categories.
+* Centralized dynamic SEO schema registry for all 8 WebUtilo categories (including Local AI).
 */
 export const CATEGORY_SEO_SCHEMA: Record<ToolCategoryId, CategorySeoEntry> = CATEGORIES.reduce(
 	(acc, cat) => {
@@ -198,7 +213,7 @@ export const CATEGORY_SEO_SCHEMA: Record<ToolCategoryId, CategorySeoEntry> = CAT
 	{} as Record<ToolCategoryId, CategorySeoEntry>
 );
 /**
-* Centralized dynamic SEO schema registry for all 43 browser-native tools, keyed by slug.
+* Centralized dynamic SEO schema registry for all browser-native & local AI tools, keyed by slug.
 */
 export const TOOL_SEO_SCHEMA: Record<string, ToolSeoEntry> = TOOLS_CATALOG.reduce(
 	(acc, tool) => {
@@ -213,19 +228,25 @@ export const TOOL_SEO_SCHEMA: Record<string, ToolSeoEntry> = TOOLS_CATALOG.reduc
 export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	"/": {
 		routeKey: "home",
-		title: `WebUtilo — ${TOOLS_CATALOG.length} Free PDF, Video, Audio & Image Tools`,
-		description: "Merge, compress, sign & convert PDFs, trim video, make GIFs, remove backgrounds & edit audio locally in your browser. Zero uploads, zero sign-up.",
+		title: "WebUtilo | Free AI PDF, Video, Audio & Photo Tools",
+		description: `Run ${TOOLS_CATALOG.length} local browser AI, PDF, video, audio, image, text, and developer tools with WebGPU and WebAssembly. Zero uploads, zero API keys, zero sign up.`,
 		keywords: [
+			"free local ai tools",
+			"ai pdf summarizer",
+			"ai background remover free",
+			"free online ocr",
+			"whisper audio transcriber browser",
+			"ai text rewriter free",
+			"ai code explainer",
+			"ai image caption generator",
+			"ai sentiment and entity analyzer",
+			"ai semantic document search",
+			"ai meeting notes extractor",
 			"free online pdf tools",
 			"merge pdf online free",
 			"compress pdf",
-			"pdf to word",
 			"video trimmer online",
-			"video to gif",
 			"passport photo maker",
-			"background remover free",
-			"audio volume booster",
-			"json formatter",
 			"no upload online tools"
 		],
 		canonicalPath: "/",
@@ -234,10 +255,11 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/tools": {
 		routeKey: "tools",
-		title: `All ${TOOLS_CATALOG.length} Free Online Tools — PDF, Image, Video, Audio & Dev | WebUtilo`,
-		description: `Browse all ${TOOLS_CATALOG.length} free browser-native utilities on WebUtilo. Merge PDFs, convert Word/Excel, trim videos, boost audio, remove backgrounds, and format JSON locally.`,
+		title: `All ${TOOLS_CATALOG.length} Free AI, PDF, Image, Video & Dev Tools | WebUtilo`,
+		description: `Browse all ${TOOLS_CATALOG.length} free local browser AI, PDF, image, video, audio, text, and developer utilities on WebUtilo. Zero uploads, zero API keys, and zero sign up.`,
 		keywords: [
 			"all online tools",
+			"free local ai tools",
 			"free pdf tools",
 			"free video tools",
 			"free image tools",
@@ -249,8 +271,8 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/pro": {
 		routeKey: "pro",
-		title: "WebUtilo Pro — Accountless Sponsor-Free Plans (INR & USD)",
-		description: "Upgrade to WebUtilo Pro with no account required. Separate INR & USD pricing for 7-Day Pass, Monthly, Yearly, Lifetime, and Credit Packs via Dodo Payments.",
+		title: "WebUtilo Pro | Accountless Ad Free Plans (INR & USD)",
+		description: "Upgrade to WebUtilo Pro with no account required. Separate INR and USD pricing for 7 Day Pass, Monthly, Yearly, Lifetime, and Credit Packs via Dodo Payments.",
 		keywords: [
 			"webutilo pro",
 			"ad free pdf tools",
@@ -264,12 +286,13 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/advertise": {
 		routeKey: "advertise",
-		title: "Advertise on WebUtilo — 8 Dedicated Sponsor Frames ($15 First Month)",
-		description: "Book one of 8 dedicated sponsor frames across the WebUtilo homepage and all 43 browser utilities at $15 USD first month (or ₹1,299 INR) via Dodo Payments.",
+		title: "Advertise on WebUtilo | 8 Dedicated Sponsor Frames ($15 First Month)",
+		description: `Book one of 8 dedicated sponsor frames across the WebUtilo homepage and all ${TOOLS_CATALOG.length} local browser AI and file utilities at $15 USD first month (or ₹1,299 INR) via Dodo Payments.`,
 		keywords: [
 			"advertise on webutilo",
 			"sponsor frames",
 			"developer tool sponsorship",
+			"ai tool sponsorship",
 			"saas sponsorship"
 		],
 		canonicalPath: "/advertise",
@@ -278,8 +301,8 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/faq": {
 		routeKey: "faq",
-		title: "Frequently Asked Questions — Privacy, PDF, Video, Audio & Image Tools | WebUtilo",
-		description: "Answers about WebUtilo local browser processing, zero file uploads, PDF conversion, video/audio editing, passport photos, and compatibility.",
+		title: "Frequently Asked Questions | Privacy, AI, PDF, Video, Audio & Image Tools | WebUtilo",
+		description: "Answers about WebUtilo local browser processing, zero file uploads, on device AI models, PDF conversion, video/audio editing, passport photos, and compatibility.",
 		keywords: [
 			"webutilo faq",
 			"browser pdf privacy",
@@ -293,7 +316,7 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	"/guides": {
 		routeKey: "guides",
 		title: "Practical File & Media Guides | WebUtilo",
-		description: "Step-by-step browser guides for compressing PDFs, converting Office documents, creating passport photos, making GIFs, and formatting JSON.",
+		description: "Clear browser guides for compressing PDFs, converting Office documents, creating passport photos, making GIFs, and formatting JSON.",
 		keywords: [
 			"pdf guide",
 			"image compression tutorial",
@@ -305,11 +328,11 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/about": {
 		routeKey: "about",
-		title: "About WebUtilo — Browser-Native Free Utility Platform",
-		description: `Learn how WebUtilo runs ${TOOLS_CATALOG.length} PDF, image, video, audio, text, and developer tools 100% locally in your browser with zero file uploads.`,
+		title: "About WebUtilo | Local Browser Free Utility Platform",
+		description: `Learn how WebUtilo runs ${TOOLS_CATALOG.length} local AI, PDF, image, video, audio, text, and developer tools 100% inside your browser with zero file uploads.`,
 		keywords: [
 			"about webutilo",
-			"privacy-first tools",
+			"private local tools",
 			"browser utilities"
 		],
 		canonicalPath: "/about",
@@ -318,8 +341,8 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/privacy": {
 		routeKey: "privacy",
-		title: "Privacy Policy — Zero File Uploads & Zero User Data | WebUtilo",
-		description: "WebUtilo never uploads your files, never requires sign-in, and stores zero personal data. Every utility executes locally in browser memory.",
+		title: "Privacy Policy | Zero File Uploads & Zero User Data | WebUtilo",
+		description: "WebUtilo never uploads your files, never requires sign in, and stores zero personal data. Every utility executes locally in browser memory.",
 		keywords: [
 			"webutilo privacy",
 			"zero upload tools",
@@ -332,7 +355,7 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	"/terms": {
 		routeKey: "terms",
 		title: "Terms of Use | WebUtilo",
-		description: "Simple, transparent terms for using WebUtilo free browser-native utilities.",
+		description: "Simple, transparent terms for using WebUtilo free local browser utilities.",
 		keywords: [
 			"webutilo terms",
 			"terms of use",
@@ -344,7 +367,7 @@ export const STATIC_ROUTE_SEO_SCHEMA: Record<string, StaticRouteSeoEntry> = {
 	},
 	"/admin": {
 		routeKey: "admin",
-		title: "Admin — Billing, Pricing & Sponsor Approval | WebUtilo",
+		title: "Admin | Billing, Pricing & Sponsor Approval | WebUtilo",
 		description: "WebUtilo Dodo Payments pricing configuration and sponsor approval dashboard.",
 		keywords: ["webutilo admin"],
 		canonicalPath: "/admin",
@@ -359,13 +382,30 @@ function buildOrgAndSiteNodes(baseUrl: string): Record<string, unknown>[] {
 		"@id": `${baseUrl}/#organization`,
 		name: SITE_SEO_CONFIG.siteName,
 		url: baseUrl,
+		logo: `${baseUrl}/pwa-512x512.png`,
 		slogan: SITE_SEO_CONFIG.tagline,
-		description: SITE_SEO_CONFIG.brandDescription
+		description: SITE_SEO_CONFIG.brandDescription,
+		knowsAbout: [
+			"Local Browser Artificial Intelligence",
+			"WebGPU Neural Inference",
+			"AI PDF and Document Summarization",
+			"Neural Image Background Removal (BRIA RMBG 1.4)",
+			"Optical Character Recognition (Tesseract LSTM OCR)",
+			"Whisper Speech to Text Audio Transcription",
+			"AI Image Captioning and Alt Text Generation",
+			"AI Sentiment Analysis and Named Entity Recognition",
+			"AI Semantic Document Search and Vector Embeddings",
+			"AI Meeting Notes and Action Item Extraction",
+			"Local PDF Editing and Conversion",
+			"Private Media & Developer Utilities"
+		]
 	}, {
 		"@type": "WebSite",
 		"@id": `${baseUrl}/#website`,
 		name: SITE_SEO_CONFIG.siteName,
 		url: baseUrl,
+		inLanguage: "en-US",
+		description: SITE_SEO_CONFIG.brandDescription,
 		publisher: { "@id": `${baseUrl}/#organization` },
 		potentialAction: {
 			"@type": "SearchAction",
@@ -422,16 +462,25 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 			{
 				"@type": "SoftwareApplication",
 				"@id": `${canonicalUrl}#app`,
-				name: `${tool.name} — ${SITE_SEO_CONFIG.siteName}`,
+				name: `${tool.name} | ${SITE_SEO_CONFIG.siteName}`,
 				url: canonicalUrl,
 				image: `${origin}${toolSeo.ogImagePath}`,
 				applicationCategory: toolSeo.applicationCategory,
 				applicationSubCategory: toolSeo.applicationSubCategory,
-				operatingSystem: "Any (Web Browser — Windows, macOS, Linux, iOS, Android)",
-				browserRequirements: "Requires modern HTML5 web browser with JavaScript enabled",
+				operatingSystem: "Any (Web Browser: Windows, macOS, Linux, iOS, Android)",
+				browserRequirements: tool.category === "ai"
+					? "Requires modern HTML5 browser with WebAssembly and optional WebGPU acceleration"
+					: "Requires modern HTML5 web browser with JavaScript enabled",
+				inLanguage: "en-US",
+				softwareVersion: "2.1",
+				permissions: "Zero server file uploads; 100% local browser execution",
 				isAccessibleForFree: true,
 				description: tool.longDescription,
 				featureList: toolSeo.featureList,
+				speakable: {
+					"@type": "SpeakableSpecification",
+					cssSelector: ["h1", "[data-seo-summary='true']"]
+				},
 				offers: {
 					"@type": "Offer",
 					price: "0",
@@ -499,7 +548,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
         <h2>How to use ${escapeSeoHtml(tool.name)}</h2>
         <ol>${tool.howToSteps.map((s) => `<li>${escapeSeoHtml(s)}</li>`).join("")}</ol>
         ${tool.faqs.length > 0 ? `<h2>Frequently Asked Questions</h2>${tool.faqs.map((f) => `<h3>${escapeSeoHtml(f.question)}</h3><p>${escapeSeoHtml(f.answer)}</p>`).join("")}` : ""}
-        ${relatedTools.length > 0 ? `<h2>Related Free Tools</h2><ul>${relatedTools.map((r) => `<li><a href="/${escapeSeoHtml(r.slug)}">${escapeSeoHtml(r.name)}</a> — ${escapeSeoHtml(r.shortDescription)}</li>`).join("")}</ul>` : ""}
+        ${relatedTools.length > 0 ? `<h2>Related Free Tools</h2><ul>${relatedTools.map((r) => `<li><a href="/${escapeSeoHtml(r.slug)}">${escapeSeoHtml(r.name)}</a>: ${escapeSeoHtml(r.shortDescription)}</li>`).join("")}</ul>` : ""}
       </main>`;
 		return finalizeSeoMetadata(origin, {
 			routeKey: `tool:${tool.slug}`,
@@ -574,7 +623,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				ogImagePath: catSeo.ogImagePath,
 				ogType: catSeo.ogType,
 				graph,
-				noscriptHtml: `<main><h1>${escapeSeoHtml(cat.name)}</h1><p>${escapeSeoHtml(cat.description)}</p><ul>${catTools.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a> — ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
+				noscriptHtml: `<main><h1>${escapeSeoHtml(cat.name)}</h1><p>${escapeSeoHtml(cat.description)}</p><ul>${catTools.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a>: ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
 			});
 		}
 	}
@@ -599,14 +648,19 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				graph: [
 					...orgAndSite,
 					{
-						"@type": "Article",
+						"@type": "TechArticle",
 						headline: article.title,
 						description: article.excerpt,
+						inLanguage: "en-US",
 						datePublished: article.publishedDate,
 						dateModified: article.publishedDate,
 						author: { "@id": `${origin}/#organization` },
 						publisher: { "@id": `${origin}/#organization` },
-						mainEntityOfPage: canonicalUrl
+						mainEntityOfPage: canonicalUrl,
+						speakable: {
+							"@type": "SpeakableSpecification",
+							cssSelector: ["h1", "article p"]
+						}
 					},
 					{
 						"@type": "BreadcrumbList",
@@ -682,7 +736,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				url: `${origin}/guides`,
 				description: cfg.description
 			}],
-			noscriptHtml: `<main><h1>WebUtilo Guides</h1><ul>${SEO_ARTICLES.map((a) => `<li><a href="/guides/${escapeSeoHtml(a.slug)}">${escapeSeoHtml(a.title)}</a> — ${escapeSeoHtml(a.excerpt)}</li>`).join("")}</ul></main>`
+			noscriptHtml: `<main><h1>WebUtilo Guides</h1><ul>${SEO_ARTICLES.map((a) => `<li><a href="/guides/${escapeSeoHtml(a.slug)}">${escapeSeoHtml(a.title)}</a>: ${escapeSeoHtml(a.excerpt)}</li>`).join("")}</ul></main>`
 		});
 	}
 	if (cleanPath === "/tools") return finalizeSeoMetadata(origin, {
@@ -703,7 +757,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				}))
 			}
 		}],
-		noscriptHtml: `<main><h1>All ${TOOLS_CATALOG.length} Free Browser Tools</h1><ul>${TOOLS_CATALOG.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a> — ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
+		noscriptHtml: `<main><h1>All ${TOOLS_CATALOG.length} Free Browser Tools</h1><ul>${TOOLS_CATALOG.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a>: ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
 	});
 	if (cleanPath === "/pro") {
 		const cfg = STATIC_ROUTE_SEO_SCHEMA["/pro"];
@@ -753,7 +807,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 					}]
 				}
 			],
-			noscriptHtml: `<main><h1>WebUtilo Pro</h1><p>Accountless sponsor-free workspace and power presets with separate INR and USD pricing via Dodo Payments.</p><ul>${PRO_PLANS.map((p) => `<li>${escapeSeoHtml(p.name)} — $${p.priceUsd.toFixed(2)} USD / ₹${p.priceInr} INR (${escapeSeoHtml(p.subLabel)})</li>`).join("")}</ul></main>`
+			noscriptHtml: `<main><h1>WebUtilo Pro</h1><p>Accountless ad free workspace and power presets with separate INR and USD pricing via Dodo Payments.</p><ul>${PRO_PLANS.map((p) => `<li>${escapeSeoHtml(p.name)}: $${p.priceUsd.toFixed(2)} USD / ₹${p.priceInr} INR (${escapeSeoHtml(p.subLabel)})</li>`).join("")}</ul></main>`
 		});
 	}
 	if (cleanPath === "/advertise") {
@@ -775,7 +829,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 					item: canonicalUrl
 				}]
 			}],
-			noscriptHtml: "<main><h1>Advertise on WebUtilo</h1><p>8 dedicated sponsor frames across the homepage and all 43 tools at $15 USD first month (₹1,299 INR), verified via Dodo Payments and published after admin review.</p></main>"
+			noscriptHtml: `<main><h1>Advertise on WebUtilo</h1><p>8 dedicated sponsor frames across the homepage and all ${TOOLS_CATALOG.length} tools at $15 USD first month (₹1,299 INR), verified via Dodo Payments and published after admin review.</p></main>`
 		});
 	}
 	if (cleanPath === "/about" || cleanPath === "/privacy" || cleanPath === "/terms" || cleanPath === "/admin") {
@@ -786,6 +840,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				"@type": "WebPage",
 				name: cfg.title,
 				url: `${origin}${cleanPath}`,
+				inLanguage: "en-US",
 				description: cfg.description
 			}],
 			noscriptHtml: `<main><h1>${escapeSeoHtml(cfg.title)}</h1><p>${escapeSeoHtml(cfg.description)}</p></main>`
@@ -804,9 +859,29 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				url: origin,
 				image: `${origin}${homeCfg.ogImagePath}`,
 				applicationCategory: "UtilitiesApplication",
-				operatingSystem: "All",
+				operatingSystem: "Any (Web Browser: Windows, macOS, Linux, iOS, Android)",
+				browserRequirements: "Modern HTML5 browser with WebAssembly and optional WebGPU acceleration",
+				inLanguage: "en-US",
+				softwareVersion: "2.1",
 				isAccessibleForFree: true,
-				description: `All-in-one browser-native utility platform with ${TOOLS_CATALOG.length} free PDF, image, video, audio, text, developer, and productivity tools running 100% locally with zero uploads.`,
+				description: `Unified local browser AI and utility platform with ${TOOLS_CATALOG.length} free AI, PDF, image, video, audio, text, developer, and productivity tools running 100% locally with zero uploads and $0 cost.`,
+				featureList: [
+					"AI PDF & Document Summarizer with grounded Q&A (Qwen2.5 0.5B WebGPU/WASM)",
+					"AI Neural Background Remover (BRIA RMBG 1.4)",
+					"AI Image & Scanned PDF OCR across 12 languages (Tesseract LSTM)",
+					"AI Audio & Speech Transcriber with SRT/VTT export (Whisper Tiny)",
+					"AI Text Rewriter, Proofreader & 12 Language Translator",
+					"AI Code & JSON Explainer with TypeScript type generation",
+					"AI Image Caption & Alt Text Generator (ViT GPT2)",
+					"AI Sentiment & Entity Analyzer (DistilBERT + BERT NER)",
+					"AI Semantic Document Search (MiniLM 384D vector embeddings)",
+					"AI Meeting Notes & Action Item Extractor",
+					"43 classic local PDF, image, video, audio, text & developer utilities"
+				],
+				speakable: {
+					"@type": "SpeakableSpecification",
+					cssSelector: ["h1", "[data-seo-summary='true']"]
+				},
 				offers: {
 					"@type": "Offer",
 					price: "0",
@@ -815,7 +890,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 			},
 			{
 				"@type": "ItemList",
-				name: "WebUtilo Free Online Utilities",
+				name: "WebUtilo Free Local AI & Browser Utilities",
 				numberOfItems: TOOLS_CATALOG.length,
 				itemListElement: TOOLS_CATALOG.map((t, i) => ({
 					"@type": "ListItem",
@@ -837,7 +912,7 @@ export function resolveSeoMetadata(pathname: string, baseUrl: string): ResolvedS
 				}))
 			}
 		],
-		noscriptHtml: `<main><h1>WebUtilo — Every Tool You Need. One Click Away.</h1><p>${TOOLS_CATALOG.length} free online PDF, image, video, audio, text, and developer tools running 100% in your browser with zero uploads and no sign-up.</p><ul>${TOOLS_CATALOG.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a> — ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
+		noscriptHtml: `<main><h1>WebUtilo | Free AI PDF, Video, Audio &amp; Photo Tools</h1><p>${TOOLS_CATALOG.length} free local browser AI, PDF, image, video, audio, text, and developer tools running 100% in your browser with zero uploads, zero API keys, and no sign up.</p><ul>${TOOLS_CATALOG.map((t) => `<li><a href="/${escapeSeoHtml(t.slug)}">${escapeSeoHtml(t.name)}</a>: ${escapeSeoHtml(t.shortDescription)}</li>`).join("")}</ul></main>`
 	});
 }
 /**
@@ -860,12 +935,19 @@ export function applyClientSeoMetadata(pathname: string, baseUrl: string): Resol
 	upsertMeta("name", "description", seo.description);
 	upsertMeta("name", "keywords", seo.keywords.join(", "));
 	upsertMeta("name", "robots", seo.robots);
+	upsertMeta("name", "googlebot", seo.robots);
+	upsertMeta("name", "bingbot", seo.robots);
+	upsertMeta("name", "author", SITE_SEO_CONFIG.siteName);
+	upsertMeta("name", "application-name", SITE_SEO_CONFIG.siteName);
 	upsertMeta("property", "og:type", seo.ogType);
+	upsertMeta("property", "og:locale", SITE_SEO_CONFIG.locale);
 	upsertMeta("property", "og:site_name", SITE_SEO_CONFIG.siteName);
 	upsertMeta("property", "og:url", seo.canonicalUrl);
 	upsertMeta("property", "og:title", seo.title);
 	upsertMeta("property", "og:description", seo.description);
 	upsertMeta("property", "og:image", seo.ogImageUrl);
+	upsertMeta("property", "og:image:width", "1200");
+	upsertMeta("property", "og:image:height", "630");
 	upsertMeta("property", "og:image:alt", seo.title);
 	upsertMeta("name", "twitter:card", SITE_SEO_CONFIG.twitterCard);
 	upsertMeta("name", "twitter:title", seo.title);

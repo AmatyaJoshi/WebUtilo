@@ -15,6 +15,11 @@ const ACCENT_SURFACE: Record<
     stroke: string;
   }
 > = {
+  ai: {
+    bg: 'bg-indigo-50/85 dark:bg-indigo-950/30',
+    highlight: 'group-hover:bg-indigo-50 dark:group-hover:bg-indigo-950/45',
+    stroke: 'text-indigo-700 dark:text-indigo-300',
+  },
   pdf: {
     bg: 'bg-rose-50/90 dark:bg-rose-950/35',
     highlight: 'group-hover:bg-rose-50 dark:group-hover:bg-rose-950/50',
@@ -57,20 +62,20 @@ export const TOOL_FLOW_LABEL: Record<string, string> = {
   'split-pdf': '1 PDF → Separate Pages',
   'compress-pdf': '8.4 MB → 1.1 MB PDF',
   'organize-pdf': 'Drag · Rotate · Delete',
-  'pdf-to-jpg': 'PDF → High-DPI JPG/PNG',
-  'jpg-to-pdf': 'Photos → Multi-Page PDF',
+  'pdf-to-jpg': 'PDF → High DPI JPG/PNG',
+  'jpg-to-pdf': 'Photos → Multipage PDF',
   'pdf-to-word': 'PDF → Editable .DOC',
-  'word-to-pdf': '.DOCX → Print-Ready PDF',
+  'word-to-pdf': '.DOCX → Print Ready PDF',
   'pdf-to-excel': 'PDF Table → .XLSX / CSV',
   'excel-to-pdf': '.XLSX Sheet → PDF',
   'pdf-to-ppt': 'PDF → 16:9 Slide Deck',
   'html-to-pdf': 'HTML / MD → Styled PDF',
   'rotate-pdf': 'Portrait ↔ 90° / 180°',
   'watermark-pdf': 'PDF + Diagonal Stamp',
-  'page-numbers-pdf': 'Auto-Stamp 01, 02, 03',
+  'page-numbers-pdf': 'Auto Stamp 01, 02, 03',
   'sign-pdf': 'Draw / Type Signature',
   'redact-crop-pdf': 'Blackout + Margin Crop',
-  'pdf-reader-compare': 'Read + Side-by-Side Diff',
+  'pdf-reader-compare': 'Read + Side by Side Diff',
   'repair-unlock-pdf': 'Rebuild · Scrub Metadata',
   'image-compressor': '4.2 MB → 640 KB Image',
   'image-resizer': '1920px → Exact W×H',
@@ -93,9 +98,19 @@ export const TOOL_FLOW_LABEL: Record<string, string> = {
   'case-converter': 'camel · snake · Title',
   'json-formatter': 'Raw → Validated JSON',
   'base64-codec': 'Text / File ⇄ Base64',
-  'uuid-hash-generator': 'UUID v4 · SHA-256',
+  'uuid-hash-generator': 'UUID v4 · SHA256',
   'qr-code-generator': 'URL / Text → PNG / SVG QR',
-  'password-generator': 'CSPRNG High-Entropy Key',
+  'password-generator': 'CSPRNG High Entropy Key',
+  'ai-pdf-summarizer': 'PDF / DOCX → AI Summary',
+  'ai-background-remover': 'Photo → Neural Cutout',
+  'ai-image-ocr': 'Image / PDF → Editable Text',
+  'ai-audio-transcriber': 'Speech → Text · SRT · VTT',
+  'ai-text-rewriter': 'Draft → Rewrite · Translate',
+  'ai-code-explainer': 'Code / JSON → AI Insights',
+  'ai-image-captioner': 'Photo → Caption & Alt Text',
+  'ai-sentiment-analyzer': 'Text → Tone & Entities',
+  'ai-semantic-search': 'Docs → Vector Search',
+  'ai-meeting-notes': 'Transcript → Action Items',
 };
 
 /* Shared crisp SVG primitives (theme-aware via Tailwind classes) */
@@ -785,6 +800,162 @@ function renderToolSchematic(slug: string): React.ReactNode {
           <rect x={180} y={52} width="6" height="6" className="fill-slate-950" />
           <rect x={190} y={62} width="8" height="8" className="fill-slate-950" />
           <rect x={172} y={64} width="6" height="8" className="fill-slate-950" />
+        </>
+      );
+
+    case 'ai-pdf-summarizer':
+      return (
+        <>
+          <MiniDoc x={28} y={24} w={42} h={52} label="PDF" badgeClass="fill-indigo-600" />
+          <Arrow x={78} y={50} len={22} />
+          <rect x={108} y={18} width={104} height={64} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={118} y={28} width={44} height={8} rx="2.5" className="fill-indigo-500" />
+          <rect x={118} y={42} width={82} height={4} rx="2" className={mutedLineCls} />
+          <rect x={118} y={51} width={74} height={4} rx="2" className={mutedLineCls} />
+          <rect x={118} y={60} width={64} height={4} rx="2" className={mutedLineCls} />
+          <rect x={118} y={69} width={50} height={4} rx="2" className="fill-emerald-500/80" />
+        </>
+      );
+
+    case 'ai-background-remover':
+      return (
+        <>
+          <rect x={26} y={20} width={68} height={60} rx="6" className="fill-slate-300 stroke-slate-400 dark:fill-slate-800 dark:stroke-slate-700" strokeWidth="1.5" />
+          <circle cx={60} cy={40} r={11} className="fill-indigo-500" />
+          <path d="M40 76 C44 58 76 58 80 76 Z" className="fill-indigo-600" />
+          <Arrow x={102} y={50} len={22} />
+          <rect x={132} y={20} width={80} height={60} rx="6" className="fill-white stroke-indigo-500/70 dark:fill-slate-950" strokeWidth="1.5" strokeDasharray="4 3" />
+          <circle cx={172} cy={40} r={11} className="fill-indigo-500" />
+          <path d="M152 76 C156 58 188 58 192 76 Z" className="fill-indigo-600" />
+        </>
+      );
+
+    case 'ai-image-ocr':
+      return (
+        <>
+          <rect x={26} y={20} width={68} height={60} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <line x1={34} y1={36} x2={86} y2={36} className="stroke-indigo-500" strokeWidth="2" />
+          <rect x={36} y={44} width={48} height={4} rx="2" className={mutedLineCls} />
+          <rect x={36} y={54} width={38} height={4} rx="2" className={mutedLineCls} />
+          <rect x={36} y={64} width={44} height={4} rx="2" className={mutedLineCls} />
+          <Arrow x={102} y={50} len={22} />
+          <rect x={132} y={20} width={82} height={60} rx="6" className="fill-slate-900 stroke-indigo-500/60" strokeWidth="1.5" />
+          <text x={173} y={45} textAnchor="middle" className="fill-indigo-300 font-mono text-[10px] font-bold">OCR · 98%</text>
+          <text x={173} y={63} textAnchor="middle" className="fill-white font-mono text-[9px]">Editable TXT</text>
+        </>
+      );
+
+    case 'ai-audio-transcriber':
+      return (
+        <>
+          <rect x={24} y={26} width={72} height={48} rx="6" className="fill-slate-900 stroke-indigo-500/60" strokeWidth="1.5" />
+          {[36, 44, 52, 60, 68, 76, 84].map((bx, i) => {
+            const bh = [14, 26, 18, 32, 22, 28, 12][i];
+            return <rect key={bx} x={bx} y={50 - bh / 2} width={4} height={bh} rx="2" className="fill-indigo-400" />;
+          })}
+          <Arrow x={104} y={50} len={20} />
+          <rect x={132} y={20} width={84} height={60} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <text x={142} y={37} className="fill-indigo-600 font-mono text-[7.5px] font-bold dark:fill-indigo-400">00:04</text>
+          <rect x={168} y={32} width={38} height={4} rx="2" className={mutedLineCls} />
+          <text x={142} y={53} className="fill-indigo-600 font-mono text-[7.5px] font-bold dark:fill-indigo-400">00:12</text>
+          <rect x={168} y={48} width={34} height={4} rx="2" className={mutedLineCls} />
+          <text x={142} y={69} className="fill-emerald-600 font-mono text-[7.5px] font-bold dark:fill-emerald-400">SRT / VTT</text>
+        </>
+      );
+
+    case 'ai-text-rewriter':
+      return (
+        <>
+          <rect x={24} y={22} width={72} height={56} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={34} y={34} width={50} height={4} rx="2" className={mutedLineCls} />
+          <rect x={34} y={44} width={42} height={4} rx="2" className="fill-rose-400/70" />
+          <rect x={34} y={54} width={52} height={4} rx="2" className={mutedLineCls} />
+          <Arrow x={104} y={50} len={20} />
+          <rect x={132} y={22} width={84} height={56} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={142} y={34} width={58} height={4} rx="2" className="fill-indigo-500" />
+          <rect x={142} y={44} width={64} height={4} rx="2" className="fill-emerald-500" />
+          <rect x={142} y={54} width={48} height={4} rx="2" className={mutedLineCls} />
+        </>
+      );
+
+    case 'ai-code-explainer':
+      return (
+        <>
+          <rect x={24} y={20} width={82} height={60} rx="6" className="fill-slate-900 stroke-indigo-500/60" strokeWidth="1.5" />
+          <text x={34} y={39} className="fill-indigo-400 font-mono text-[8.5px] font-semibold">{'{ "ai":'}</text>
+          <text x={38} y={53} className="fill-emerald-400 font-mono text-[8.5px]">{'"local"'}</text>
+          <text x={34} y={67} className="fill-indigo-400 font-mono text-[8.5px] font-semibold">{'}'}</text>
+          <Arrow x={112} y={50} len={18} />
+          <rect x={136} y={20} width={80} height={60} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={146} y={30} width={42} height={6} rx="2" className="fill-indigo-500" />
+          <rect x={146} y={42} width={60} height={4} rx="2" className={mutedLineCls} />
+          <rect x={146} y={52} width={54} height={4} rx="2" className={mutedLineCls} />
+          <rect x={146} y={62} width={46} height={4} rx="2" className="fill-emerald-500/80" />
+        </>
+      );
+
+    case 'ai-image-captioner':
+      return (
+        <>
+          <rect x={24} y={20} width={68} height={58} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <circle cx={42} cy={36} r={5} className="fill-amber-400" />
+          <path d="M30 68 L48 48 L62 60 L72 52 L86 68 Z" className="fill-indigo-500/85" />
+          <Arrow x={100} y={50} len={22} />
+          <rect x={130} y={20} width={86} height={58} rx="6" className="fill-slate-900 stroke-indigo-500/60" strokeWidth="1.5" />
+          <text x={140} y={37} className="fill-indigo-300 font-mono text-[8px] font-bold">alt=&quot;...&quot;</text>
+          <rect x={140} y={45} width={64} height={4} rx="2" className="fill-slate-500" />
+          <rect x={140} y={54} width={52} height={4} rx="2" className="fill-emerald-400/80" />
+          <rect x={140} y={63} width={44} height={4} rx="2" className="fill-slate-600" />
+        </>
+      );
+
+    case 'ai-sentiment-analyzer':
+      return (
+        <>
+          <rect x={24} y={20} width={82} height={60} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={34} y={32} width={34} height={6} rx="2" className="fill-indigo-500/80" />
+          <rect x={72} y={32} width={24} height={6} rx="2" className="fill-emerald-500/80" />
+          <rect x={34} y={46} width={62} height={4} rx="2" className={mutedLineCls} />
+          <rect x={34} y={56} width={48} height={4} rx="2" className={mutedLineCls} />
+          <Arrow x={112} y={50} len={18} />
+          <rect x={136} y={20} width={80} height={60} rx="6" className="fill-slate-900 stroke-indigo-500/60" strokeWidth="1.5" />
+          <text x={176} y={40} textAnchor="middle" className="fill-emerald-400 font-mono text-[9px] font-bold">POS · 96%</text>
+          <rect x={148} y={50} width={56} height={6} rx="3" className="fill-slate-700" />
+          <rect x={148} y={50} width={50} height={6} rx="3" className="fill-emerald-500" />
+          <text x={176} y={70} textAnchor="middle" className="fill-indigo-300 font-mono text-[7.5px]">PER · ORG · LOC</text>
+        </>
+      );
+
+    case 'ai-semantic-search':
+      return (
+        <>
+          <rect x={24} y={22} width={72} height={56} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <circle cx={46} cy={42} r={8} className="fill-none stroke-indigo-500" strokeWidth="2" />
+          <line x1={52} y1={48} x2={58} y2={54} className="stroke-indigo-500" strokeWidth="2" strokeLinecap="round" />
+          <rect x={34} y={62} width={52} height={4} rx="2" className={mutedLineCls} />
+          <Arrow x={104} y={50} len={20} />
+          <rect x={132} y={18} width={84} height={18} rx="4" className="fill-indigo-500/15 stroke-indigo-500" strokeWidth="1.2" />
+          <text x={174} y={30} textAnchor="middle" className="fill-indigo-700 font-mono text-[8px] font-bold dark:fill-indigo-300">#1 · 94% MATCH</text>
+          <rect x={132} y={41} width={84} height={18} rx="4" className={sheetCls} strokeWidth="1.2" />
+          <text x={174} y={53} textAnchor="middle" className="fill-slate-500 font-mono text-[8px]">#2 · 81% MATCH</text>
+          <rect x={132} y={64} width={84} height={18} rx="4" className={sheetCls} strokeWidth="1.2" />
+          <text x={174} y={76} textAnchor="middle" className="fill-slate-400 font-mono text-[8px]">#3 · 62% MATCH</text>
+        </>
+      );
+
+    case 'ai-meeting-notes':
+      return (
+        <>
+          <MiniDoc x={26} y={24} w={44} h={52} label="NOTES" badgeClass="fill-slate-700" />
+          <Arrow x={78} y={50} len={22} />
+          <rect x={108} y={18} width={108} height={64} rx="6" className={sheetCls} strokeWidth="1.5" />
+          <rect x={118} y={28} width={52} height={7} rx="2" className="fill-indigo-600" />
+          <circle cx={122} cy={45} r={3} className="fill-emerald-500" />
+          <rect x={130} y={43} width={74} height={4} rx="2" className={mutedLineCls} />
+          <circle cx={122} cy={57} r={3} className="fill-emerald-500" />
+          <rect x={130} y={55} width={64} height={4} rx="2" className={mutedLineCls} />
+          <circle cx={122} cy={69} r={3} className="fill-emerald-500" />
+          <rect x={130} y={67} width={58} height={4} rx="2" className={mutedLineCls} />
         </>
       );
 

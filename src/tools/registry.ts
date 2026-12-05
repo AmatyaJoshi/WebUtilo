@@ -17,13 +17,28 @@ const loadPdfConvertTools = () => import('./modules/PdfConvertTools');
 const loadPdfEditTools = () => import('./modules/PdfEditTools');
 const loadExtraMediaTools = () => import('./modules/ExtraMediaTools');
 const loadDevTextTools = () => import('./modules/DevTextProductivityTools');
+const loadAiTextTools = () => import('./modules/AiTextTools');
+const loadAiMediaTools = () => import('./modules/AiMediaTools');
+const loadAiIntelligenceTools = () => import('./modules/AiIntelligenceTools');
 
 /**
- * Code-Split Lazy Tool Registry — 43 100% browser-functional utilities.
- * Heavy libraries (pdf-lib, pdfjs-dist, xlsx, mammoth, jszip, qrcode) are only downloaded
- * on-demand when a user opens a tool, keeping the homepage bundle ultra-light.
+ * Code-Split Lazy Tool Registry: 53 100% browser-functional utilities (including 10 local AI tools).
+ * Heavy libraries (transformers.js, tesseract.js, pdf-lib, pdfjs-dist, xlsx, mammoth, jszip, qrcode)
+ * are only downloaded on-demand when a user opens a tool, keeping the homepage bundle ultra-light.
  */
 const TOOL_COMPONENTS: Record<string, React.LazyExoticComponent<React.ComponentType<ToolComponentProps>>> = {
+  // Local AI Suite (10 tools, $0 cost, WebGPU/WASM local execution)
+  'ai-pdf-summarizer': lazyExport(loadAiTextTools, 'AiPdfSummarizerTool'),
+  'ai-background-remover': lazyExport(loadAiMediaTools, 'AiBackgroundRemoverTool'),
+  'ai-image-ocr': lazyExport(loadAiMediaTools, 'AiImageOcrTool'),
+  'ai-audio-transcriber': lazyExport(loadAiMediaTools, 'AiAudioTranscriberTool'),
+  'ai-text-rewriter': lazyExport(loadAiTextTools, 'AiTextRewriterTool'),
+  'ai-code-explainer': lazyExport(loadAiTextTools, 'AiCodeExplainerTool'),
+  'ai-image-captioner': lazyExport(loadAiIntelligenceTools, 'AiImageCaptionerTool'),
+  'ai-sentiment-analyzer': lazyExport(loadAiIntelligenceTools, 'AiSentimentEntityTool'),
+  'ai-semantic-search': lazyExport(loadAiIntelligenceTools, 'AiSemanticSearchTool'),
+  'ai-meeting-notes': lazyExport(loadAiIntelligenceTools, 'AiMeetingNotesTool'),
+
   // PDF Suite (19 tools)
   'merge-pdf': lazyExport(loadPdfTools, 'MergePdfTool'),
   'split-pdf': lazyExport(loadPdfTools, 'SplitPdfTool'),
